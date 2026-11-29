@@ -31,6 +31,7 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <p className={cn("display text-title", theme.accent)}>{page.headline}</p>
+          <p className={cn("mt-6 text-lg leading-relaxed", theme.muted)}>{page.intro[0]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteLink service={page.slug} variant={theme.dark ? "light" : "dark"}>
               {page.primaryCta}

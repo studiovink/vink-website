@@ -23,7 +23,7 @@ const es = {
   hero: {
     eyebrow: "Real estate · Hospitality · Yachts",
     statement: "Propiedades que se ven tan extraordinarias como son.",
-    sub: "Marketing visual inmobiliario en Los Cabos y Guadalajara.",
+    sub: "Marketing visual para hoteles, rentas vacacionales, propiedades en venta y renta, terrenos y yates en Los Cabos y Guadalajara.",
     media: "numa.hero" as AssetId,
   },
 
@@ -31,7 +31,7 @@ const es = {
   about: {
     label: "About us",
     statement:
-      "Comunicamos propiedades como una revista de arquitectura.",
+      "NUMA es property marketing: comunicamos propiedades con la misma exigencia que una marca de lujo o una revista de arquitectura.",
     text: "Dirección de arte editorial, fotografía, video y estrategia comercial para desarrolladores, asesores, inversionistas, hoteles y empresas náuticas en Los Cabos y Guadalajara.",
   },
 
@@ -181,12 +181,12 @@ const en: Numa = {
   hero: {
     ...es.hero,
     statement: "Properties that look as extraordinary as they are.",
-    sub: "Real estate visual marketing in Los Cabos and Guadalajara.",
+    sub: "Visual marketing for hotels, vacation rentals, properties for sale and rent, land and yachts in Los Cabos and Guadalajara.",
   },
   about: {
     label: "About us",
     statement:
-      "We present properties like an architecture magazine.",
+      "NUMA is property marketing: we present properties with the same standard as a luxury brand or an architecture magazine.",
     text: "Editorial art direction, photography, video and commercial strategy for developers, agents, investors, hotels and nautical companies in Los Cabos and Guadalajara.",
   },
   segments: {

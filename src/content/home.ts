@@ -15,7 +15,7 @@ const es = {
     label: "About Us",
     lead: "Somos Pau y Dany,",
     statement:
-      "un estudio creativo y digital.",
+      "las personas detrás de VINK Creative Studio, un estudio creativo y digital donde las ideas se transforman en experiencias visuales.",
     body: [
       "Combinamos creatividad, estrategia, diseño, producción audiovisual e inteligencia artificial para ayudar a marcas y negocios a comunicar de una manera diferente.",
       "Creemos que las mejores ideas necesitan algo humano detrás: personas que escuchen, imaginen y entiendan lo que hace única a cada marca.",
@@ -131,7 +131,7 @@ const en: Home = {
     label: "About Us",
     lead: "We are Pau and Dany,",
     statement:
-      "a creative and digital studio.",
+      "the people behind VINK Creative Studio, a creative and digital studio where ideas become visual experiences.",
     body: [
       "We combine creativity, strategy, design, audiovisual production and artificial intelligence to help brands and businesses communicate differently.",
       "We believe the best ideas need something human behind them: people who listen, imagine and understand what makes each brand unique.",
