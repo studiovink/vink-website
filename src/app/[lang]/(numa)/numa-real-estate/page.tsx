@@ -39,7 +39,7 @@ export default async function NumaPage() {
     <>
       {/* Inicio */}
       <section aria-label={numa.name} className="relative isolate overflow-hidden bg-charcoal text-white">
-        <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority className="-z-20" />
+        <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority focus="72% 50%" className="-z-20" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-black/10 to-black/30" />
         <div className="container-vink grid min-h-[100svh] grid-rows-[1fr_auto] pb-8 pt-28 md:pb-12">
           <div className="flex flex-col justify-center gap-10 md:flex-row md:items-end md:justify-between">

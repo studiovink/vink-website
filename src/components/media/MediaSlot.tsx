@@ -17,6 +17,8 @@ type MediaSlotProps = {
   videoMode?: "loop" | "preview";
   /** Parallax suave al hacer scroll (la etiqueta "Concept" queda fija). */
   parallax?: boolean;
+  /** Punto de enfoque al recortar (CSS object-position), p. ej. "75% 50%". */
+  focus?: string;
 };
 
 /*
@@ -38,7 +40,7 @@ const toneClasses: Record<AssetTone, string> = {
  * Espacio visual gestionado desde `src/content/assets.ts`.
  * Sin archivo → espacio reservado con la proporción exacta.
  */
-export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMode, parallax }: MediaSlotProps) {
+export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMode, parallax, focus }: MediaSlotProps) {
   const asset = getAsset(id);
   const [w, h] = asset.ratio.split(":").map(Number);
   const box = cn(
@@ -72,7 +74,15 @@ export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMo
         mode={videoMode}
       />
     ) : (
-      <Image src={asset.src} alt={asset.alt} fill sizes={sizes ?? "100vw"} priority={priority} className="object-cover" />
+      <Image
+        src={asset.src}
+        alt={asset.alt}
+        fill
+        sizes={sizes ?? "100vw"}
+        priority={priority}
+        className="object-cover"
+        style={focus ? { objectPosition: focus } : undefined}
+      />
     );
 
   return (
