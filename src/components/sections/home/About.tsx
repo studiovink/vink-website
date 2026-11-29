@@ -3,7 +3,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { PillLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { about, meetFounders } from "@/content/home";
+import { homeContent } from "@/content/home";
+import { href as toHref } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
 
 const cardTones = [
@@ -14,7 +16,9 @@ const cardTones = [
 ];
 
 /** 03 — About Us: quiénes somos, qué nos hace diferentes y Meet the Founders. */
-export function About() {
+export async function About() {
+  const lang = await getLang();
+  const { about, meetFounders } = homeContent(lang);
   return (
     <section id="about" className="bg-ink text-cream">
       <div className="container-vink py-24 md:py-36">
@@ -60,7 +64,7 @@ export function About() {
             </ul>
 
             <div className="mt-10">
-              <PillLink href="/#contact" variant="light">
+              <PillLink href={toHref(lang, "/#contact")} variant="light">
                 Start a project
               </PillLink>
             </div>

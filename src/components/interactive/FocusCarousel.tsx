@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/components/i18n/LangProvider";
 
 export type FocusItem = { key: string; title: string; text: string; media: ReactNode };
 
@@ -14,6 +15,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Avanza solo (salvo movimiento reducido), con flechas, teclado, clic y deslizamiento.
  */
 export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; interval?: number }) {
+  const { t } = useT();
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -34,7 +36,7 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
     <div
       role="region"
       aria-roledescription="carrusel"
-      aria-label="Para quién trabajamos"
+      aria-label={t({ es: "Para quién trabajamos", en: "Who we work with" })}
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(1);
@@ -61,7 +63,7 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
               layout
               transition={{ duration: reduce ? 0 : 0.8, ease }}
               onClick={() => setActive(index)}
-              aria-label={isActive ? item.title : `Ver ${item.title}`}
+              aria-label={isActive ? item.title : `${t({ es: "Ver", en: "View" })} ${item.title}`}
               aria-current={isActive}
               className={cn(
                 "relative shrink-0",
@@ -111,10 +113,10 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
           </AnimatePresence>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => go(-1)} aria-label="Anterior" className="inline-flex size-10 items-center justify-center rounded-full border border-current/30 transition-colors hover:border-current">
+          <button type="button" onClick={() => go(-1)} aria-label={t({ es: "Anterior", en: "Previous" })} className="inline-flex size-10 items-center justify-center rounded-full border border-current/30 transition-colors hover:border-current">
             ←
           </button>
-          <button type="button" onClick={() => go(1)} aria-label="Siguiente" className="inline-flex size-10 items-center justify-center rounded-full border border-current/30 transition-colors hover:border-current">
+          <button type="button" onClick={() => go(1)} aria-label={t({ es: "Siguiente", en: "Next" })} className="inline-flex size-10 items-center justify-center rounded-full border border-current/30 transition-colors hover:border-current">
             →
           </button>
         </div>

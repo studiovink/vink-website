@@ -3,21 +3,23 @@ import { MediaSlot } from "@/components/media/MediaSlot";
 import { ArrowDot } from "@/components/ui/Button";
 import { productionTypeLabels, type Project } from "@/content/projects";
 import { specialties } from "@/content/site";
+import { href, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 /** Tarjeta de proyecto: se acerca al pasar el cursor y reproduce su vista previa. */
-export function WorkCard({ project, wide = false }: { project: Project; wide?: boolean }) {
+export function WorkCard({ project, lang, wide = false }: { project: Project; lang: Lang; wide?: boolean }) {
+  const en = lang === "en";
   const categories = project.categories
     .map((c) => specialties.find((s) => s.slug === c)?.short)
     .filter(Boolean)
     .join(" · ");
-  const types = project.productionTypes?.map((t) => productionTypeLabels[t]).join(" · ");
+  const types = project.productionTypes?.map((t) => productionTypeLabels[t][lang]).join(" · ");
 
   return (
     <Link
-      href={`/work/${project.slug}`}
+      href={href(lang, `/work/${project.slug}`)}
       className="group block focus-visible:outline-offset-4"
-      aria-label={`${project.title}${project.isConcept ? " (proyecto conceptual)" : ""} — ${categories}`}
+      aria-label={`${project.title}${project.isConcept ? (en ? " (concept project)" : " (proyecto conceptual)") : ""} — ${categories}`}
     >
       <div
         className={cn(
@@ -34,12 +36,7 @@ export function WorkCard({ project, wide = false }: { project: Project; wide?: b
         <div className="absolute inset-x-0 top-0 flex flex-wrap gap-2 p-4">
           {project.isConcept && (
             <span className="rounded-full bg-cream/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-burgundy">
-              Proyecto conceptual
-            </span>
-          )}
-          {project.devExample && (
-            <span className="rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur">
-              Ejemplo de desarrollo
+              {en ? "Concept project" : "Proyecto conceptual"}
             </span>
           )}
         </div>

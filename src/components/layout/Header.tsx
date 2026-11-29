@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "@/components/brand/Logo";
+import { useT } from "@/components/i18n/LangProvider";
+import { LangSwitch } from "@/components/i18n/LangSwitch";
+import { barePath } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { mainNav, serviceHref, site, specialties, subBrands } from "@/content/site";
 
@@ -14,6 +17,7 @@ import { mainNav, serviceHref, site, specialties, subBrands } from "@/content/si
  */
 export function Header() {
   const pathname = usePathname();
+  const { t, h } = useT();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,13 +59,16 @@ export function Header() {
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-cream focus:px-4 focus:py-2 focus:text-charcoal"
         >
-          Saltar al contenido
+          {t({ es: "Saltar al contenido", en: "Skip to content" })}
         </a>
         <div className="container-vink flex h-20 items-center justify-between gap-6 md:h-24">
-          <Link href="/" aria-label="VINK Creative Studio — inicio" className="flex flex-col gap-1.5">
-            <Logo className="h-5 md:h-6" />
-            <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-cream/65">Creative Studio</span>
-          </Link>
+          <div className="flex flex-col items-start gap-2">
+            <LangSwitch />
+            <Link href={h("/")} aria-label={t({ es: "VINK Creative Studio — inicio", en: "VINK Creative Studio — home" })} className="flex flex-col gap-1.5">
+              <Logo className="h-5 md:h-6" />
+              <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-cream/65">Creative Studio</span>
+            </Link>
+          </div>
 
           <dl className="hidden items-start gap-12 text-[11px] uppercase xl:flex">
             <div>
@@ -73,7 +80,7 @@ export function Header() {
               </dd>
             </div>
             <div>
-              <dt className="font-medium">Ubicación</dt>
+              <dt className="font-medium">{t({ es: "Ubicación", en: "Location" })}</dt>
               <dd className="mt-1 text-cream/65">Los Cabos · Guadalajara</dd>
             </div>
             <div>
@@ -88,7 +95,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/#contact"
+              href={h("/#contact")}
               className="hidden min-h-10 items-center rounded-full bg-burgundy px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-cream transition-opacity hover:opacity-90 sm:inline-flex"
             >
               Contact us
@@ -97,7 +104,7 @@ export function Header() {
               type="button"
               aria-expanded={menuOpen}
               aria-controls="site-menu"
-              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-label={menuOpen ? t({ es: "Cerrar menú", en: "Close menu" }) : t({ es: "Abrir menú", en: "Open menu" })}
               onClick={() => setMenuOpen((o) => !o)}
               className="inline-flex size-10 items-center justify-center rounded-full bg-cream text-charcoal transition-opacity hover:opacity-90"
             >
@@ -127,6 +134,7 @@ export function Header() {
 }
 
 function isActive(pathname: string, href: string) {
+  pathname = barePath(pathname);
   if (href === "/") return pathname === "/";
   if (href.startsWith("/#")) return false;
   return pathname.startsWith(href);
@@ -134,10 +142,11 @@ function isActive(pathname: string, href: string) {
 
 /** Menú a pantalla completa. */
 function SiteMenu({ pathname }: { pathname: string }) {
+  const { t, h } = useT();
   return (
     <motion.nav
       id="site-menu"
-      aria-label="Menú"
+      aria-label={t({ es: "Menú", en: "Menu" })}
       initial={{ clipPath: "inset(0 0 100% 0)" }}
       animate={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -149,7 +158,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
           {mainNav.map((item, i) => (
             <li key={item.label} className="border-b border-cream/10">
               <Link
-                href={item.href}
+                href={h(item.href)}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className="group flex items-baseline gap-4 py-3 md:py-4"
               >
@@ -168,7 +177,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
               {specialties.map((s) => (
                 <li key={s.slug}>
                   <Link
-                    href={serviceHref(s.slug)}
+                    href={h(serviceHref(s.slug))}
                     className="flex min-h-11 items-center justify-between border-b border-cream/10 text-base text-cream/85 hover:text-cream"
                   >
                     {s.name}
@@ -179,7 +188,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
               {subBrands.map((b) => (
                 <li key={b.slug}>
                   <Link
-                    href={b.href}
+                    href={h(b.href)}
                     className="flex min-h-11 items-center justify-between border-b border-cream/10 text-base text-cream/50 hover:text-cream"
                   >
                     {b.name}

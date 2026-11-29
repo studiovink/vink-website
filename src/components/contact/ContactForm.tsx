@@ -5,6 +5,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { sendContact } from "@/app/actions/contact";
 import { PillButton } from "@/components/ui/Button";
 import { SERVICE_EVENT } from "./QuoteLink";
+import { useT } from "@/components/i18n/LangProvider";
 import { cn } from "@/lib/cn";
 import { serviceOptions, type ContactField, type ContactState } from "@/lib/contact-schema";
 
@@ -19,6 +20,7 @@ export function ContactForm({
   brand?: "vink" | "numa";
 }) {
   // Formulario de líneas finas sobre fondo oscuro; el acento marca errores y detalles.
+  const { lang, t, h } = useT();
   const accent = brand === "numa" ? "[--accent:#b9c7a5]" : "[--accent:var(--color-rose)]";
   const [state, action, pending] = useActionState(sendContact, initial);
   const startedAt = useRef(0);
@@ -48,15 +50,19 @@ export function ContactForm({
   // Se adjunta al enviar: un reinicio del formulario no puede borrarlo.
   const submit = (formData: FormData) => {
     formData.set("started_at", String(startedAt.current));
+    formData.set("lang", lang);
     action(formData);
   };
 
   if (state.status === "success") {
     return (
       <div role="status" className={cn("border-t border-cream/20 pt-8 text-cream", accent)}>
-        <p className="display text-5xl">¡Gracias!</p>
+        <p className="display text-5xl">{t({ es: "¡Gracias!", en: "Thank you!" })}</p>
         <p className="mt-4 text-lg text-cream/80">
-          Recibimos tu mensaje. Revisaremos tu idea y nos pondremos en contacto contigo muy pronto.
+          {t({
+            es: "Recibimos tu mensaje. Revisaremos tu idea y nos pondremos en contacto contigo muy pronto.",
+            en: "We got your message. We'll review your idea and get in touch with you very soon.",
+          })}
         </p>
         <p className="display mt-8 text-2xl text-(--accent)">{brand === "numa" ? "NUMA Real Estate" : "Think with Vink."}</p>
       </div>
@@ -70,13 +76,13 @@ export function ContactForm({
   return (
     <form action={submit} noValidate className={cn("text-cream", accent)}>
       <p className="display text-3xl md:text-4xl">Tell us about your project.</p>
-      <p className="mt-2 text-sm text-cream/60">Nos encantaría conocer tu idea.</p>
+      <p className="mt-2 text-sm text-cream/60">{t({ es: "Nos encantaría conocer tu idea.", en: "We'd love to hear your idea." })}</p>
 
       <div className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2">
-        <Field label="¿Cómo te llamas?" name="name" defaultValue={val("name")} error={err("name")} autoComplete="name" required />
-        <Field label="¿Cuál es tu marca o negocio?" name="brand" defaultValue={val("brand")} error={err("brand")} autoComplete="organization" />
+        <Field label={t({ es: "¿Cómo te llamas?", en: "What's your name?" })} name="name" defaultValue={val("name")} error={err("name")} autoComplete="name" required />
+        <Field label={t({ es: "¿Cuál es tu marca o negocio?", en: "What's your brand or business?" })} name="brand" defaultValue={val("brand")} error={err("brand")} autoComplete="organization" />
         <Field
-          label="¿Cuál es tu correo electrónico?"
+          label={t({ es: "¿Cuál es tu correo electrónico?", en: "What's your email?" })}
           name="email"
           type="email"
           defaultValue={val("email")}
@@ -87,7 +93,7 @@ export function ContactForm({
         />
         <div className="md:col-span-2">
           <label htmlFor="service" className={labelClass}>
-            ¿Qué servicio te interesa? <span aria-hidden className="text-(--accent)">*</span>
+            {t({ es: "¿Qué servicio te interesa?", en: "Which service are you interested in?" })} <span aria-hidden className="text-(--accent)">*</span>
           </label>
           <select
             id="service"
@@ -100,11 +106,11 @@ export function ContactForm({
             className={inputClass(Boolean(err("service")))}
           >
             <option value="" disabled>
-              Selecciona una opción
+              {t({ es: "Selecciona una opción", en: "Select an option" })}
             </option>
             {serviceOptions.map((o) => (
               <option key={o.value} value={o.value}>
-                {o.label}
+                {t(o.label)}
               </option>
             ))}
           </select>
@@ -112,7 +118,7 @@ export function ContactForm({
         </div>
         <div className="md:col-span-2">
           <label htmlFor="message" className={labelClass}>
-            Cuéntanos sobre tu proyecto <span aria-hidden className="text-(--accent)">*</span>
+            {t({ es: "Cuéntanos sobre tu proyecto", en: "Tell us about your project" })} <span aria-hidden className="text-(--accent)">*</span>
           </label>
           <textarea
             id="message"
@@ -122,7 +128,10 @@ export function ContactForm({
             defaultValue={val("message")}
             aria-invalid={Boolean(err("message"))}
             aria-describedby={err("message") ? "message-error" : undefined}
-            placeholder="Qué tienes en mente, qué te gustaría crear o qué buscas mejorar…"
+            placeholder={t({
+              es: "Qué tienes en mente, qué te gustaría crear o qué buscas mejorar…",
+              en: "What you have in mind, what you'd like to create or what you want to improve…",
+            })}
             className={cn(inputClass(Boolean(err("message"))), "resize-y py-2")}
           />
           <FieldError id="message-error" message={err("message")} />
@@ -149,11 +158,14 @@ export function ContactForm({
             className="mt-0.5 size-5 shrink-0 accent-(--accent)"
           />
           <span>
-            He leído el{" "}
-            <Link href="/aviso-de-privacidad" className="font-semibold text-cream underline underline-offset-2">
-              Aviso de Privacidad
+            {t({ es: "He leído el", en: "I have read the" })}{" "}
+            <Link href={h("/aviso-de-privacidad")} className="font-semibold text-cream underline underline-offset-2">
+              {t({ es: "Aviso de Privacidad", en: "Privacy Notice" })}
             </Link>{" "}
-            y conozco cómo se utilizarán mis datos para atender mi solicitud.
+            {t({
+              es: "y conozco cómo se utilizarán mis datos para atender mi solicitud.",
+              en: "and understand how my data will be used to handle my request.",
+            })}
           </span>
         </label>
         <FieldError id="privacy-error" message={err("privacy")} />
@@ -166,7 +178,7 @@ export function ContactForm({
       )}
 
       <PillButton type="submit" variant="light" wide disabled={pending} className="mt-10">
-        {pending ? "Enviando…" : "Enviar solicitud"}
+        {pending ? t({ es: "Enviando…", en: "Sending…" }) : t({ es: "Enviar solicitud", en: "Send request" })}
       </PillButton>
     </form>
   );

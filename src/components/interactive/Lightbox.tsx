@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/components/i18n/LangProvider";
 
 export type LightboxItem = { key: string; label: string; thumb: ReactNode; full: ReactNode; className?: string };
 
@@ -11,6 +12,7 @@ export type LightboxItem = { key: string; label: string; thumb: ReactNode; full:
  * Teclado: Esc cierra, flechas navegan. El foco vuelve a la miniatura al cerrar.
  */
 export function LightboxGallery({ items, className }: { items: LightboxItem[]; className?: string }) {
+  const { t } = useT();
   const [open, setOpen] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -47,7 +49,7 @@ export function LightboxGallery({ items, className }: { items: LightboxItem[]; c
               }}
               type="button"
               onClick={() => setOpen(i)}
-              aria-label={`Abrir ${item.label}`}
+              aria-label={`${t({ es: "Abrir", en: "Open" })} ${item.label}`}
               className="group relative block w-full overflow-hidden rounded-xl"
             >
               <span className="block transition-transform duration-700 ease-vink group-hover:scale-[1.04]">
@@ -87,7 +89,7 @@ export function LightboxGallery({ items, className }: { items: LightboxItem[]; c
               ref={closeRef}
               type="button"
               onClick={() => setOpen(null)}
-              aria-label="Cerrar"
+              aria-label={t({ es: "Cerrar", en: "Close" })}
               className="absolute right-4 top-4 inline-flex size-12 items-center justify-center rounded-full bg-cream text-xl text-charcoal md:right-8 md:top-8"
             >
               ×
@@ -95,7 +97,7 @@ export function LightboxGallery({ items, className }: { items: LightboxItem[]; c
             <button
               type="button"
               onClick={() => setOpen((open - 1 + items.length) % items.length)}
-              aria-label="Anterior"
+              aria-label={t({ es: "Anterior", en: "Previous" })}
               className="absolute left-3 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/15 text-cream hover:bg-cream/25 md:left-8"
             >
               ←
@@ -103,7 +105,7 @@ export function LightboxGallery({ items, className }: { items: LightboxItem[]; c
             <button
               type="button"
               onClick={() => setOpen((open + 1) % items.length)}
-              aria-label="Siguiente"
+              aria-label={t({ es: "Siguiente", en: "Next" })}
               className="absolute right-3 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/15 text-cream hover:bg-cream/25 md:right-8"
             >
               →

@@ -79,9 +79,9 @@ export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMo
           className="object-cover"
         />
       )}
-      {asset.isConcept && (
-        <span className="absolute right-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-burgundy">
-          Campaña conceptual
+      {asset.isConcept && !quiet && (
+        <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.08em] text-cream/90 backdrop-blur">
+          Concept
         </span>
       )}
     </div>

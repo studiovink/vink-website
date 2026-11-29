@@ -9,8 +9,12 @@ import {
   subBrands,
   whatsappUrl,
 } from "@/content/site";
+import { href as toHref } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 
-export function Footer() {
+export async function Footer() {
+  const lang = await getLang();
+  const h = (p: string) => toHref(lang, p);
   const connect = [
     { label: `Instagram ${site.contact.instagramHandle}`, href: site.contact.instagram },
     ...site.contact.whatsapp.map((w) => ({ label: `WhatsApp · ${w.name}`, href: whatsappUrl(w.number) })),
@@ -22,15 +26,15 @@ export function Footer() {
       <div className="container-vink pt-20 md:pt-28">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Link href="/" aria-label="VINK Creative Studio — inicio" className="inline-block">
+            <Link href={h("/")} aria-label="VINK Creative Studio" className="inline-block">
               <Logo className="h-10 md:h-12" />
             </Link>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/70">{site.description}</p>
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/70">{site.description[lang]}</p>
           </div>
 
           <FooterColumn title="Explore" className="md:col-span-2 md:col-start-6">
             {mainNav.map((item) => (
-              <FooterLink key={item.label} href={item.href}>
+              <FooterLink key={item.label} href={h(item.href)}>
                 {item.label}
               </FooterLink>
             ))}
@@ -38,12 +42,12 @@ export function Footer() {
 
           <FooterColumn title="Services" className="md:col-span-2">
             {specialties.map((s) => (
-              <FooterLink key={s.slug} href={serviceHref(s.slug)}>
+              <FooterLink key={s.slug} href={h(serviceHref(s.slug))}>
                 {s.short}
               </FooterLink>
             ))}
             {subBrands.map((b) => (
-              <FooterLink key={b.slug} href={b.href}>
+              <FooterLink key={b.slug} href={h(b.href)}>
                 {b.name}
               </FooterLink>
             ))}
@@ -59,8 +63,8 @@ export function Footer() {
             </FooterColumn>
             <FooterColumn title="Legal">
               {legalNav.map((l) => (
-                <FooterLink key={l.href} href={l.href}>
-                  {l.label}
+                <FooterLink key={l.href} href={h(l.href)}>
+                  {l.label[lang]}
                 </FooterLink>
               ))}
             </FooterColumn>
@@ -72,7 +76,7 @@ export function Footer() {
         </p>
 
         <div className="flex flex-col gap-3 border-t border-cream/15 py-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 VINK Creative Studio. Todos los derechos reservados.</p>
+          <p>© 2026 VINK Creative Studio. {lang === "en" ? "All rights reserved." : "Todos los derechos reservados."}</p>
           <a href={`mailto:${site.contact.email}`} className="hover:text-cream">
             {site.contact.email}
           </a>

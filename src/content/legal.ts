@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+
 /*
  * Páginas legales (documento maestro, puntos 10.5 y 10.6).
  * Solo se incluye la introducción aprobada. Cada apartado lleva `pending`
@@ -135,3 +137,59 @@ export const termsAndConditions: LegalDocument = {
     },
   ],
 };
+
+/* ---- English ---- */
+
+const privacyPolicyEn: LegalDocument = {
+  title: "Privacy Notice",
+  eyebrow: "Privacy Policy",
+  updatedAt: null,
+  intro: [
+    "At VINK Creative Studio we value the privacy of the people who visit our website and get in touch with us.",
+    "The personal information you share with us will be used to answer your inquiries, respond to information requests, prepare quotes and follow up on the projects you'd like to develop with our studio.",
+    "We are committed to using your data responsibly, in accordance with applicable personal data protection laws.",
+    "In this notice you'll find information about the data we collect, the purposes for processing it and the mechanisms available to exercise your rights.",
+  ],
+  sections: [
+    { id: "responsable", title: "Data controller", pending: "Legal name of the controller, address and contact method." },
+    { id: "datos", title: "Data collected", pending: "Name, email, phone when requested, business and information shared voluntarily." },
+    { id: "finalidades", title: "Purposes", pending: "Answering inquiries, preparing quotes and following up on requests or projects." },
+    { id: "proveedores", title: "Third-party providers", pending: "External tools that process or store data (e.g. the form delivery service) and the applicable terms." },
+    { id: "arco", title: "ARCO rights", pending: "How to request access, rectification, cancellation or opposition." },
+    { id: "cookies", title: "Cookies", pending: "Which tracking technologies the site uses and for what purpose." },
+    { id: "cambios", title: "Changes to this notice", pending: "How we will communicate updates to this document." },
+  ],
+};
+
+const termsAndConditionsEn: LegalDocument = {
+  title: "Terms & Conditions",
+  eyebrow: "Terms & Conditions",
+  updatedAt: null,
+  intro: [
+    "Welcome to the VINK Creative Studio website.",
+    "This site presents our studio, the services we offer and some of the projects we develop, and makes it easy for people and businesses interested in working with us to get in touch.",
+    "While browsing this site, we recommend reviewing the terms of use described below.",
+    "VINK Creative Studio's services are developed according to each client's needs. Quotes, deliverables, timelines, payment terms and other agreements are set out in specific proposals or contracts.",
+    "The visual, graphic and written content published on this site is protected by the rights belonging to VINK Creative Studio or their respective owners.",
+  ],
+  sections: [
+    { id: "uso", title: "Use of the site", pending: "Conditions for browsing and viewing VINK's content." },
+    { id: "servicios", title: "Services", pending: "General information about our four specialties." },
+    { id: "cotizaciones", title: "Quotes", body: ["Every project is quoted individually."] },
+    {
+      id: "contratacion",
+      title: "Hiring",
+      body: [
+        "Scope, prices and timelines are formalized in a proposal or contract. These Terms & Conditions do not replace the service agreements we sign with clients.",
+      ],
+    },
+    { id: "propiedad-intelectual", title: "Intellectual property", pending: "Protection of the published content, designs, photos, videos and brand elements." },
+    { id: "ia", title: "Use of artificial intelligence", pending: "Possible conditions and limitations of external technology tools." },
+    { id: "enlaces", title: "External links", pending: "Terms applicable to third-party sites linked from our website." },
+    { id: "modificaciones", title: "Changes", pending: "Possibility of updating these terms and how changes will be communicated." },
+    { id: "contacto", title: "Contact", body: ["For any questions about this site, write to us at studiovink27@gmail.com."] },
+  ],
+};
+
+export const getPrivacyPolicy = (lang: Lang) => (lang === "en" ? privacyPolicyEn : privacyPolicy);
+export const getTerms = (lang: Lang) => (lang === "en" ? termsAndConditionsEn : termsAndConditions);

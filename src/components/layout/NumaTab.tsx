@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { getAsset } from "@/content/assets";
+import { useT } from "@/components/i18n/LangProvider";
+import { barePath } from "@/lib/i18n";
 
 /**
  * Pestaña fija hacia la landing de NUMA Real Estate.
@@ -12,7 +14,8 @@ import { getAsset } from "@/content/assets";
  * Aparece después del hero para no competir con la primera impresión.
  */
 export function NumaTab() {
-  const pathname = usePathname();
+  const pathname = barePath(usePathname());
+  const { t, h } = useT();
   const [visible, setVisible] = useState(pathname !== "/");
   const logo = getAsset("numa.logo.black");
 
@@ -26,8 +29,8 @@ export function NumaTab() {
 
   return (
     <Link
-      href="/numa-real-estate"
-      aria-label="Ir a NUMA Real Estate, submarca de VINK para propiedades, hoteles y yates"
+      href={h("/numa-real-estate")}
+      aria-label={t({ es: "Ir a NUMA Real Estate, submarca de VINK para propiedades, hoteles y yates", en: "Go to NUMA Real Estate, VINK's sub-brand for properties, hotels and yachts" })}
       className={cn(
         "group fixed z-40 flex items-center gap-2 bg-white text-charcoal transition-all duration-500 ease-vink",
         // Celular: píldora inferior izquierda

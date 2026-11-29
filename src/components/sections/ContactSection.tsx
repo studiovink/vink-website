@@ -1,10 +1,12 @@
 import { ContactForm } from "@/components/contact/ContactForm";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
-import { contact } from "@/content/home";
+import { homeContent } from "@/content/home";
+import { getLang } from "@/lib/lang";
 import { site, whatsappUrl } from "@/content/site";
 
-export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
+export async function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
   const Heading = headingLevel;
+  const { contact } = homeContent(await getLang());
 
   return (
     <section id="contact" className="bg-burgundy pb-24 pt-32 text-cream md:pb-32 md:pt-40">
@@ -34,7 +36,7 @@ export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
                 {site.contact.whatsapp.map((w) => (
                   <li key={w.number}>
                     <a
-                      href={whatsappUrl(w.number, `Hola ${w.name}, tengo una idea para mi marca.`)}
+                      href={whatsappUrl(w.number, contact.whatsappMessage(w.name))}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex items-center justify-between gap-3 rounded-2xl border border-cream/20 px-4 py-3 transition-colors hover:border-cream/60 hover:bg-white/5"
@@ -61,7 +63,7 @@ export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
             </Reveal>
 
             <Reveal className="mt-14" delay={0.15}>
-              <p className="label text-cream/70">¿Qué sucede después?</p>
+              <p className="label text-cream/70">{contact.next}</p>
               <ol className="mt-5 border-t border-cream/15">
                 {contact.steps.map((s) => (
                   <li key={s.n} className="grid grid-cols-[3rem_1fr] gap-2 border-b border-cream/15 py-4">

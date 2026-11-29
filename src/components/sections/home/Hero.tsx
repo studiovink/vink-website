@@ -2,14 +2,18 @@ import Link from "next/link";
 import { LiveClock } from "@/components/interactive/LiveClock";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
-import { hero } from "@/content/home";
+import { homeContent } from "@/content/home";
+import { href as toHref } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { serviceHref, specialties } from "@/content/site";
 
 /**
  * Inicio editorial: foto/video a pantalla completa con tinte vino que se
  * funde en negro, "VINK®" y "STUDIO" escalonados, servicios y hora local.
  */
-export function Hero() {
+export async function Hero() {
+  const lang = await getLang();
+  const { hero } = homeContent(lang);
   return (
     <section aria-label="VINK Creative Studio" className="relative isolate overflow-hidden bg-ink text-cream">
       <MediaSlot id="hero.video" fill priority className="-z-30" />
@@ -41,7 +45,7 @@ export function Hero() {
             <ul className="display mt-5 text-2xl uppercase leading-[1.05] md:text-[2rem]">
               {specialties.map((s) => (
                 <li key={s.slug}>
-                  <Link href={serviceHref(s.slug)} className="transition-colors hover:text-cream/60">
+                  <Link href={toHref(lang, serviceHref(s.slug))} className="transition-colors hover:text-cream/60">
                     {s.short}
                   </Link>
                 </li>
@@ -49,7 +53,7 @@ export function Hero() {
             </ul>
           </Reveal>
           <Reveal delay={0.6} className="md:text-right">
-            <p className="label text-cream/55">Los Cabos · Hora local</p>
+            <p className="label text-cream/55">{lang === "en" ? "Los Cabos · Local time" : "Los Cabos · Hora local"}</p>
             <LiveClock timeZone="America/Mazatlan" className="display mt-2 text-2xl uppercase leading-[1.1] md:text-[2rem]" />
           </Reveal>
         </div>

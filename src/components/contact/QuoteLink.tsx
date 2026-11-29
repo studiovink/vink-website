@@ -3,6 +3,7 @@
 import type { ComponentProps } from "react";
 import { PillLink } from "@/components/ui/Button";
 import type { ServiceSlug } from "@/content/site";
+import { useT } from "@/components/i18n/LangProvider";
 
 export const SERVICE_EVENT = "vink:select-service";
 
@@ -19,10 +20,11 @@ export function QuoteLink({
   /** Página donde está el formulario (por defecto, la principal). */
   page?: string;
 }) {
+  const { h } = useT();
   return (
     <PillLink
       {...props}
-      href={`${page}?service=${service}#contact`}
+      href={`${h(page)}?service=${service}#contact`}
       onClick={() => window.dispatchEvent(new CustomEvent(SERVICE_EVENT, { detail: service }))}
     />
   );

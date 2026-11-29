@@ -5,12 +5,16 @@ import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { PillLink } from "@/components/ui/Button";
+import { getAsset, type AssetId } from "@/content/assets";
 import type { ServicePage } from "@/content/service-pages";
 import { cn } from "@/lib/cn";
+import { href as toHref } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import type { Theme } from "./theme";
 
 /** Encabezado común de cada especialidad: número, nombre gigante, intro, CTA y medio principal. */
-export function SpecialtyIntro({ page, index, theme }: { page: ServicePage; index: number; theme: Theme }) {
+export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage; index: number; theme: Theme }) {
+  const lang = await getLang();
   return (
     <div className="container-vink">
       <Reveal className={cn("flex flex-wrap items-baseline justify-between gap-3 border-b pb-5", theme.rule)}>
@@ -37,20 +41,27 @@ export function SpecialtyIntro({ page, index, theme }: { page: ServicePage; inde
               {page.primaryCta}
             </QuoteLink>
             {page.secondaryCta && (
-              <PillLink href={page.secondaryCta.href} variant="burgundy">
+              <PillLink href={toHref(lang, page.secondaryCta.href)} variant="burgundy">
                 {page.secondaryCta.label}
               </PillLink>
             )}
           </div>
         </Reveal>
         <Reveal className="lg:col-span-7" delay={0.1}>
-          <div className="overflow-hidden rounded-2xl">
-            <MediaSlot id={page.heroMedia} sizes="(min-width: 1024px) 58vw, 100vw" />
+          <div className="relative aspect-video overflow-hidden rounded-2xl">
+            <MediaSlot id={heroMedia(page)} fill sizes="(min-width: 1024px) 58vw, 100vw" />
           </div>
         </Reveal>
       </div>
     </div>
   );
+}
+
+/** Medio principal; si aún no existe, usa la imagen de la especialidad. */
+function heroMedia(page: ServicePage): AssetId {
+  if (getAsset(page.heroMedia).src) return page.heroMedia;
+  const fallback = `services.${page.slug}` as AssetId;
+  return getAsset(fallback).src ? fallback : page.heroMedia;
 }
 
 /** "¿Qué es…?": frase que se revela con el scroll + texto. */
@@ -71,7 +82,8 @@ export function WhatIs({ page, theme }: { page: ServicePage; theme: Theme }) {
 }
 
 /** Servicios de la especialidad en lista desplegable. */
-export function Offerings({ page, theme }: { page: ServicePage; theme: Theme }) {
+export async function Offerings({ page, theme }: { page: ServicePage; theme: Theme }) {
+  const lang = await getLang();
   return (
     <div className="container-vink">
       <Reveal>
@@ -91,7 +103,7 @@ export function Offerings({ page, theme }: { page: ServicePage; theme: Theme }) 
                   {o.includes && (
                     <>
                       <p className={cn("text-xs font-semibold uppercase tracking-[0.16em]", theme.muted)}>
-                        Puede incluir
+                        {lang === "en" ? "May include" : "Puede incluir"}
                       </p>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {o.includes.map((inc) => (

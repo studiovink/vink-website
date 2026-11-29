@@ -3,11 +3,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PillLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { WorkCard } from "@/components/work/WorkCard";
-import { work } from "@/content/home";
+import { homeContent } from "@/content/home";
+import { href as toHref } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { visibleProjects } from "@/content/projects";
 
 /** 10 — Our Work: "Latest Works" con cuadrícula de proyectos. */
-export function SignatureWorkSection() {
+export async function SignatureWorkSection() {
+  const lang = await getLang();
+  const { work } = homeContent(lang);
   const featured = visibleProjects.filter((p) => p.featured).slice(0, 4);
   const highlights = featured.length ? featured : visibleProjects.slice(0, 4);
   const hasProjects = highlights.length > 0;
@@ -28,15 +32,15 @@ export function SignatureWorkSection() {
           <Reveal delay={0.1} className="lg:pt-4">
             <p className="display text-title">{work.title}</p>
             <p className="mt-4 max-w-lg text-base text-cream/65">
-              {hasProjects ? "Different brands. Different ideas. Made with Vink." : work.empty}
+              {hasProjects ? work.lead : work.empty}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {hasProjects && (
-                <PillLink href="/work" variant="dark">
-                  View all work
+                <PillLink href={toHref(lang, "/work")} variant="dark">
+                  {work.viewAll}
                 </PillLink>
               )}
-              <PillLink href="/#contact" variant="light">
+              <PillLink href={toHref(lang, "/#contact")} variant="light">
                 {work.cta}
               </PillLink>
             </div>
@@ -48,7 +52,7 @@ export function SignatureWorkSection() {
             {highlights.map((p, i) => (
               <li key={p.slug}>
                 <Reveal delay={(i % 2) * 0.08}>
-                  <WorkCard project={p} />
+                  <WorkCard project={p} lang={lang} />
                 </Reveal>
               </li>
             ))}
@@ -58,7 +62,7 @@ export function SignatureWorkSection() {
             <div className="relative aspect-[16/8] overflow-hidden rounded-xl">
               <MediaSlot id="work.signature" fill videoMode="preview" sizes="100vw" />
               <span className="absolute right-4 top-4 rounded-full bg-cream px-3 py-1 text-[11px] uppercase tracking-[0.03em] text-charcoal">
-                Próximamente
+                {work.soon}
               </span>
             </div>
           </Reveal>

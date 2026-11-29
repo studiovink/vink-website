@@ -4,14 +4,16 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { NumaLogo } from "@/components/brand/NumaLogo";
+import { useT } from "@/components/i18n/LangProvider";
+import { LangSwitch } from "@/components/i18n/LangSwitch";
 import { cn } from "@/lib/cn";
 
 const links = [
-  { label: "Nosotros", href: "#about" },
-  { label: "Para quién", href: "#selected" },
-  { label: "Servicios", href: "#services" },
-  { label: "Mercados", href: "#markets" },
-  { label: "Contacto", href: "#contact" },
+  { label: { es: "Nosotros", en: "About" }, href: "#about" },
+  { label: { es: "Para quién", en: "Who it's for" }, href: "#selected" },
+  { label: { es: "Servicios", en: "Services" }, href: "#services" },
+  { label: { es: "Mercados", en: "Markets" }, href: "#markets" },
+  { label: { es: "Contacto", en: "Contact" }, href: "#contact" },
 ];
 
 /**
@@ -19,6 +21,7 @@ const links = [
  * blanco al bajar (logo negro). "MENU +" abre un menú a pantalla completa.
  */
 export function NumaHeader() {
+  const { t, h } = useT();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -51,14 +54,17 @@ export function NumaHeader() {
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-cream"
         >
-          Saltar al contenido
+          {t({ es: "Saltar al contenido", en: "Skip to content" })}
         </a>
-        <div className="container-vink flex h-16 items-center justify-between md:h-20">
-          <Link href="/numa-real-estate" aria-label="NUMA Real Estate — inicio" onClick={() => setOpen(false)}>
-            <NumaLogo variant={light ? "white" : "black"} className="h-5 md:h-6" />
-          </Link>
+        <div className="container-vink flex h-20 items-center justify-between md:h-24">
+          <div className="flex flex-col items-start gap-1.5">
+            <LangSwitch tone={light ? "dark" : "light"} />
+            <Link href={h("/numa-real-estate")} aria-label="NUMA Real Estate" onClick={() => setOpen(false)}>
+              <NumaLogo variant={light ? "white" : "black"} className="h-5 md:h-6" />
+            </Link>
+          </div>
           <div className="flex items-center gap-6">
-            <Link href="/" className="hidden text-[11px] font-medium uppercase tracking-[0.06em] opacity-70 hover:opacity-100 sm:block">
+            <Link href={h("/")} className="hidden text-[11px] font-medium uppercase tracking-[0.06em] opacity-70 hover:opacity-100 sm:block">
               by VINK
             </Link>
             <button
@@ -68,7 +74,7 @@ export function NumaHeader() {
               onClick={() => setOpen((o) => !o)}
               className="inline-flex min-h-10 items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em]"
             >
-              {open ? "Cerrar" : "Menu"}
+              {open ? t({ es: "Cerrar", en: "Close" }) : "Menu"}
               <span aria-hidden className={cn("text-base transition-transform duration-300", open && "rotate-45")}>
                 +
               </span>
@@ -99,17 +105,17 @@ export function NumaHeader() {
                     className="border-b border-charcoal/10"
                   >
                     <a href={l.href} onClick={() => setOpen(false)} className="display block py-3 text-5xl hover:text-numa md:text-7xl">
-                      {l.label}
+                      {t(l.label)}
                     </a>
                   </motion.li>
                 ))}
               </ul>
               <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-sm">
                 <a href="#contact" onClick={() => setOpen(false)} className="font-medium underline underline-offset-4">
-                  Cotizar mi propiedad
+                  {t({ es: "Cotizar mi propiedad", en: "Quote my property" })}
                 </a>
-                <Link href="/" className="text-charcoal/60 hover:text-charcoal">
-                  Una submarca de VINK Creative Studio →
+                <Link href={h("/")} className="text-charcoal/60 hover:text-charcoal">
+                  {t({ es: "Una submarca de VINK Creative Studio", en: "A sub-brand of VINK Creative Studio" })} →
                 </Link>
               </div>
             </div>

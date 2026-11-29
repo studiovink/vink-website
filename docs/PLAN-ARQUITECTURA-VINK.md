@@ -469,3 +469,9 @@ Tengo sus nombres (Pau y Dany), pero no sus roles ni bios individuales. Dejo los
 1. Logo de VINK (SVG). Si no está, uso un wordmark provisional.
 2. Respuestas a D1–D7.
 3. (Puede esperar) correo, WhatsApp e Instagram oficiales; datos legales; proyectos reales autorizados; fotos; piezas de Higgsfield.
+
+## Actualización — Portafolio, ejemplos web en vivo e idiomas (nov 2026)
+
+- **Portafolio:** 8 proyectos conceptuales en `src/content/projects.ts` (VELA, Olma, The Sunday Club, RUIDO, FUSO, CLARA, MOZVAR, ZUNVO), todos con la etiqueta "Proyecto conceptual". Medios en `public/media/projects/<slug>/`, registrados en `assets.ts` (sección "Portafolio").
+- **Ejemplos web en vivo:** los sitios completos viven en `public/examples/{fuso,clara,mozvar}/` y se muestran navegables con `<LiveSites />` (Web Studio y página de cada proyecto web). Para agregar otro: copia la carpeta del sitio y añádelo a la lista `sites` de `LiveSites.tsx`.
+- **Idiomas ES / EN:** español en `/…`, inglés en `/en/…` (`src/proxy.ts` reescribe internamente a `/es`). Rutas bajo `src/app/[lang]/`; los Server Components leen el idioma con `getLang()` (`next/root-params`) y los Client Components con `useT()`. Textos: `home.ts`, `services.ts`, `service-pages.ts` + `service-pages.en.ts`, `numa.ts`, `legal.ts`, `projects.ts`. El interruptor `<LangSwitch />` está arriba del logo y conserva la página y la posición.

@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+import { servicePagesEn } from "./service-pages.en";
 import type { AssetId } from "./assets";
 import type { ServiceSlug } from "./site";
 
@@ -438,6 +440,6 @@ export const servicePages: ServicePage[] = [
   },
 ];
 
-export function getServicePage(slug: string) {
-  return servicePages.find((s) => s.slug === slug);
+export function getServicePage(slug: string, lang: Lang = "es") {
+  return (lang === "en" ? servicePagesEn : servicePages).find((s) => s.slug === slug);
 }

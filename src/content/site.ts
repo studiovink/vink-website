@@ -1,3 +1,5 @@
+import type { L } from "@/lib/i18n";
+
 /*
  * Datos globales del sitio. Lo marcado con `null` está pendiente:
  * los componentes ocultan automáticamente un enlace sin URL.
@@ -7,9 +9,14 @@ export const site = {
   name: "VINK Creative Studio",
   shortName: "VINK",
   tagline: "Think with Vink.",
-  concept: "Ideas humanas. Posibilidades extraordinarias.",
-  description:
-    "Estudio creativo y digital. Creatividad, estrategia, diseño y tecnología para marcas que quieren ir más allá.",
+  concept: {
+    es: "Ideas humanas. Posibilidades extraordinarias.",
+    en: "Human ideas. Extraordinary possibilities.",
+  } as L,
+  description: {
+    es: "Estudio creativo y digital. Creatividad, estrategia, diseño y tecnología para marcas que quieren ir más allá.",
+    en: "Creative and digital studio. Creativity, strategy, design and technology for brands that want to go further.",
+  } as L,
   /** Dominio definitivo — pendiente. Se usa para SEO y Open Graph. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "es_MX",
@@ -39,31 +46,31 @@ export const specialties: {
   slug: ServiceSlug;
   name: string;
   short: string;
-  summary: string;
+  summary: L;
 }[] = [
   {
     slug: "creative-studio",
     name: "VINK Creative Studio",
     short: "Creative Studio",
-    summary: "Producción visual e IA",
+    summary: { es: "Producción visual e IA", en: "Visual production & AI" },
   },
   {
     slug: "branding",
     name: "VINK Branding",
     short: "Branding",
-    summary: "Identidad de marca",
+    summary: { es: "Identidad de marca", en: "Brand identity" },
   },
   {
     slug: "web-studio",
     name: "VINK Web Studio",
     short: "Web Studio",
-    summary: "Diseño y desarrollo web",
+    summary: { es: "Diseño y desarrollo web", en: "Web design & development" },
   },
   {
     slug: "social-content",
     name: "VINK Social & Content",
     short: "Social & Content",
-    summary: "Gestión mensual de redes sociales",
+    summary: { es: "Gestión mensual de redes sociales", en: "Monthly social media management" },
   },
 ];
 
@@ -75,7 +82,7 @@ export const subBrands = [
   {
     slug: "numa-real-estate",
     name: "NUMA Real Estate",
-    summary: "Marketing para propiedades, hoteles y yates",
+    summary: { es: "Marketing para propiedades, hoteles y yates", en: "Marketing for properties, hotels and yachts" },
     href: "/numa-real-estate",
   },
 ] as const;
@@ -89,6 +96,6 @@ export const mainNav = [
 ] as const;
 
 export const legalNav = [
-  { label: "Aviso de Privacidad", href: "/aviso-de-privacidad" },
-  { label: "Términos y Condiciones", href: "/terminos-y-condiciones" },
+  { label: { es: "Aviso de Privacidad", en: "Privacy Notice" }, href: "/aviso-de-privacidad" },
+  { label: { es: "Términos y Condiciones", en: "Terms & Conditions" }, href: "/terminos-y-condiciones" },
 ] as const;

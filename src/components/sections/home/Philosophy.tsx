@@ -1,7 +1,8 @@
 import { ProcessTimeline } from "@/components/interactive/ProcessTimeline";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { philosophy } from "@/content/home";
+import { homeContent } from "@/content/home";
+import { getLang } from "@/lib/lang";
 
 /* Íconos de línea fina para los cuatro pilares */
 const icons = [
@@ -33,7 +34,8 @@ const icons = [
 ];
 
 /** 04 — Our Philosophy: pilares en columnas + proceso de trabajo. */
-export function Philosophy() {
+export async function Philosophy() {
+  const { philosophy } = homeContent(await getLang());
   return (
     <section className="bg-ink py-24 text-cream md:py-32">
       <div className="container-vink">

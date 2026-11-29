@@ -2,12 +2,16 @@ import { HoverPreviewList } from "@/components/interactive/HoverPreviewList";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { services } from "@/content/home";
-import { specialtiesDetail } from "@/content/services";
+import { homeContent } from "@/content/home";
+import { getSpecialtiesDetail } from "@/content/services";
+import { href as toHref } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { serviceHref } from "@/content/site";
 
 /** 05 — Our Services: lista editorial con vista previa que sigue al cursor. */
-export function OurServices() {
+export async function OurServices() {
+  const lang = await getLang();
+  const { services } = homeContent(lang);
   return (
     <section id="services" className="bg-ink-2 py-24 md:py-32">
       <div className="container-vink">
@@ -19,9 +23,9 @@ export function OurServices() {
 
         <div className="mt-14">
           <HoverPreviewList
-            rows={specialtiesDetail.map((s, i) => ({
+            rows={getSpecialtiesDetail(lang).map((s, i) => ({
               key: s.slug,
-              href: serviceHref(s.slug),
+              href: toHref(lang, serviceHref(s.slug)),
               index: i + 1,
               title: s.name,
               description: s.tagline,

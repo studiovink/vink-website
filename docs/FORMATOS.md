@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **2 de 44** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **20 de 44** archivos.
 
 ## Cómo agregar un archivo
 
@@ -30,18 +30,18 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
-| ⬜ | `services.creative-studio` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-creative-4x5.jpg` | Pieza representativa de la campaña conceptual (Pieza 01). |
-| ⬜ | `services.branding` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-branding-4x5.jpg` | Identidad y aplicaciones de un proyecto real de branding. |
-| ⬜ | `services.web-studio` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-web-4x5.jpg` | Captura real de un sitio publicado, en marco de dispositivo. |
-| ⬜ | `services.social-content` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-social-4x5.jpg` | Reel o carrusel real y autorizado. |
+| ✅ | `services.creative-studio` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-creative-4x5.webp` | Pieza representativa de la campaña conceptual (Pieza 01). |
+| ✅ | `services.branding` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-branding-4x5.webp` | Identidad y aplicaciones de un proyecto real de branding. |
+| ✅ | `services.web-studio` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-web-4x5.webp` | Captura real de un sitio publicado, en marco de dispositivo. |
+| ✅ | `services.social-content` | Imagen | 4:5 · mín. 1200 px | `public/media/services/service-social-4x5.webp` | Reel o carrusel real y autorizado. |
 
 ## Video o imagen principal de cada especialidad
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
 | ⬜ | `service-hero.creative-studio` | Video | 16:9 · mín. 1920 px | `public/media/services/hero-creative-16x9.mp4` | Clip de 6–10 s de la campaña conceptual (Pieza 01) para el encabezado de Creative Studio. Sin texto quemado. |
-| ⬜ | `service-hero.branding` | Imagen | 16:9 · mín. 2000 px | `public/media/services/hero-branding-16x9.jpg` | Presentación de un sistema de marca real: logo, colores y aplicaciones. |
-| ⬜ | `service-hero.web-studio` | Imagen | 16:9 · mín. 2000 px | `public/media/services/hero-web-16x9.jpg` | Mockup de un sitio real de VINK en laptop y celular. |
+| ✅ | `service-hero.branding` | Imagen | 16:9 · mín. 2000 px | `public/media/services/hero-branding-16x9.webp` | Presentación de un sistema de marca real: logo, colores y aplicaciones. |
+| ✅ | `service-hero.web-studio` | Imagen | 16:9 · mín. 2000 px | `public/media/services/hero-web-16x9.webp` | Mockup de un sitio real de VINK en laptop y celular. |
 | ⬜ | `service-hero.social-content` | Video | 16:9 · mín. 1920 px | `public/media/services/hero-social-16x9.mp4` | Montaje de reels y carruseles reales y autorizados. |
 
 ## Creative Studio
@@ -57,31 +57,31 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
-| ⬜ | `branding.identity` | Imagen | 16:9 · mín. 2000 px | `public/media/branding/identity-16x9.jpg` | Lámina de identidad de un proyecto real: logo, paleta y tipografías. |
+| ✅ | `branding.identity` | Imagen | 16:9 · mín. 2000 px | `public/media/branding/identity-16x9.webp` | Lámina de identidad de un proyecto real: logo, paleta y tipografías. |
 | ⬜ | `branding.app.cards` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-cards-4x3.jpg` | Aplicación real: tarjetas de presentación. Puede presentarse en un escenario generado con Higgsfield. |
-| ⬜ | `branding.app.labels` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-labels-4x3.jpg` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
-| ⬜ | `branding.app.packaging` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-packaging-4x3.jpg` | Aplicación real: empaques. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.labels` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-labels-4x3.webp` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.packaging` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-packaging-4x3.webp` | Aplicación real: empaques. Puede presentarse en un escenario generado con Higgsfield. |
 | ⬜ | `branding.app.menus` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-menus-4x3.jpg` | Aplicación real: menús. Puede presentarse en un escenario generado con Higgsfield. |
 | ⬜ | `branding.app.stationery` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-stationery-4x3.jpg` | Aplicación real: papelería. Puede presentarse en un escenario generado con Higgsfield. |
-| ⬜ | `branding.app.social` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-social-4x3.jpg` | Aplicación real: plantillas para redes. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.social` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-social-4x3.webp` | Aplicación real: plantillas para redes. Puede presentarse en un escenario generado con Higgsfield. |
 
 ## Web Studio
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
-| ⬜ | `web.desktop` | Imagen | 1440:900 · mín. 1440 px | `public/media/web/site-desktop.jpg` | Captura real a 1440×900 de un sitio publicado. |
-| ⬜ | `web.mobile` | Imagen | 390:844 · mín. 390 px | `public/media/web/site-mobile.jpg` | Captura real a 390×844 (o 3x) del mismo sitio en celular. |
+| ✅ | `web.desktop` | Imagen | 1440:900 · mín. 1440 px | `public/media/web/site-desktop.webp` | Captura real a 1440×900 de un sitio publicado. |
+| ✅ | `web.mobile` | Imagen | 390:844 · mín. 390 px | `public/media/web/site-mobile.webp` | Captura real a 390×844 (o 3x) del mismo sitio en celular. |
 
 ## Social & Content
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
-| ⬜ | `social.item.1` | Video | 9:16 · mín. 1080 px | `public/media/social/item-1.mp4` | Reel real y autorizado (9:16). |
-| ⬜ | `social.item.2` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-2.jpg` | Carrusel o post real y autorizado (4:5). |
-| ⬜ | `social.item.3` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-3.jpg` | Carrusel o post real y autorizado (4:5). |
-| ⬜ | `social.item.4` | Video | 9:16 · mín. 1080 px | `public/media/social/item-4.mp4` | Reel real y autorizado (9:16). |
-| ⬜ | `social.item.5` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-5.jpg` | Carrusel o post real y autorizado (4:5). |
-| ⬜ | `social.item.6` | Video | 9:16 · mín. 1080 px | `public/media/social/item-6.mp4` | Reel real y autorizado (9:16). |
+| ✅ | `social.item.1` | Video | 9:16 · mín. 1080 px | `public/media/social/item-1.mp4` | Reel real y autorizado (9:16). |
+| ✅ | `social.item.2` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-2.webp` | Carrusel o post real y autorizado (4:5). |
+| ✅ | `social.item.3` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-3.webp` | Carrusel o post real y autorizado (4:5). |
+| ✅ | `social.item.4` | Video | 9:16 · mín. 1080 px | `public/media/social/item-4.mp4` | Reel real y autorizado (9:16). |
+| ✅ | `social.item.5` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-5.webp` | Carrusel o post real y autorizado (4:5). |
+| ✅ | `social.item.6` | Video | 9:16 · mín. 1080 px | `public/media/social/item-6.mp4` | Reel real y autorizado (9:16). |
 
 ## Our Work
 

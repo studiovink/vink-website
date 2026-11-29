@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/i18n";
 import type { AssetId } from "./assets";
 import type { ServiceSlug } from "./site";
 
@@ -87,3 +88,43 @@ export const specialtiesDetail: Specialty[] = [
     },
   },
 ];
+
+const specialtiesDetailEn: Specialty[] = [
+  {
+    ...specialtiesDetail[0],
+    tagline: "Visual production that takes ideas further.",
+    description:
+      "Commercial photography, ad videos, hybrid content and visual campaigns that combine creative direction with advanced production tools.",
+    engagement: "Per project",
+    cta: "Quote a production",
+  },
+  {
+    ...specialtiesDetail[1],
+    tagline: "Brands with identity, personality and purpose.",
+    description: "We create and transform visual identities so every brand has a clear, recognizable and consistent personality.",
+    offerings: ["Brand Identity", "Brand Applications"],
+    engagement: "Per project",
+    cta: "Create my brand",
+  },
+  {
+    ...specialtiesDetail[2],
+    tagline: "Digital experiences that combine design and functionality.",
+    description: "We design attractive, functional digital experiences, from landing pages to complete websites.",
+    engagement: "Per project",
+    cta: "Build my website",
+  },
+  {
+    ...specialtiesDetail[3],
+    tagline: "It's not about posting more. It's about communicating better.",
+    description:
+      "Your brand has something to say. We help you say it month after month, with a custom monthly proposal.",
+    engagement: "Custom monthly plan",
+    cta: "Let's talk about your brand",
+    addOn: {
+      name: "Meta Ads Management",
+      note: "Optional add-on service. Quote and ad budget are separate.",
+    },
+  },
+];
+
+export const getSpecialtiesDetail = (lang: Lang) => (lang === "en" ? specialtiesDetailEn : specialtiesDetail);

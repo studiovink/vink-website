@@ -1,14 +1,16 @@
-import { DeviceToggle } from "@/components/interactive/DeviceToggle";
-import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
+import { LiveSites } from "@/components/interactive/LiveSites";
 import { getServicePage } from "@/content/service-pages";
+import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
 import { Closing, Needs, Process, SpecialtyIntro } from "./parts";
 import { themes } from "./theme";
 
 /** 08 — Web Studio: Landing Pages, Business Websites y Digital Catalogs. */
-export function WebStudioSection() {
-  const page = getServicePage("web-studio")!;
+export async function WebStudioSection() {
+  const lang = await getLang();
+  const en = lang === "en";
+  const page = getServicePage("web-studio", lang)!;
   const t = themes.ink;
 
   return (
@@ -55,17 +57,23 @@ export function WebStudioSection() {
         </ul>
       </div>
 
-      {/* Demostración escritorio / celular */}
+      {/* Ejemplos en vivo: los sitios reales, navegables dentro de la página */}
       <div className="container-vink">
-        <Reveal className="text-center">
-          <p className={cn("label", t.accent)}>Desktop · Mobile</p>
-          <h3 className="display mt-4 text-headline">Diseño que conecta en cualquier pantalla.</h3>
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className={cn("label", t.accent)}>{en ? "Live examples · Desktop · Mobile" : "Ejemplos en vivo · Desktop · Mobile"}</p>
+            <h3 className="display mt-4 text-headline">
+              {en ? "Design that connects on any screen." : "Diseño que conecta en cualquier pantalla."}
+            </h3>
+          </div>
+          <p className={cn("text-base lg:col-span-4 lg:col-start-9", t.muted)}>
+            {en
+              ? "These aren't screenshots: scroll, click and explore each site right here."
+              : "No son capturas: haz scroll, da clic y explora cada sitio aquí mismo."}
+          </p>
         </Reveal>
         <Reveal className="mt-10" delay={0.1}>
-          <DeviceToggle
-            desktop={<MediaSlot id="web.desktop" sizes="(min-width: 1024px) 64rem, 100vw" />}
-            mobile={<MediaSlot id="web.mobile" sizes="20rem" quiet />}
-          />
+          <LiveSites />
         </Reveal>
       </div>
 

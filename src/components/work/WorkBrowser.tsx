@@ -6,6 +6,7 @@ import { useState } from "react";
 import { productionTypeLabels, type ProductionType, type Project } from "@/content/projects";
 import { specialties, type ServiceSlug } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { useT } from "@/components/i18n/LangProvider";
 import { WorkCard } from "./WorkCard";
 
 type Filter = "all" | ServiceSlug;
@@ -38,6 +39,7 @@ function WorkGrid({
   initialSub: SubFilter;
   syncUrl?: boolean;
 }) {
+  const { lang, t } = useT();
   const [filter, setFilter] = useState<Filter>(initial);
   const [sub, setSub] = useState<SubFilter>(initialSub);
 
@@ -57,13 +59,14 @@ function WorkGrid({
       (filter === "all" || p.categories.includes(filter)) &&
       (filter !== "creative-studio" || sub === "all" || p.productionTypes?.includes(sub)),
   );
-  const label = filter === "all" ? "Todos" : specialties.find((s) => s.slug === filter)?.short;
+  const all = t({ es: "Todos", en: "All" });
+  const label = filter === "all" ? all : specialties.find((s) => s.slug === filter)?.short;
 
   return (
     <div>
-      <div role="group" aria-label="Filtrar proyectos por especialidad" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t({ es: "Filtrar proyectos por especialidad", en: "Filter projects by specialty" })} className="flex flex-wrap gap-2">
         <Chip active={filter === "all"} onClick={() => update("all", "all")} count={count("all")}>
-          Todos
+          {all}
         </Chip>
         {specialties.map((s) => (
           <Chip key={s.slug} active={filter === s.slug} onClick={() => update(s.slug, "all")} count={count(s.slug)}>
@@ -80,13 +83,13 @@ function WorkGrid({
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <div role="group" aria-label="Filtrar por tipo de producción" className="flex flex-wrap gap-2 pt-3">
+            <div role="group" aria-label={t({ es: "Filtrar por tipo de producción", en: "Filter by production type" })} className="flex flex-wrap gap-2 pt-3">
               <Chip small active={sub === "all"} onClick={() => update("creative-studio", "all")}>
-                Toda la producción
+                {t({ es: "Toda la producción", en: "All production" })}
               </Chip>
               {(Object.keys(productionTypeLabels) as ProductionType[]).map((k) => (
                 <Chip key={k} small active={sub === k} onClick={() => update("creative-studio", k)}>
-                  {productionTypeLabels[k]}
+                  {t(productionTypeLabels[k])}
                 </Chip>
               ))}
             </div>
@@ -95,7 +98,7 @@ function WorkGrid({
       </AnimatePresence>
 
       <p aria-live="polite" className="mt-6 text-sm text-cream/65">
-        {shown.length === 1 ? "1 proyecto" : `${shown.length} proyectos`} · {label}
+        {shown.length === 1 ? t({ es: "1 proyecto", en: "1 project" }) : `${shown.length} ${t({ es: "proyectos", en: "projects" })}`} · {label}
       </p>
 
       {shown.length > 0 ? (
@@ -113,7 +116,7 @@ function WorkGrid({
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(wide && "md:col-span-2")}
                 >
-                  <WorkCard project={p} wide={wide} />
+                  <WorkCard project={p} lang={lang} wide={wide} />
                 </motion.li>
               );
             })}
@@ -121,11 +124,11 @@ function WorkGrid({
         </motion.ul>
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-cream/20 px-6 py-16 text-center">
-          <p className="display text-4xl text-cream">Próximamente</p>
+          <p className="display text-4xl text-cream">{t({ es: "Próximamente", en: "Coming soon" })}</p>
           <p className="mx-auto mt-3 max-w-md text-cream/65">
             {projects.length === 0
-              ? "Estamos preparando la selección de proyectos. Muy pronto podrás explorar nuestras producciones aquí."
-              : "Todavía no hay proyectos publicados en esta categoría."}
+              ? t({ es: "Estamos preparando la selección de proyectos. Muy pronto podrás explorar nuestras producciones aquí.", en: "We're curating our selection of projects. Very soon you'll be able to explore our work here." })
+              : t({ es: "Todavía no hay proyectos publicados en esta categoría.", en: "No projects in this category yet." })}
           </p>
         </div>
       )}

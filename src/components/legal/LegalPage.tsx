@@ -1,18 +1,20 @@
 import type { LegalDocument } from "@/content/legal";
+import type { Lang } from "@/lib/i18n";
 
-export function LegalPage({ doc }: { doc: LegalDocument }) {
+export function LegalPage({ doc, lang }: { doc: LegalDocument; lang: Lang }) {
+  const en = lang === "en";
   return (
     <article className="container-vink pb-24 pt-36 md:pb-32 md:pt-44">
       <header className="max-w-3xl">
         <p className="label text-cream/55">{doc.eyebrow}</p>
         <h1 className="display mt-4 text-giant text-cream">{doc.title}</h1>
         <p className="mt-6 text-sm text-cream/65">
-          Última actualización: {doc.updatedAt ?? "pendiente de publicación"}
+          {en ? "Last updated" : "Última actualización"}: {doc.updatedAt ?? (en ? "pending publication" : "pendiente de publicación")}
         </p>
       </header>
 
       <div className="mt-16 grid gap-12 lg:grid-cols-12">
-        <nav aria-label="Contenido" className="hidden lg:col-span-3 lg:block">
+        <nav aria-label={en ? "Contents" : "Contenido"} className="hidden lg:col-span-3 lg:block">
           <ol className="sticky top-28 space-y-2 border-l border-cream-deep pl-5 text-sm">
             {doc.sections.map((s) => (
               <li key={s.id}>
@@ -36,7 +38,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
               <h2 className="display text-title text-cream/50">{s.title}</h2>
               <div className="mt-4 space-y-4">
                 {s.body?.map((p) => <p key={p}>{p}</p>)}
-                {s.pending && <Pending>{s.pending}</Pending>}
+                {s.pending && <Pending label={en ? "To be completed: " : "Pendiente de completar: "}>{s.pending}</Pending>}
               </div>
             </section>
           ))}
@@ -47,10 +49,10 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
 }
 
 /** Marca visible de contenido legal que falta completar antes del lanzamiento. */
-function Pending({ children }: { children: React.ReactNode }) {
+function Pending({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <p className="rounded-xl border border-dashed border-burgundy bg-ink-3 px-4 py-3 text-sm text-cream/65">
-      <span className="font-semibold text-cream/50">Pendiente de completar: </span>
+      <span className="font-semibold text-cream/50">{label}</span>
       {children}
     </p>
   );

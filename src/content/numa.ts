@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/i18n";
 import type { AssetId } from "./assets";
 
 /*
@@ -9,7 +10,7 @@ import type { AssetId } from "./assets";
  * y numa-logo-black.svg (o .png). Mientras no existan se muestra el nombre en texto.
  */
 
-export const numa = {
+const es = {
   name: "NUMA Real Estate",
   short: "NUMA",
   href: "/numa-real-estate",
@@ -157,3 +158,99 @@ export const numa = {
     text: "Cuéntanos qué quieres promocionar: un hotel, una renta, una propiedad, un terreno o un yate. Te preparamos una propuesta a la medida.",
   },
 };
+
+type Numa = typeof es;
+
+const en: Numa = {
+  ...es,
+  endorsement: "A sub-brand of VINK Creative Studio",
+  promise: "Every property we represent is communicated with the same standard as a luxury brand.",
+  metaDescription:
+    "Photography, video, drone, content and websites for hotels, vacation rentals, properties, land and yachts in Los Cabos and Guadalajara.",
+  hero: {
+    ...es.hero,
+    statement: "Properties that look as extraordinary as they are.",
+    sub: "Visual marketing for hotels, vacation rentals, properties for sale and rent, land and yachts in Los Cabos and Guadalajara.",
+  },
+  about: {
+    label: "About us",
+    statement:
+      "NUMA is property marketing: we present properties with the same standard as a luxury brand or an architecture magazine.",
+    text: "Editorial art direction, photography, video and commercial strategy for developers, agents, investors, hotels and nautical companies in Los Cabos and Guadalajara.",
+  },
+  segments: {
+    label: "Who is NUMA for?",
+    title: "For those who have something worth showing.",
+    items: [
+      {
+        ...es.segments.items[0],
+        title: "Hotels & resorts",
+        text: "Content that drives direct bookings and strengthens your hotel's presence in the hotel zone.",
+        produce: ["Room and amenity photography", "Experience video", "Social content"],
+      },
+      {
+        ...es.segments.items[1],
+        title: "Airbnb & vacation rentals",
+        text: "Images that make your listing stand out and convey what staying there feels like.",
+        produce: ["Photos for Airbnb and Booking", "Property reels", "Booking page"],
+      },
+      {
+        ...es.segments.items[2],
+        title: "Properties for sale & rent",
+        text: "Houses, apartments and residences presented with the quality buyers expect.",
+        produce: ["Photo and video", "Cinematic walkthrough", "Property web page"],
+      },
+      {
+        ...es.segments.items[3],
+        title: "Land & developments",
+        text: "Aerial views and content that communicate location, size and potential.",
+        produce: ["Drone shots", "Location video", "Development landing page"],
+      },
+      {
+        ...es.segments.items[4],
+        title: "Yachts & nautical experiences",
+        text: "Content for yacht, boat and tour companies promoting themselves in the hotel zone.",
+        produce: ["Onboard and aerial video", "Vessel photography", "Social campaigns"],
+      },
+    ],
+  },
+  markets: {
+    label: "Markets",
+    title: "Two markets. One standard.",
+    items: [
+      {
+        ...es.markets.items[0],
+        text: "Beachfront properties, hotels and resorts, vacation rentals, villas, land and nautical experiences in the hotel zone, for national and international buyers and guests.",
+        tags: ["Beachfront", "Hotels & resorts", "Vacation rentals", "Yachts"],
+      },
+      {
+        ...es.markets.items[1],
+        text: "Residential properties from 3 to 10 million pesos: houses and apartments in the most sought-after areas, presented for buyers who look for quality.",
+        tags: ["Residential", "Sale & rent", "3–10M MXN"],
+      },
+    ],
+  },
+  services: {
+    label: "What we do",
+    title: "What we do for your property",
+    items: [
+      { title: "Real Estate Photography", subtitle: "Professional photography", text: "Interiors, exteriors, amenities and details with professional lighting, composition and editing." },
+      { title: "Cinematic Tours", subtitle: "Video & walkthroughs", text: "Cinematic walkthroughs that convey the space, the light and the lifestyle of the property." },
+      { title: "Drone & Aerial", subtitle: "Aerial shots", text: "Aerial views of properties, land, developments, coastline and vessels, subject to weather, safety and applicable permits." },
+      { title: "Virtual Staging", subtitle: "Digital staging", text: "We furnish empty spaces with digital furniture and decor, without altering the real architecture. Staged images are labeled as such." },
+      { title: "Social Content & Reels", subtitle: "Social content", text: "Reels, carousels and posts for Instagram, TikTok and Facebook that show every property attractively." },
+      { title: "Meta Ads", subtitle: "Lead-generation campaigns", text: "Facebook and Instagram campaigns aimed at buyers, tenants or guests. The ad budget is separate." },
+      { title: "Listing Pages & Catalogs", subtitle: "Property pages & catalogs", text: "A page for each property or a digital catalog with photos, video, location and direct WhatsApp contact." },
+      { title: "Brand Identity", subtitle: "Identity for developments & hotels", text: "Visual name, logo and applications for developments, hotels, rentals and nautical companies." },
+    ],
+  },
+  contact: {
+    label: "Let's list it",
+    title: ["Do you have a property", "that deserves to be seen?"],
+    text: "Tell us what you want to promote: a hotel, a rental, a property, land or a yacht. We'll prepare a tailored proposal.",
+  },
+};
+
+export const numaContent = (lang: Lang): Numa => (lang === "en" ? en : es);
+/** Datos que no cambian con el idioma. */
+export const numa = es;

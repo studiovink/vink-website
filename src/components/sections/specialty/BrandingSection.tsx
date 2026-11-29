@@ -2,23 +2,31 @@ import { MediaSwitcher } from "@/components/interactive/MediaSwitcher";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import type { AssetId } from "@/content/assets";
+import { getAsset, type AssetId as Id } from "@/content/assets";
 import { getServicePage } from "@/content/service-pages";
+import type { L } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
 import { Closing, SpecialtyIntro, WhatIs } from "./parts";
 import { themes } from "./theme";
 
-const applications: { key: string; label: string; asset: AssetId }[] = [
-  { key: "cards", label: "Tarjetas", asset: "branding.app.cards" },
-  { key: "labels", label: "Etiquetas", asset: "branding.app.labels" },
-  { key: "packaging", label: "Empaques", asset: "branding.app.packaging" },
-  { key: "menus", label: "Menús", asset: "branding.app.menus" },
-  { key: "stationery", label: "Papelería", asset: "branding.app.stationery" },
-  { key: "social", label: "Redes sociales", asset: "branding.app.social" },
+const allApplications: { key: string; label: L; asset: AssetId }[] = [
+  { key: "packaging", label: { es: "Empaques", en: "Packaging" }, asset: "branding.app.packaging" },
+  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, asset: "branding.app.labels" },
+  { key: "social", label: { es: "Redes sociales", en: "Social media" }, asset: "branding.app.social" },
+  { key: "cards", label: { es: "Tarjetas", en: "Business cards" }, asset: "branding.app.cards" },
+  { key: "menus", label: { es: "Menús", en: "Menus" }, asset: "branding.app.menus" },
+  { key: "stationery", label: { es: "Papelería", en: "Stationery" }, asset: "branding.app.stationery" },
 ];
 
+/* Solo se muestran las aplicaciones que ya tienen imagen (si ninguna, todas como espacio reservado). */
+const withMedia = allApplications.filter((a) => getAsset(a.asset as Id).src);
+const applications = withMedia.length ? withMedia : allApplications;
+
 /** 07 — Branding: Brand Identity y Brand Applications. */
-export function BrandingSection() {
-  const page = getServicePage("branding")!;
+export async function BrandingSection() {
+  const lang = await getLang();
+  const page = getServicePage("branding", lang)!;
   const t = themes.ink2;
   const [identity, apps] = page.offerings;
 
@@ -63,7 +71,7 @@ export function BrandingSection() {
             tone="dark"
             items={applications.map((a) => ({
               key: a.key,
-              label: a.label,
+              label: a.label[lang],
               media: <MediaSlot id={a.asset} sizes="(min-width: 1024px) 60vw, 100vw" />,
             }))}
           />

@@ -4,22 +4,28 @@ import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
 import type { AssetId } from "@/content/assets";
 import { getServicePage } from "@/content/service-pages";
+import type { L } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
 import { Closing, Needs, Offerings, Process, SpecialtyIntro, WhatIs } from "./parts";
 import { themes } from "./theme";
 
-const gallery: { id: AssetId; label: string }[] = [
-  { id: "social.item.1", label: "Reel" },
-  { id: "social.item.2", label: "Carrusel" },
-  { id: "social.item.3", label: "Post" },
-  { id: "social.item.4", label: "Reel" },
-  { id: "social.item.5", label: "Carrusel" },
-  { id: "social.item.6", label: "Reel" },
+const reel = { es: "Reel", en: "Reel" };
+const carousel = { es: "Carrusel", en: "Carousel" };
+const gallery: { id: AssetId; label: L }[] = [
+  { id: "social.item.1", label: reel },
+  { id: "social.item.2", label: carousel },
+  { id: "social.item.3", label: { es: "Post", en: "Post" } },
+  { id: "social.item.4", label: reel },
+  { id: "social.item.5", label: carousel },
+  { id: "social.item.6", label: reel },
 ];
 
 /** 09 — Social & Content: servicio mensual personalizado + Meta Ads opcional. */
-export function SocialContentSection() {
-  const page = getServicePage("social-content")!;
+export async function SocialContentSection() {
+  const lang = await getLang();
+  const en = lang === "en";
+  const page = getServicePage("social-content", lang)!;
   const t = themes.ink2;
   const approach = page.approach!;
   const addOn = page.addOn!;
@@ -60,9 +66,11 @@ export function SocialContentSection() {
       {/* Galería de contenido */}
       <div className="container-vink">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
-          <h3 className="display text-headline">Contenido en movimiento.</h3>
+          <h3 className="display text-headline">{en ? "Content in motion." : "Contenido en movimiento."}</h3>
           <p className={cn("max-w-xs text-sm", t.muted)}>
-            Reels, carruseles y publicaciones creadas por VINK. Toca cualquier pieza para verla completa.
+            {en
+              ? "Concept reels, carousels and posts created by VINK. Tap any piece to see it full size."
+              : "Reels, carruseles y publicaciones conceptuales creadas por VINK. Toca cualquier pieza para verla completa."}
           </p>
         </Reveal>
         <Reveal className="mt-10" delay={0.08}>
@@ -70,7 +78,7 @@ export function SocialContentSection() {
             className="columns-2 gap-3 md:columns-3 md:gap-4 [&>li]:mb-3 [&>li]:break-inside-avoid md:[&>li]:mb-4"
             items={gallery.map((g, i) => ({
               key: `${g.id}-${i}`,
-              label: g.label,
+              label: g.label[lang],
               thumb: <MediaSlot id={g.id} videoMode="preview" quiet sizes="(min-width: 768px) 30vw, 50vw" />,
               full: <MediaSlot id={g.id} sizes="28rem" />,
             }))}
