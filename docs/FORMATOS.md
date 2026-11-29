@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **44 de 54** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **46 de 56** archivos.
 
 ## Cómo agregar un archivo
 
@@ -112,3 +112,5 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `numa.zone.santa-anita` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-santa-anita-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
 | ✅ | `numa.zone.providencia` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-providencia-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
 | ✅ | `numa.zone.zona-real` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-zona-real-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.about.1` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-about-1.webp` | Foto de la sección Nosotros de NUMA (no repetir fotos del carrusel). |
+| ✅ | `numa.about.2` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-about-2.webp` | Foto de la sección Nosotros de NUMA (no repetir fotos del carrusel). |

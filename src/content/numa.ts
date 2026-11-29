@@ -99,9 +99,8 @@ const es = {
         key: "gdl",
         name: "Guadalajara",
         region: "Jalisco",
-        /* PENDIENTE DE CONFIRMAR: rango de precio del segmento (se habló de 2–10 o 3–10 millones de pesos). */
-        text: "Propiedades residenciales de 3 a 10 millones de pesos: casas y departamentos en las zonas de mayor plusvalía, presentadas para compradores que buscan calidad.",
-        tags: ["Residencial", "Venta y renta", "3 a 10 MDP"],
+        text: "Casas y departamentos en las zonas de mayor plusvalía, presentados para compradores que buscan calidad.",
+        tags: ["Casas", "Departamentos", "Venta y renta"],
         media: "numa.market.gdl" as AssetId,
         zones: [
           { key: "colinas-san-javier", name: "Colinas de San Javier", kind: { es: "Casas", en: "Homes" }, media: "numa.zone.colinas-san-javier" as AssetId },
@@ -237,8 +236,8 @@ const en: Numa = {
       },
       {
         ...es.markets.items[1],
-        text: "Residential properties from 3 to 10 million pesos: houses and apartments in the most sought-after areas, presented for buyers who look for quality.",
-        tags: ["Residential", "Sale & rent", "3–10M MXN"],
+        text: "Houses and apartments in the most sought-after areas, presented for buyers who look for quality.",
+        tags: ["Houses", "Apartments", "Sale & rent"],
       },
     ],
   },

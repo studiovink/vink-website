@@ -6,7 +6,7 @@ import { ServiceAccordion } from "@/components/interactive/ServiceAccordion";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getAsset } from "@/content/assets";
+import { getAsset, type AssetId } from "@/content/assets";
 import { numaContent } from "@/content/numa";
 import { getLang } from "@/lib/lang";
 import { site, whatsappUrl } from "@/content/site";
@@ -33,7 +33,7 @@ export default async function NumaPage() {
     const a = getAsset(x.media);
     return a.src && a.isConcept;
   });
-  const [hotels, vacation, sale] = numa.segments.items;
+  const sale = numa.segments.items[2];
 
   return (
     <>
@@ -73,7 +73,12 @@ export default async function NumaPage() {
       <section id="about" className="scroll-mt-20 bg-numa-soft py-24 md:py-32">
         <div className="container-vink grid gap-12 lg:grid-cols-12">
           <div className="grid grid-cols-3 gap-2 lg:col-span-4 lg:grid-cols-1">
-            {[hotels, vacation, sale].map((s, i) => (
+            {/* Fotos propias de esta sección: no se repiten en el carrusel de segmentos. */}
+            {[
+              { key: "about-1", media: "numa.about.1" as AssetId },
+              { key: "about-2", media: "numa.about.2" as AssetId },
+              { key: sale.key, media: sale.media },
+            ].map((s, i) => (
               <Reveal key={s.key} delay={i * 0.08} className="overflow-hidden">
                 <div className="relative aspect-[4/3]">
                   <MediaSlot id={s.media} fill quiet parallax sizes="(min-width: 1024px) 30vw, 33vw" />
@@ -170,8 +175,7 @@ export default async function NumaPage() {
                           <div className="relative aspect-[4/5] overflow-hidden">
                             <MediaSlot id={z.media} fill quiet sizes="(min-width: 768px) 12vw, 45vw" />
                           </div>
-                          <p className="mt-2 text-[13px] font-medium leading-tight">{z.name}</p>
-                          <p className="text-[11px] uppercase tracking-[0.06em] text-charcoal/50">{z.kind[lang]}</p>
+                          <p className="mt-2 text-[11px] uppercase tracking-[0.06em] text-charcoal/60">{z.kind[lang]}</p>
                         </li>
                       ))}
                     </ul>
