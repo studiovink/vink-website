@@ -1,3 +1,4 @@
+import { ScrollDrift } from "@/components/fx/ScrollDrift";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import { PillLink } from "@/components/ui/Button";
@@ -23,11 +24,13 @@ export async function SignatureWorkSection() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
           <Reveal>
+            <ScrollDrift from="-6%" to="6%">
             <h2 className="display text-giant">
               Latest
               <br />
               Works
             </h2>
+            </ScrollDrift>
           </Reveal>
           <Reveal delay={0.1} className="lg:pt-4">
             <p className="display text-title">{work.title}</p>

@@ -85,7 +85,7 @@ const es = {
   transformation: {
     label: "La idea · La visión",
     title: "De una foto sencilla a una campaña.",
-    text: "Una fotografía real de producto y su transformación en una producción comercial con dirección de arte e IA, manteniendo la identidad del producto.",
+    text: "Una foto sencilla de producto y su transformación en una producción comercial con dirección de arte e IA, manteniendo la identidad del producto.",
     before: "La idea inicial",
     after: "La visión creativa",
   },
@@ -204,7 +204,7 @@ const en: Home = {
   transformation: {
     label: "The idea · The vision",
     title: "From a simple photo to a campaign.",
-    text: "A real product photo and its transformation into a commercial production with art direction and AI, keeping the product's identity intact.",
+    text: "A simple product photo and its transformation into a commercial production with art direction and AI, keeping the product's identity intact.",
     before: "The starting idea",
     after: "The creative vision",
   },

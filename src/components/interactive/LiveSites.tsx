@@ -142,7 +142,7 @@ function DesktopFrame({ src, title }: { src: string; title: string }) {
         <span className="size-2.5 rounded-full bg-white/20" />
         <span className="ml-3 truncate text-[11px] text-cream/50">{title}</span>
       </div>
-      <div ref={box} className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+      <div ref={box} className="relative aspect-[16/10] w-full overflow-hidden bg-white" data-cursor="Scroll">
         <iframe
           src={src}
           title={title}

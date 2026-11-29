@@ -56,17 +56,15 @@ export function NumaHeader() {
         >
           {t({ es: "Saltar al contenido", en: "Skip to content" })}
         </a>
-        <div className="container-vink flex h-20 items-center justify-between md:h-24">
-          <div className="flex flex-col items-start gap-1.5">
-            <LangSwitch tone={light ? "dark" : "light"} />
-            <Link href={h("/numa-real-estate")} aria-label="NUMA Real Estate" onClick={() => setOpen(false)}>
-              <NumaLogo variant={light ? "white" : "black"} className="h-5 md:h-6" />
-            </Link>
-          </div>
-          <div className="flex items-center gap-6">
+        <div className="container-vink flex h-16 items-center justify-between md:h-20">
+          <Link href={h("/numa-real-estate")} aria-label="NUMA Real Estate" onClick={() => setOpen(false)}>
+            <NumaLogo variant={light ? "white" : "black"} className="h-5 md:h-6" />
+          </Link>
+          <div className="flex items-center gap-4 sm:gap-6">
             <Link href={h("/")} className="hidden text-[11px] font-medium uppercase tracking-[0.06em] opacity-70 hover:opacity-100 sm:block">
               by VINK
             </Link>
+            <LangSwitch tone={light ? "dark" : "light"} />
             <button
               type="button"
               aria-expanded={open}

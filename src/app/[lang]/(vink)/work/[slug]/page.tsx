@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BeforeAfterSlider } from "@/components/interactive/BeforeAfterSlider";
+import { Parallax } from "@/components/fx/Parallax";
 import { LiveSites } from "@/components/interactive/LiveSites";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
@@ -95,8 +96,10 @@ function ProjectContent({ slug, lang }: { slug: string; lang: Lang }) {
             <LiveSites only={project.slug} />
           </Reveal>
         ) : (
-          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-2xl md:aspect-[16/8]">
-            <MediaSlot id={project.cover} fill priority sizes="100vw" />
+          <Reveal>
+            <Parallax className="aspect-[4/5] rounded-2xl md:aspect-[16/8]">
+              <MediaSlot id={project.cover} fill priority sizes="100vw" />
+            </Parallax>
           </Reveal>
         )}
       </div>

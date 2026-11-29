@@ -3,9 +3,11 @@ import { NumaLogo } from "@/components/brand/NumaLogo";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { FocusCarousel } from "@/components/interactive/FocusCarousel";
 import { ServiceAccordion } from "@/components/interactive/ServiceAccordion";
+import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { getAsset } from "@/content/assets";
 import { numaContent } from "@/content/numa";
 import { getLang } from "@/lib/lang";
 import { site, whatsappUrl } from "@/content/site";
@@ -27,6 +29,11 @@ export default async function NumaPage() {
   const lang = await getLang();
   const en = lang === "en";
   const numa = numaContent(lang);
+  // Si las fotos de propiedades son conceptuales (IA), se aclara en la página.
+  const conceptImages = [...numa.segments.items, ...numa.markets.items].some((x) => {
+    const a = getAsset(x.media);
+    return a.src && a.isConcept;
+  });
   const [hotels, , sale, land] = numa.segments.items;
 
   return (
@@ -70,7 +77,9 @@ export default async function NumaPage() {
             {[hotels, sale, land].map((s, i) => (
               <Reveal key={s.key} delay={i * 0.08} className="overflow-hidden">
                 <div className="relative aspect-[4/3]">
-                  <MediaSlot id={s.media} fill quiet sizes="(min-width: 1024px) 30vw, 33vw" />
+                  <Parallax fill amount={6}>
+                    <MediaSlot id={s.media} fill quiet sizes="(min-width: 1024px) 30vw, 33vw" />
+                  </Parallax>
                 </div>
               </Reveal>
             ))}
@@ -147,7 +156,9 @@ export default async function NumaPage() {
                 <article className="group">
                   <div className="overflow-hidden">
                     <div className="transition-transform duration-[1200ms] ease-vink group-hover:scale-[1.03] motion-reduce:transition-none">
-                      <MediaSlot id={m.media} sizes="(min-width: 768px) 50vw, 100vw" />
+                      <Parallax className="aspect-video" amount={6}>
+                        <MediaSlot id={m.media} fill sizes="(min-width: 768px) 50vw, 100vw" />
+                      </Parallax>
                     </div>
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4">
@@ -159,6 +170,13 @@ export default async function NumaPage() {
               </Reveal>
             ))}
           </div>
+          {conceptImages && (
+            <p className="mt-10 text-xs text-charcoal/50">
+              {en
+                ? "Concept images for illustration purposes. Each project is photographed at the real property."
+                : "Imágenes conceptuales con fines ilustrativos. Cada proyecto se fotografía en la propiedad real."}
+            </p>
+          )}
         </div>
       </section>
 

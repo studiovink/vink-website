@@ -1,4 +1,5 @@
 import { MediaSwitcher } from "@/components/interactive/MediaSwitcher";
+import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import type { AssetId } from "@/content/assets";
@@ -50,7 +51,9 @@ export async function BrandingSection() {
           </ul>
         </Reveal>
         <Reveal className="overflow-hidden rounded-2xl lg:col-span-7" delay={0.1}>
-          <MediaSlot id="branding.identity" sizes="(min-width: 1024px) 58vw, 100vw" />
+          <Parallax className="aspect-video">
+            <MediaSlot id="branding.identity" fill sizes="(min-width: 1024px) 58vw, 100vw" />
+          </Parallax>
         </Reveal>
       </div>
 

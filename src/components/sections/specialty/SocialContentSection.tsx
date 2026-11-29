@@ -18,7 +18,7 @@ const gallery: { id: AssetId; label: L }[] = [
   { id: "social.item.3", label: { es: "Post", en: "Post" } },
   { id: "social.item.4", label: reel },
   { id: "social.item.5", label: carousel },
-  { id: "social.item.6", label: reel },
+  { id: "social.item.6", label: { es: "UGC", en: "UGC" } },
 ];
 
 /** 09 — Social & Content: servicio mensual personalizado + Meta Ads opcional. */
@@ -79,7 +79,11 @@ export async function SocialContentSection() {
             items={gallery.map((g, i) => ({
               key: `${g.id}-${i}`,
               label: g.label[lang],
-              thumb: <MediaSlot id={g.id} videoMode="preview" quiet sizes="(min-width: 768px) 30vw, 50vw" />,
+              thumb: (
+                <div data-cursor={g.label[lang]}>
+                  <MediaSlot id={g.id} videoMode="preview" quiet sizes="(min-width: 768px) 30vw, 50vw" />
+                </div>
+              ),
               full: <MediaSlot id={g.id} sizes="28rem" />,
             }))}
           />

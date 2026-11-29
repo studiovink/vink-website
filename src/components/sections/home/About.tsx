@@ -1,3 +1,4 @@
+import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
@@ -36,7 +37,9 @@ export async function About() {
         <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl lg:sticky lg:top-28">
-              <MediaSlot id={meetFounders.together} sizes="(min-width: 1024px) 40vw, 100vw" />
+              <Parallax className="aspect-[4/5]">
+                <MediaSlot id={meetFounders.together} fill sizes="(min-width: 1024px) 40vw, 100vw" />
+              </Parallax>
             </div>
           </Reveal>
 

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { LiveClock } from "@/components/interactive/LiveClock";
 import { MediaSlot } from "@/components/media/MediaSlot";
+import { ScrollShift } from "@/components/fx/ScrollDrift";
+import { BlurText } from "@/components/motion/BlurText";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
 import { homeContent } from "@/content/home";
 import { href as toHref } from "@/lib/i18n";
@@ -9,7 +11,8 @@ import { serviceHref, specialties } from "@/content/site";
 
 /**
  * Inicio editorial: foto/video a pantalla completa con tinte vino que se
- * funde en negro, "VINK®" y "STUDIO" escalonados, servicios y hora local.
+ * funde en negro, "VINK" y "STUDIO" escalonados (se difuminan al pasar el cursor),
+ * servicios y hora local.
  */
 export async function Hero() {
   const lang = await getLang();
@@ -24,19 +27,19 @@ export async function Hero() {
       <div className="container-vink flex min-h-[100svh] flex-col pb-10 pt-32 md:pb-14 md:pt-40">
         <h1 className="display uppercase leading-[0.82]">
           <span className="sr-only">{hero.title}</span>
-          <span aria-hidden className="block text-mega">
+          <ScrollShift x="-18%" className="text-mega">
+            <span aria-hidden className="block">
             <MaskLines
-              lines={[
-                <span key="v">
-                  VINK<span className="ml-1 align-super text-[0.3em]">®</span>
-                </span>,
-              ]}
+              lines={[<BlurText key="v" text="VINK" />]}
               delay={0.1}
             />
-          </span>
-          <span aria-hidden className="mt-2 block text-right text-mega md:-mt-2">
-            <MaskLines lines={["Studio"]} delay={0.25} />
-          </span>
+            </span>
+          </ScrollShift>
+          <ScrollShift x="18%" className="mt-2 text-right text-mega md:-mt-2">
+            <span aria-hidden className="block">
+              <MaskLines lines={[<BlurText key="s" text="Studio" />]} delay={0.25} />
+            </span>
+          </ScrollShift>
         </h1>
 
         <div className="mt-auto grid gap-10 pt-14 md:grid-cols-2 md:items-end">

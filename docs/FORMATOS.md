@@ -60,7 +60,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `branding.identity` | Imagen | 16:9 · mín. 2000 px | `public/media/branding/identity-16x9.webp` | Lámina de identidad de un proyecto real: logo, paleta y tipografías. |
 | ⬜ | `branding.app.cards` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-cards-4x3.jpg` | Aplicación real: tarjetas de presentación. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.labels` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-labels-4x3.webp` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
-| ✅ | `branding.app.packaging` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-packaging-4x3.webp` | Aplicación real: empaques. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.packaging` | Video | 4:3 · mín. 1600 px | `public/media/branding/app-packaging-4x3.mp4` | Aplicación real: empaques. Puede presentarse en un escenario generado con Higgsfield. |
 | ⬜ | `branding.app.menus` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-menus-4x3.jpg` | Aplicación real: menús. Puede presentarse en un escenario generado con Higgsfield. |
 | ⬜ | `branding.app.stationery` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-stationery-4x3.jpg` | Aplicación real: papelería. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.social` | Imagen | 4:3 · mín. 1600 px | `public/media/branding/app-social-4x3.webp` | Aplicación real: plantillas para redes. Puede presentarse en un escenario generado con Higgsfield. |
@@ -81,7 +81,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `social.item.3` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-3.webp` | Carrusel o post real y autorizado (4:5). |
 | ✅ | `social.item.4` | Video | 9:16 · mín. 1080 px | `public/media/social/item-4.mp4` | Reel real y autorizado (9:16). |
 | ✅ | `social.item.5` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-5.webp` | Carrusel o post real y autorizado (4:5). |
-| ✅ | `social.item.6` | Video | 9:16 · mín. 1080 px | `public/media/social/item-6.mp4` | Reel real y autorizado (9:16). |
+| ✅ | `social.item.6` | Video | 3:4 · mín. 1080 px | `public/media/social/item-6.mp4` | Reel real y autorizado (9:16). |
 
 ## Our Work
 

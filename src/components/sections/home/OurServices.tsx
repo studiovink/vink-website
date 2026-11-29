@@ -1,3 +1,4 @@
+import { ScrollDrift } from "@/components/fx/ScrollDrift";
 import { HoverPreviewList } from "@/components/interactive/HoverPreviewList";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
@@ -17,7 +18,9 @@ export async function OurServices() {
       <div className="container-vink">
         <SectionLabel index={4}>What we do</SectionLabel>
         <Reveal>
-          <h2 className="display mt-10 text-giant uppercase">Services/</h2>
+          <ScrollDrift from="-4%" to="8%">
+            <h2 className="display mt-10 text-giant uppercase">Services/</h2>
+          </ScrollDrift>
           <p className="mt-5 max-w-md text-base text-cream/65">{services.aside.replace(/^— /, "")}</p>
         </Reveal>
 

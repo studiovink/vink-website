@@ -63,7 +63,6 @@ export function Header() {
         </a>
         <div className="container-vink flex h-20 items-center justify-between gap-6 md:h-24">
           <div className="flex flex-col items-start gap-2">
-            <LangSwitch />
             <Link href={h("/")} aria-label={t({ es: "VINK Creative Studio — inicio", en: "VINK Creative Studio — home" })} className="flex flex-col gap-1.5">
               <Logo className="h-5 md:h-6" />
               <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-cream/65">Creative Studio</span>
@@ -94,6 +93,7 @@ export function Header() {
           </dl>
 
           <div className="flex items-center gap-2">
+            <LangSwitch className="mr-1" />
             <Link
               href={h("/#contact")}
               className="hidden min-h-10 items-center rounded-full bg-burgundy px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-cream transition-opacity hover:opacity-90 sm:inline-flex"

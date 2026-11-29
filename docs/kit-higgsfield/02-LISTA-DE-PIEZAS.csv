@@ -1,0 +1,28 @@
+#,Pieza,Carpeta en ENTREGA,Nombre exacto del archivo,Tipo,Proporción,Tamaño mínimo (px),Tamaño recomendado (px),Duración,Referencias,Quién la hace,Etiqueta en la web
+A1,Video del inicio (horizontal),hero,hero-vink-16x9.mp4,Video,16:9,1920x1080,2560x1440,8-12 s en bucle,productos/*,Higgsfield,—
+A1,Póster del video del inicio (horizontal),hero,hero-vink-16x9-poster.jpg,Foto,16:9,1920x1080,2560x1440,—,primer cuadro del video,Higgsfield,—
+A1,Video del inicio (vertical celular),hero,hero-vink-9x16.mp4,Video,9:16,1080x1920,1440x2560,8-12 s en bucle,productos/*,Higgsfield,—
+A1,Póster del video del inicio (vertical),hero,hero-vink-9x16-poster.jpg,Foto,9:16,1080x1920,1440x2560,—,primer cuadro del video,Higgsfield,—
+A2,Video Creative Studio,services,hero-creative-16x9.mp4,Video,16:9,1920x1080,2560x1440,6-10 s,olma-05.jpg,Higgsfield,Concept
+A3,Video Social & Content,services,hero-social-16x9.mp4,Video,16:9,1920x1080,2560x1440,6-10 s,vela-01 / the-sunday-club-04 / ruido-03,Higgsfield,Concept
+B,Antes (foto de celular de ZUNVO),creative,creative-before-4x5.jpg,Foto,4:5,1600x2000,2000x2500,—,zunvo-01.jpg,Higgsfield,Concept
+B,Después (campaña ZUNVO; mismo encuadre),creative,creative-after-4x5.jpg,Foto,4:5,1600x2000,2000x2500,—,creative-before + zunvo-01,Higgsfield,Concept
+C1,Producción en locación,creative,on-location-3x2.jpg,Foto,3:2,2000x1333,2400x1600,—,—,Higgsfield (o foto real),Concept
+C2,Toma con dron,creative,drone-16x9.mp4,Video,16:9,1920x1080,2560x1440,6-10 s,—,Higgsfield (o dron real),Concept
+D1,Tarjetas de presentación (Olma),branding,app-cards-4x3.jpg,Foto,4:3,1600x1200,2000x1500,—,olma-*.jpg,Higgsfield,Concept
+D2,Menú (FUSO),branding,app-menus-4x3.jpg,Foto,4:3,1600x1200,2000x1500,—,web-actual/05-web-studio.jpg,Higgsfield,Concept
+D3,Papelería (The Sunday Club),branding,app-stationery-4x3.jpg,Foto,4:3,1600x1200,2000x1500,—,the-sunday-club-*.jpg,Higgsfield,Concept
+E1,Hero NUMA (horizontal),numa,numa-hero-16x9.mp4  (o .jpg),Video o foto,16:9,1920x1080,2560x1440,8-12 s en bucle,—,Higgsfield,—
+E1,Póster hero NUMA (horizontal),numa,numa-hero-16x9-poster.jpg,Foto,16:9,1920x1080,2560x1440,—,primer cuadro del video,Higgsfield,—
+E1,Hero NUMA (vertical celular),numa,numa-hero-9x16.mp4,Video,9:16,1080x1920,1440x2560,8-12 s en bucle,—,Higgsfield,—
+E1,Póster hero NUMA (vertical),numa,numa-hero-9x16-poster.jpg,Foto,9:16,1080x1920,1440x2560,—,primer cuadro del video,Higgsfield,—
+E2,Hoteles y resorts,numa,numa-segment-hotels-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield,Concept
+E2,Airbnb y rentas vacacionales,numa,numa-segment-vacation-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield,Concept
+E2,Casas en venta y renta,numa,numa-segment-sale-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield,Concept
+E2,Terrenos y desarrollos,numa,numa-segment-land-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield,Concept
+E2,Yates,numa,numa-segment-yachts-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield,Concept
+E3,Mercado Los Cabos,numa,numa-market-cabos-16x9.jpg,Foto,16:9,2000x1125,2560x1440,—,—,Higgsfield,Concept
+E3,Mercado Guadalajara,numa,numa-market-gdl-16x9.jpg,Foto,16:9,2000x1125,2560x1440,—,—,Higgsfield,Concept
+F,Pau y Dany juntos,founders,founders-together-4x5.jpg,Foto REAL,4:5,1600x2000,2000x2500,—,—,Pau y Dany,—
+F,Pau,founders,founder-pau-4x5.jpg,Foto REAL,4:5,1200x1500,1600x2000,—,—,Pau y Dany,—
+F,Dany,founders,founder-dany-4x5.jpg,Foto REAL,4:5,1200x1500,1600x2000,—,—,Pau y Dany,—

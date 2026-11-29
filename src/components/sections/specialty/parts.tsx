@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Parallax } from "@/components/fx/Parallax";
+import { ScrollDrift } from "@/components/fx/ScrollDrift";
 import { QuoteLink } from "@/components/contact/QuoteLink";
 import { ServiceAccordion } from "@/components/interactive/ServiceAccordion";
 import { MediaSlot } from "@/components/media/MediaSlot";
@@ -25,7 +27,9 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
       </Reveal>
 
       <Reveal y={60}>
-        <h2 className={cn("display mt-8 text-mega uppercase", theme.heading)}>{page.short}</h2>
+        <ScrollDrift from="0%" to="-10%">
+          <h2 className={cn("display mt-8 text-mega uppercase", theme.heading)}>{page.short}</h2>
+        </ScrollDrift>
       </Reveal>
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12">
@@ -48,9 +52,9 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
           </div>
         </Reveal>
         <Reveal className="lg:col-span-7" delay={0.1}>
-          <div className="relative aspect-video overflow-hidden rounded-2xl">
+          <Parallax className="aspect-video rounded-2xl">
             <MediaSlot id={heroMedia(page)} fill sizes="(min-width: 1024px) 58vw, 100vw" />
-          </div>
+          </Parallax>
         </Reveal>
       </div>
     </div>
