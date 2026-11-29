@@ -103,9 +103,8 @@ const es = {
         tags: ["Casas", "Departamentos", "Venta y renta"],
         media: "numa.market.gdl" as AssetId,
         zones: [
-          { key: "colinas-san-javier", name: "Colinas de San Javier", kind: { es: "Casas", en: "Homes" }, media: "numa.zone.colinas-san-javier" as AssetId },
-          { key: "santa-anita", name: "Bosques de Santa Anita", kind: { es: "Casas en coto", en: "Gated homes" }, media: "numa.zone.santa-anita" as AssetId },
-          { key: "providencia", name: "Providencia", kind: { es: "Departamentos", en: "Apartments" }, media: "numa.zone.providencia" as AssetId },
+          { key: "colinas-san-javier", name: "Colinas de San Javier", kind: { es: "Casas en coto", en: "Gated homes" }, media: "numa.zone.colinas-san-javier" as AssetId },
+          { key: "santa-anita", name: "Bosques de Santa Anita", kind: { es: "Airbnb", en: "Airbnb" }, media: "numa.zone.santa-anita" as AssetId },
           { key: "zona-real", name: "Zona Real", kind: { es: "Departamentos", en: "Apartments" }, media: "numa.zone.zona-real" as AssetId },
         ],
       },
