@@ -62,7 +62,6 @@ export async function Philosophy() {
                     <span className="block text-sm font-normal tracking-normal text-cream/55">{p.subtitle}</span>
                   </h3>
                 </div>
-                <p className="mt-6 text-[15px] leading-relaxed text-cream/70">{p.text}</p>
               </Reveal>
             </li>
           ))}

@@ -31,7 +31,6 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <p className={cn("display text-title", theme.accent)}>{page.headline}</p>
-          <p className={cn("mt-6 text-lg leading-relaxed", theme.muted)}>{page.intro[0]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteLink service={page.slug} variant={theme.dark ? "light" : "dark"}>
               {page.primaryCta}
@@ -71,6 +70,12 @@ export function WhatIs({ page, theme }: { page: ServicePage; theme: Theme }) {
   );
 }
 
+/** Solo la primera oración: el detalle largo casi nadie lo lee. */
+function firstSentence(text: string) {
+  const m = text.match(/^.+?[.!?](?=\s|$)/);
+  return m ? m[0] : text;
+}
+
 /** Servicios de la especialidad en lista desplegable. */
 export async function Offerings({ page, theme }: { page: ServicePage; theme: Theme }) {
   const lang = await getLang();
@@ -88,7 +93,7 @@ export async function Offerings({ page, theme }: { page: ServicePage; theme: The
             subtitle: o.subtitle,
             content: (
               <div className="grid gap-8 lg:grid-cols-2">
-                <p className={cn("max-w-xl text-base leading-relaxed md:text-lg", theme.muted)}>{o.text}</p>
+                <p className={cn("max-w-xl text-base leading-relaxed md:text-lg", theme.muted)}>{firstSentence(o.text)}</p>
                 <div>
                   {o.includes && (
                     <>
@@ -96,7 +101,7 @@ export async function Offerings({ page, theme }: { page: ServicePage; theme: The
                         {lang === "en" ? "May include" : "Puede incluir"}
                       </p>
                       <ul className="mt-3 flex flex-wrap gap-2">
-                        {o.includes.map((inc) => (
+                        {o.includes.slice(0, 5).map((inc) => (
                           <li key={inc} className={cn("rounded-full border px-3.5 py-1.5 text-sm", theme.chip)}>
                             {inc}
                           </li>
@@ -104,7 +109,6 @@ export async function Offerings({ page, theme }: { page: ServicePage; theme: The
                       </ul>
                     </>
                   )}
-                  {o.note && <p className={cn("mt-5 text-sm italic", theme.muted)}>{o.note}</p>}
                 </div>
               </div>
             ),

@@ -91,9 +91,6 @@ export default async function NumaPage() {
             <Reveal>
               <p className="display mt-6 text-headline">{numa.about.statement}</p>
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-8 max-w-xl text-base leading-relaxed text-charcoal/65">{numa.about.text}</p>
-            </Reveal>
           </div>
         </div>
       </section>

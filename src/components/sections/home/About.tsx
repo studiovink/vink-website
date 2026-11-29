@@ -44,7 +44,6 @@ export async function About() {
 
           <div className="flex flex-col lg:col-span-7">
             <Reveal className="max-w-2xl space-y-5 text-lg leading-relaxed text-cream/80 md:text-xl">
-              <p>{about.body[0]}</p>
               <p className="display pt-2 text-3xl text-cream md:text-4xl">{about.closing}</p>
             </Reveal>
 
@@ -57,7 +56,6 @@ export async function About() {
                       <span className="ml-1 text-2xl opacity-60">/04</span>
                     </p>
                     <h3 className="display mt-5 text-2xl leading-none">{d.title}</h3>
-                    <p className="mt-2 text-sm opacity-80">{d.text}</p>
                   </Reveal>
                 </li>
               ))}
@@ -79,9 +77,6 @@ export async function About() {
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
             <div className="lg:col-span-10">
               <WordReveal text={meetFounders.title} className="display text-giant uppercase" />
-              <Reveal>
-                <p className="mt-8 max-w-3xl text-lg leading-relaxed text-cream/80 md:text-xl">{meetFounders.intro}</p>
-              </Reveal>
             </div>
           </div>
 
@@ -114,7 +109,6 @@ export async function About() {
           <Reveal className="mt-20 grid gap-8 border-t border-cream/15 pt-12 md:mt-28 lg:grid-cols-12 lg:items-end">
             <p className="display text-headline lg:col-span-7">{meetFounders.closingTitle}</p>
             <div className="lg:col-span-5">
-              <p className="text-lg leading-relaxed text-cream/80">{meetFounders.closing}</p>
               <p className="display mt-6 text-3xl text-cream/50">Think with Vink.</p>
             </div>
           </Reveal>

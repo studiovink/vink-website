@@ -15,12 +15,12 @@ const es = {
     label: "About Us",
     lead: "Somos Pau y Dany,",
     statement:
-      "las personas detrás de VINK Creative Studio, un estudio creativo y digital donde las ideas se transforman en experiencias visuales.",
+      "un estudio creativo y digital.",
     body: [
       "Combinamos creatividad, estrategia, diseño, producción audiovisual e inteligencia artificial para ayudar a marcas y negocios a comunicar de una manera diferente.",
       "Creemos que las mejores ideas necesitan algo humano detrás: personas que escuchen, imaginen y entiendan lo que hace única a cada marca.",
     ],
-    closing: "Tú imagínalo. Nosotros encontramos cómo hacerlo realidad.",
+    closing: "Tú imagínalo. Nosotros lo hacemos realidad.",
     differentiators: [
       { n: "01", title: "Creatividad con un toque humano", text: "Escuchamos tus ideas y te involucramos en el proceso creativo." },
       { n: "02", title: "IA de alto nivel con dirección", text: "Tecnología dirigida con creatividad, intención y estrategia." },
@@ -40,8 +40,7 @@ const es = {
         role: "Co-Founder & Creative Director",
         image: "founders.pau" as const,
         bio: [
-          "Pau es la mente creativa detrás de VINK. Le apasiona transformar ideas en conceptos visuales, explorar nuevas tendencias y encontrar formas diferentes de contar la historia de cada marca.",
-          "Desde la dirección creativa hasta la producción de contenido, busca que cada proyecto tenga una identidad auténtica, cuidando tanto la estética como los pequeños detalles que hacen la diferencia.",
+          "La mente creativa de VINK: dirección creativa, concepto y producción.",
         ],
       },
       {
@@ -49,8 +48,7 @@ const es = {
         role: "Co-Founder & Digital Strategist",
         image: "founders.dany" as const,
         bio: [
-          "Dany aporta la visión estratégica que conecta las ideas con los objetivos de cada marca. Le gusta entender los negocios, identificar oportunidades y desarrollar soluciones digitales que tengan sentido para cada proyecto.",
-          "En VINK se enfoca en la estrategia, la planificación y el desarrollo de experiencias digitales, buscando que la creatividad también genere valor.",
+          "La visión estratégica: estrategia, planeación y experiencias digitales.",
         ],
       },
     ],
@@ -62,7 +60,7 @@ const es = {
     label: "Our Philosophy",
     lead: "La creatividad no tiene límites.",
     rest: "La tecnología abre posibilidades.",
-    sub: "Para nosotros, la IA no es la creatividad. Es una herramienta que nos permite llevarla más lejos.",
+    sub: "La IA no es la creatividad: es la herramienta que la lleva más lejos.",
     pillars: [
       { n: "01", title: "Human Creativity", subtitle: "Ideas que nacen de personas", text: "No buscamos reemplazar la creatividad humana con tecnología, sino potenciarla." },
       { n: "02", title: "Creative Technology", subtitle: "Innovación con calidad", text: "Cada resultado pasa por un proceso de dirección creativa y revisión." },
@@ -85,7 +83,7 @@ const es = {
   transformation: {
     label: "La idea · La visión",
     title: "De una foto sencilla a una campaña.",
-    text: "Una foto sencilla de producto y su transformación en una producción comercial con dirección de arte e IA, manteniendo la identidad del producto.",
+    text: "Una foto sencilla convertida en campaña, sin perder la identidad del producto.",
     before: "La idea inicial",
     after: "La visión creativa",
   },
@@ -106,10 +104,9 @@ const es = {
   contact: {
     label: "Let's work together",
     title: ["Have an idea?", "Let's make it happen."],
-    intro:
-      "Las mejores ideas empiezan con una conversación. Ya sea que tengas un proyecto definido o apenas estés imaginando lo que tu marca podría llegar a ser, nos encantaría escucharte.",
+    intro: "Cuéntanos tu idea y te respondemos pronto.",
     formTitle: "Tell us about your project.",
-    direct: "¿Prefieres hablar directamente? También puedes escribirnos por WhatsApp o correo electrónico.",
+    direct: "¿Prefieres WhatsApp o correo?",
     whatsappMessage: (name: string) => `Hola ${name}, tengo una idea para mi marca.`,
     next: "¿Qué sucede después?",
     closing: "Your next big idea starts here.",
@@ -134,12 +131,12 @@ const en: Home = {
     label: "About Us",
     lead: "We are Pau and Dany,",
     statement:
-      "the people behind VINK Creative Studio, a creative and digital studio where ideas become visual experiences.",
+      "a creative and digital studio.",
     body: [
       "We combine creativity, strategy, design, audiovisual production and artificial intelligence to help brands and businesses communicate differently.",
       "We believe the best ideas need something human behind them: people who listen, imagine and understand what makes each brand unique.",
     ],
-    closing: "You imagine it. We find the way to make it real.",
+    closing: "You imagine it. We make it real.",
     differentiators: [
       { n: "01", title: "Creativity with a human touch", text: "We listen to your ideas and involve you in the creative process." },
       { n: "02", title: "High-end AI, with direction", text: "Technology guided by creativity, intention and strategy." },
@@ -159,8 +156,7 @@ const en: Home = {
         role: "Co-Founder & Creative Director",
         image: "founders.pau",
         bio: [
-          "Pau is the creative mind behind VINK, passionate about turning ideas into visual concepts, exploring new trends and finding different ways to tell each brand's story.",
-          "From creative direction to content production, Pau makes sure every project has an authentic identity, caring for both the aesthetics and the small details that make the difference.",
+          "The creative mind of VINK: creative direction, concept and production.",
         ],
       },
       {
@@ -168,8 +164,7 @@ const en: Home = {
         role: "Co-Founder & Digital Strategist",
         image: "founders.dany",
         bio: [
-          "Dany brings the strategic vision that connects ideas with each brand's goals, enjoying understanding businesses, spotting opportunities and building digital solutions that make sense for every project.",
-          "At VINK, Dany focuses on strategy, planning and the development of digital experiences, so that creativity also creates value.",
+          "The strategic vision: strategy, planning and digital experiences.",
         ],
       },
     ],
@@ -181,7 +176,7 @@ const en: Home = {
     label: "Our Philosophy",
     lead: "Creativity has no limits.",
     rest: "Technology opens possibilities.",
-    sub: "For us, AI is not the creativity. It's a tool that lets us take it further.",
+    sub: "AI isn't the creativity: it's the tool that takes it further.",
     pillars: [
       { n: "01", title: "Human Creativity", subtitle: "Ideas born from people", text: "We don't want to replace human creativity with technology, but to amplify it." },
       { n: "02", title: "Creative Technology", subtitle: "Innovation with quality", text: "Every result goes through creative direction and review." },
@@ -204,7 +199,7 @@ const en: Home = {
   transformation: {
     label: "The idea · The vision",
     title: "From a simple photo to a campaign.",
-    text: "A simple product photo and its transformation into a commercial production with art direction and AI, keeping the product's identity intact.",
+    text: "A simple photo turned into a campaign, keeping the product's identity.",
     before: "The starting idea",
     after: "The creative vision",
   },
@@ -225,10 +220,9 @@ const en: Home = {
   contact: {
     label: "Let's work together",
     title: ["Have an idea?", "Let's make it happen."],
-    intro:
-      "The best ideas start with a conversation. Whether you have a defined project or you're just imagining what your brand could become, we'd love to hear from you.",
+    intro: "Tell us your idea and we'll get back to you soon.",
     formTitle: "Tell us about your project.",
-    direct: "Prefer to talk directly? You can also reach us on WhatsApp or by email.",
+    direct: "Prefer WhatsApp or email?",
     whatsappMessage: (name: string) => `Hi ${name}, I have an idea for my brand.`,
     next: "What happens next?",
     closing: "Your next big idea starts here.",

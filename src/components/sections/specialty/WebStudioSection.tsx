@@ -3,7 +3,7 @@ import { LiveSites } from "@/components/interactive/LiveSites";
 import { getServicePage } from "@/content/service-pages";
 import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
-import { Closing, Needs, SpecialtyIntro } from "./parts";
+import { Closing, SpecialtyIntro } from "./parts";
 import { themes } from "./theme";
 
 /** 08 — Web Studio: Landing Pages, Business Websites y Digital Catalogs. */
@@ -35,9 +35,8 @@ export async function WebStudioSection() {
                 <span className="display text-6xl opacity-40">0{i + 1}</span>
                 <h4 className="display mt-6 text-4xl leading-none">{o.title}</h4>
                 <p className={cn("mt-1 text-sm", i === 1 ? "text-cream/70" : "text-cream/60")}>{o.subtitle}</p>
-                <p className={cn("mt-5 text-base leading-relaxed", i === 1 ? "text-cream/80" : "text-cream/75")}>{o.text}</p>
                 <ul className="mt-6 space-y-2 border-t border-current/15 pt-5">
-                  {o.includes?.slice(0, 4).map((inc) => (
+                  {o.includes?.slice(0, 3).map((inc) => (
                     <li key={inc} className="flex items-start gap-3 text-sm">
                       <span aria-hidden className={i === 1 ? "text-cream" : "text-cream/50"}>
                         ✓
@@ -46,11 +45,6 @@ export async function WebStudioSection() {
                     </li>
                   ))}
                 </ul>
-                {o.note && (
-                  <p className={cn("mt-auto pt-6 text-xs italic", i === 1 ? "text-cream/70" : "text-cream/60")}>
-                    {o.note}
-                  </p>
-                )}
               </Reveal>
             </li>
           ))}
@@ -77,7 +71,6 @@ export async function WebStudioSection() {
         </Reveal>
       </div>
 
-      <Needs page={page} theme={t} />
       <Closing page={page} theme={t} />
     </section>
   );

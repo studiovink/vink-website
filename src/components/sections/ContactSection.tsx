@@ -70,7 +70,6 @@ export async function ContactSection({ headingLevel = "h2" }: { headingLevel?: "
                     <span className="text-xs text-cream/60">({s.n})</span>
                     <div>
                       <p className="display text-xl">{s.title}</p>
-                      <p className="mt-1 text-sm text-cream/70">{s.text}</p>
                     </div>
                   </li>
                 ))}

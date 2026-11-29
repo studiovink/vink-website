@@ -5,7 +5,7 @@ import { homeContent } from "@/content/home";
 import { getLang } from "@/lib/lang";
 import { getServicePage } from "@/content/service-pages";
 import { cn } from "@/lib/cn";
-import { Closing, Needs, Offerings, SpecialtyIntro, WhatIs } from "./parts";
+import { Closing, Offerings, SpecialtyIntro } from "./parts";
 import { themes } from "./theme";
 
 /** 06 — Creative Studio: producción visual, campañas y Before/After. */
@@ -19,7 +19,6 @@ export async function CreativeStudioSection() {
   return (
     <section id="creative-studio" className={cn("space-y-24 py-24 md:space-y-36 md:py-36", t.bg, t.text)}>
       <SpecialtyIntro page={page} index={6} theme={t} />
-      <WhatIs page={page} theme={t} />
       <Offerings page={page} theme={t} />
 
       {/* Antes / después */}
@@ -44,11 +43,6 @@ export async function CreativeStudioSection() {
       <div className="container-vink">
         <Reveal>
           <h3 className="display text-headline">{en ? "Real production, on location." : "Producción real, en locación."}</h3>
-          <p className={cn("mt-4 max-w-2xl text-lg", t.muted)}>
-            {en
-              ? "AI doesn't have to be part of every project. We also capture real content at businesses, outdoors and on location, with aerial shots when the project calls for it."
-              : "La IA no tiene que formar parte de todos los proyectos. También capturamos contenido real en negocios, exteriores y locaciones, con tomas aéreas cuando el proyecto lo requiere."}
-          </p>
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-5">
           <Reveal className="group relative overflow-hidden rounded-2xl md:col-span-2">
@@ -68,7 +62,6 @@ export async function CreativeStudioSection() {
         </div>
       </div>
 
-      <Needs page={page} theme={t} />
       <Closing page={page} theme={t} />
     </section>
   );

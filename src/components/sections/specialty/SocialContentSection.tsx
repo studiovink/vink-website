@@ -7,7 +7,7 @@ import { getServicePage } from "@/content/service-pages";
 import type { L } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
-import { Closing, Needs, Offerings, SpecialtyIntro, WhatIs } from "./parts";
+import { Closing, Offerings, SpecialtyIntro } from "./parts";
 import { themes } from "./theme";
 
 const reel = { es: "Reel", en: "Reel" };
@@ -33,7 +33,6 @@ export async function SocialContentSection() {
   return (
     <section id="social-content" className={cn("space-y-24 py-24 md:space-y-36 md:py-36", t.bg, t.text)}>
       <SpecialtyIntro page={page} index={9} theme={t} />
-      <WhatIs page={page} theme={t} />
 
       {/* Our approach */}
       <div className="bg-burgundy py-20 text-cream md:py-28">
@@ -41,15 +40,11 @@ export async function SocialContentSection() {
           <p className="label text-cream/70">{approach.eyebrow}</p>
           <WordReveal text={approach.title} className="display mt-5 text-giant" />
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
-            <Reveal className="text-lg leading-relaxed text-cream/75 lg:col-span-5">
-              <p>{approach.text[0]}</p>
-            </Reveal>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
               {approach.aspects.map((a, i) => (
                 <li key={a.title}>
                   <Reveal delay={i * 0.06} className="h-full rounded-xl bg-black/25 p-6">
                     <p className="display text-2xl text-cream">{a.title}</p>
-                    <p className="mt-2 text-sm text-cream/75">{a.text}</p>
                   </Reveal>
                 </li>
               ))}
@@ -66,8 +61,8 @@ export async function SocialContentSection() {
           <h3 className="display text-headline">{en ? "Content in motion." : "Contenido en movimiento."}</h3>
           <p className={cn("max-w-xs text-sm", t.muted)}>
             {en
-              ? "Concept reels, carousels and posts created by VINK. Tap any piece to see it full size."
-              : "Reels, carruseles y publicaciones conceptuales creadas por VINK. Toca cualquier pieza para verla completa."}
+              ? "Tap any piece to see it."
+              : "Toca cualquier pieza para verla."}
           </p>
         </Reveal>
         <Reveal className="mt-10" delay={0.08}>
@@ -87,7 +82,6 @@ export async function SocialContentSection() {
         </Reveal>
       </div>
 
-      <Needs page={page} theme={t} />
 
       {/* Meta Ads: servicio adicional, separado del mensual */}
       <div className="container-vink">
@@ -97,7 +91,6 @@ export async function SocialContentSection() {
             <h3 className="display mt-3 text-5xl md:text-6xl">{addOn.title}</h3>
           </div>
           <div className="md:col-span-7">
-            <p className="text-base leading-relaxed text-cream/80">{addOn.text[0]}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {addOn.tags.map((tag) => (
                 <li key={tag} className="rounded-full border border-cream/25 px-3.5 py-1.5 text-xs">
