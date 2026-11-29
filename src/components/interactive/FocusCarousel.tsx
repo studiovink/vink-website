@@ -46,6 +46,7 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      data-cursor={t({ es: "Arrastra", en: "Drag" })}
       className="outline-none"
     >
       <motion.div
@@ -98,7 +99,19 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
       </motion.div>
 
       <div className="mx-auto mt-8 flex max-w-[30rem] items-start justify-between gap-6 px-5 md:max-w-[min(62vw,30rem)] md:px-0">
-        <div aria-live="polite" className="min-h-24">
+        <div aria-live="polite" className="min-h-24 flex-1">
+          {/* Barra de tiempo del avance automático */}
+          <span aria-hidden className="mb-4 block h-px max-w-48 overflow-hidden bg-current/15">
+            {!reduce && !paused && (
+              <motion.span
+                key={active}
+                className="block h-full origin-left bg-current"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: interval / 1000, ease: "linear" }}
+              />
+            )}
+          </span>
           <AnimatePresence mode="wait">
             <motion.div
               key={current.key}

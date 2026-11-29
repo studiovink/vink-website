@@ -27,6 +27,10 @@ export function BlurText({
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const letters = Array.from(el.querySelectorAll<HTMLSpanElement>("[data-l]"));
+    // El brillo usa el mismo color del tinte.
+    const hex = /^#?([0-9a-f]{6})$/i.exec(tint);
+    const n = hex ? parseInt(hex[1], 16) : 0x9b3d6e;
+    const glow = `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
     let frame = 0;
     let point: { x: number; y: number } | null = null;
 
@@ -48,9 +52,9 @@ export function BlurText({
         const on = k > 0.01;
         l.style.filter = on ? `blur(${(k * maxBlur).toFixed(1)}px)` : "";
         l.style.opacity = on ? String(1 - k * 0.2) : "";
-        // Al difuminarse, la letra toma el morado vino de VINK y brilla un poco.
+        // Al difuminarse, la letra toma el color del tinte y brilla un poco.
         l.style.color = on ? `color-mix(in oklab, ${tint} ${Math.round(k * 100)}%, currentColor)` : "";
-        l.style.textShadow = on ? `0 0 ${Math.round(k * 42)}px rgba(155, 61, 110, ${(k * 0.85).toFixed(2)})` : "";
+        l.style.textShadow = on ? `0 0 ${Math.round(k * 42)}px rgba(${glow}, ${(k * 0.85).toFixed(2)})` : "";
       }
     };
     const schedule = () => {

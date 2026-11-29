@@ -4,9 +4,12 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { FocusCarousel } from "@/components/interactive/FocusCarousel";
 import { ServiceAccordion } from "@/components/interactive/ServiceAccordion";
 import { MediaSlot } from "@/components/media/MediaSlot";
+import { BlurText } from "@/components/motion/BlurText";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
+import { FramedReveal, HeroBackdrop, HeroFade, Nudge, RiseWords } from "@/components/numa/NumaMotion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getAsset, type AssetId } from "@/content/assets";
+import { getAsset } from "@/content/assets";
 import { numaContent } from "@/content/numa";
 import { getLang } from "@/lib/lang";
 import { site, whatsappUrl } from "@/content/site";
@@ -33,15 +36,16 @@ export default async function NumaPage() {
     const a = getAsset(x.media);
     return a.src && a.isConcept;
   });
-  const sale = numa.segments.items[2];
 
   return (
     <>
       {/* Inicio */}
       <section aria-label={numa.name} className="relative isolate overflow-hidden bg-charcoal text-white">
-        <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority focus="72% 50%" className="-z-20" />
+        <HeroBackdrop>
+          <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority focus="72% 50%" />
+        </HeroBackdrop>
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-black/10 to-black/30" />
-        <div className="container-vink grid min-h-[100svh] grid-rows-[1fr_auto] pb-8 pt-28 md:pb-12">
+        <HeroFade className="container-vink grid min-h-[100svh] grid-rows-[1fr_auto] pb-8 pt-28 md:pb-12">
           <div className="flex flex-col justify-center gap-10 md:flex-row md:items-end md:justify-between">
             <h1>
               <span className="sr-only">{numa.name}</span>
@@ -49,7 +53,7 @@ export default async function NumaPage() {
                 <NumaLogo variant="white" className="h-14 md:h-20" />
               </Reveal>
               <span aria-hidden className="display mt-3 block text-2xl uppercase md:text-4xl">
-                <MaskLines lines={["Real Estate."]} delay={0.2} />
+                <MaskLines lines={[<BlurText key="re" text="Real Estate." tint="#9caf86" />]} delay={0.2} maskClassName="block overflow-hidden px-[0.15em] -mx-[0.15em] pb-[0.1em]" />
               </span>
             </h1>
             <Reveal delay={0.3} className="text-[12px] font-medium uppercase tracking-[0.06em] text-white/80">
@@ -62,35 +66,25 @@ export default async function NumaPage() {
             </Reveal>
             <Reveal delay={0.5}>
               <a href="#selected" className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em] hover:opacity-80">
-                {en ? "See segments" : "Ver segmentos"} <span aria-hidden>↓</span>
+                {en ? "See segments" : "Ver segmentos"} <Nudge>↓</Nudge>
               </a>
             </Reveal>
           </div>
-        </div>
+        </HeroFade>
       </section>
 
       {/* About us */}
       <section id="about" className="scroll-mt-20 bg-numa-soft py-24 md:py-32">
-        <div className="container-vink grid gap-12 lg:grid-cols-12">
-          <div className="grid grid-cols-3 gap-2 lg:col-span-4 lg:grid-cols-1">
-            {/* Fotos propias de esta sección: no se repiten en el carrusel de segmentos. */}
-            {[
-              { key: "about-1", media: "numa.about.1" as AssetId },
-              { key: "about-2", media: "numa.about.2" as AssetId },
-              { key: sale.key, media: sale.media },
-            ].map((s, i) => (
-              <Reveal key={s.key} delay={i * 0.08} className="overflow-hidden">
-                <div className="relative aspect-[4/3]">
-                  <MediaSlot id={s.media} fill quiet parallax sizes="(min-width: 1024px) 30vw, 33vw" />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="flex flex-col justify-end lg:col-span-7 lg:col-start-6">
+        <div className="container-vink grid gap-14 lg:grid-cols-12 lg:items-center">
+          {/* Foto propia de esta sección, con escuadras como el carrusel de abajo. */}
+          <FramedReveal brackets className="lg:col-span-5">
+            <div className="relative aspect-[4/3]">
+              <MediaSlot id="numa.about.2" fill quiet parallax sizes="(min-width: 1024px) 40vw, 100vw" />
+            </div>
+          </FramedReveal>
+          <div className="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
             <p className="label text-numa">{numa.about.label}</p>
-            <Reveal>
-              <p className="display mt-6 text-headline">{numa.about.statement}</p>
-            </Reveal>
+            <WordReveal as="p" text={numa.about.statement} className="display mt-6 text-headline" wordClassName="text-charcoal" />
           </div>
         </div>
       </section>
@@ -99,9 +93,7 @@ export default async function NumaPage() {
       <section id="selected" className="scroll-mt-20 bg-charcoal py-24 text-white md:py-32">
         <div className="container-vink">
           <SectionLabel index={1} dotClass="bg-numa text-white">{numa.segments.label}</SectionLabel>
-          <Reveal>
-            <h2 className="display mt-8 max-w-4xl text-headline">{numa.segments.title}</h2>
-          </Reveal>
+          <RiseWords text={numa.segments.title} className="display mt-8 max-w-4xl text-headline" />
         </div>
         <div className="mt-16">
           <FocusCarousel
@@ -122,10 +114,14 @@ export default async function NumaPage() {
             {numa.services.label}
           </SectionLabel>
           <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4">
-              <h2 className="display text-headline">{numa.services.title}</h2>
-              <p className="mt-5 max-w-sm text-base leading-relaxed text-charcoal/60">{numa.promise}</p>
-            </Reveal>
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <RiseWords text={numa.services.title} className="display text-headline" />
+                <Reveal delay={0.3}>
+                  <p className="mt-5 max-w-sm text-base leading-relaxed text-charcoal/60">{numa.promise}</p>
+                </Reveal>
+              </div>
+            </div>
             <div className="lg:col-span-8">
               <ServiceAccordion
                 items={numa.services.items.map((s) => ({
@@ -146,20 +142,18 @@ export default async function NumaPage() {
           <SectionLabel index={3} tone="light" dotClass="bg-numa text-white">
             {numa.markets.label}
           </SectionLabel>
-          <Reveal>
-            <h2 className="display mt-10 text-headline">{numa.markets.title}</h2>
-          </Reveal>
+          <RiseWords text={numa.markets.title} className="display mt-10 text-headline" />
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-4">
             {numa.markets.items.map((m, i) => (
               <Reveal key={m.key} delay={i * 0.08}>
                 <article className="group">
-                  <div className="overflow-hidden">
+                  <FramedReveal>
                     <div className="transition-transform duration-[1200ms] ease-vink group-hover:scale-[1.03] motion-reduce:transition-none">
                       <div className="relative aspect-video">
                         <MediaSlot id={m.media} fill parallax sizes="(min-width: 768px) 50vw, 100vw" />
                       </div>
                     </div>
-                  </div>
+                  </FramedReveal>
                   <div className="mt-5 flex items-baseline justify-between gap-4">
                     <h3 className="display text-3xl uppercase">{m.name}</h3>
                     <p className="text-[11px] uppercase tracking-[0.06em] text-charcoal/50">{m.region}</p>
@@ -167,12 +161,19 @@ export default async function NumaPage() {
                   <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-charcoal/65">{m.text}</p>
                   {m.zones.some((z) => getAsset(z.media).src) && (
                     <ul className={`mt-6 grid gap-2 ${m.zones.length > 3 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
-                      {m.zones.map((z) => (
-                        <li key={z.key}>
-                          <div className="relative aspect-[4/5] overflow-hidden">
-                            <MediaSlot id={z.media} fill quiet sizes="(min-width: 768px) 12vw, 45vw" />
-                          </div>
-                          <p className="mt-2 text-[11px] uppercase tracking-[0.06em] text-charcoal/60">{z.kind[lang]}</p>
+                      {m.zones.map((z, j) => (
+                        <li key={z.key} className="group/zone">
+                          <Reveal delay={0.15 + j * 0.1} y={36}>
+                            <div className="relative aspect-[4/5] overflow-hidden">
+                              <div className="absolute inset-0 transition-transform duration-[900ms] ease-vink group-hover/zone:scale-[1.07] motion-reduce:transition-none">
+                                <MediaSlot id={z.media} fill quiet sizes="(min-width: 768px) 12vw, 45vw" />
+                              </div>
+                            </div>
+                            <p className="mt-2 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-charcoal/60 transition-colors duration-500 group-hover/zone:text-charcoal">
+                              <span aria-hidden className="h-px w-2.5 bg-numa transition-[width] duration-500 ease-vink group-hover/zone:w-6" />
+                              {z.kind[lang]}
+                            </p>
+                          </Reveal>
                         </li>
                       ))}
                     </ul>
@@ -196,9 +197,7 @@ export default async function NumaPage() {
         <div className="container-vink grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index={4} dotClass="bg-numa text-white">{numa.contact.label}</SectionLabel>
-            <Reveal>
-              <h2 className="display mt-10 text-giant">Let&apos;s work together.</h2>
-            </Reveal>
+            <RiseWords text="Let's work together." className="display mt-10 text-giant" />
             <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">{numa.contact.text}</p>
             <ul className="mt-10 space-y-3 border-t border-white/15 pt-6 text-sm">
               {site.contact.whatsapp.map((w) => (
