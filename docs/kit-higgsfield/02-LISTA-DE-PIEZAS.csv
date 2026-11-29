@@ -1,24 +1,36 @@
 Prioridad,Pieza,Carpeta en ENTREGA,Nombre exacto del archivo,Tipo,Proporción,Tamaño mínimo (px),Tamaño recomendado (px),Duración,Referencias,Quién la hace
-1,Video del inicio VINK (horizontal),hero,hero-vink-16x9.mp4,Video,16:9,1920x1080,2560x1440,8-12 s en bucle,productos/*,Higgsfield
-1,Póster video del inicio (horizontal),hero,hero-vink-16x9-poster.jpg,Foto,16:9,1920x1080,2560x1440,—,primer cuadro del video,Higgsfield
-1,Video del inicio VINK (vertical),hero,hero-vink-9x16.mp4,Video,9:16,1080x1920,1440x2560,8-12 s en bucle,productos/*,Higgsfield
-1,Póster video del inicio (vertical),hero,hero-vink-9x16-poster.jpg,Foto,9:16,1080x1920,1440x2560,—,primer cuadro del video,Higgsfield
+1,VINK · Video del inicio (horizontal),hero,hero-vink-16x9.mp4,Video,16:9,1920x1080,2560x1440,8-12 s en bucle,productos/*,Higgsfield
+1,VINK · Póster del inicio (horizontal),hero,hero-vink-16x9-poster.jpg,Foto,16:9,1920x1080,2560x1440,—,primer cuadro del video,Higgsfield
+1,VINK · Video del inicio (vertical),hero,hero-vink-9x16.mp4,Video,9:16,1080x1920,1440x2560,8-12 s en bucle,productos/*,Higgsfield
+1,VINK · Póster del inicio (vertical),hero,hero-vink-9x16-poster.jpg,Foto,9:16,1080x1920,1440x2560,—,primer cuadro del video,Higgsfield
 1,Antes: foto de celular de ZUNVO,creative,creative-before-4x5.jpg,Foto,4:5,1600x2000,2000x2500,—,productos/zunvo-01.jpg,Higgsfield
 1,Después: campaña ZUNVO (mismo encuadre),creative,creative-after-4x5.jpg,Foto,4:5,1600x2000,2000x2500,—,creative-before + zunvo-01,Higgsfield
-1,Etiquetas (Olma),branding,app-labels-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,productos/olma-*.jpg,Higgsfield
-1,Tarjetas (RUIDO),branding,app-cards-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,productos/ruido-*.jpg,Higgsfield
-1,Menú (FUSO),branding,app-menus-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,web-actual/05-web-studio.jpg,Higgsfield
-1,Papelería (The Sunday Club),branding,app-stationery-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,productos/the-sunday-club-*.jpg,Higgsfield
-1,NUMA · Terrenos,numa,numa-segment-land-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/*,Higgsfield
-1,NUMA · Yates,numa,numa-segment-yachts-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/*,Higgsfield
-1,NUMA · Mercado Guadalajara,numa,numa-market-gdl-16x9.jpg,Foto,16:9,2000x1125,2560x1440,—,numa-estilo/*,Higgsfield
+1,Etiquetas · pepinillos CRUJE (marca nueva),branding,app-labels-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,imagen de inspiración CUKE (solo composición),Higgsfield
+1,Tarjetas · RUIDO,branding,app-cards-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,productos/ruido-*.jpg,Higgsfield
+1,Menú · FUSO,branding,app-menus-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,web-actual/05-web-studio.jpg,Higgsfield
+1,Papelería · The Sunday Club,branding,app-stationery-3x4.jpg,Foto,3:4,1200x1600,1536x2048,—,productos/the-sunday-club-*.jpg,Higgsfield
+1,NUMA · Portada (foto fija),numa,numa-hero-still-16x9.jpg,Foto,16:9,1920x1080,2560x1440,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Hoteles y resorts (Los Cabos),numa,numa-segment-hotels-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Rentas vacacionales (Punta Mita),numa,numa-segment-vacation-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Casas en venta (Guadalajara),numa,numa-segment-sale-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield
+1,NUMA · Terrenos (Los Cabos),numa,numa-segment-land-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Yates (Cabo San Lucas),numa,numa-segment-yachts-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Mercado Los Cabos,numa,numa-market-cabos-16x9.jpg,Foto,16:9,2000x1125,2560x1440,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Mercado Guadalajara,numa,numa-market-gdl-16x9.jpg,Foto,16:9,2000x1125,2560x1440,—,—,Higgsfield
+1,NUMA · Zona Cabo San Lucas (villas),numa,numa-zone-cabo-san-lucas-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Zona Corredor turístico (hoteles),numa,numa-zone-corredor-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Zona San José del Cabo (marina y yates),numa,numa-zone-san-jose-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,numa-estilo/* (solo estilo),Higgsfield
+1,NUMA · Zona Colinas de San Javier (casas),numa,numa-zone-colinas-san-javier-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield
+1,NUMA · Zona Bosques de Santa Anita (casas en coto),numa,numa-zone-santa-anita-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield
+1,NUMA · Zona Providencia (departamentos),numa,numa-zone-providencia-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield
+1,NUMA · Zona Zona Real (departamentos),numa,numa-zone-zona-real-4x5.jpg,Foto,4:5,1200x1500,1600x2000,—,—,Higgsfield
 1,Pau y Dany juntos,founders,founders-together-4x5.jpg,Foto REAL,4:5,1600x2000,2000x2500,—,—,Pau y Dany
 1,Pau,founders,founder-pau-4x5.jpg,Foto REAL,4:5,1200x1500,1600x2000,—,—,Pau y Dany
 1,Dany,founders,founder-dany-4x5.jpg,Foto REAL,4:5,1200x1500,1600x2000,—,—,Pau y Dany
-2,Hero NUMA en video (horizontal),numa,numa-hero-16x9.mp4,Video,16:9,1920x1080,2560x1440,8-12 s en bucle,numa-estilo/01-cabos-fachada.jpg,Higgsfield
-2,Póster hero NUMA (horizontal),numa,numa-hero-16x9-poster.jpg,Foto,16:9,1920x1080,2560x1440,—,primer cuadro del video,Higgsfield
-2,Hero NUMA en video (vertical),numa,numa-hero-9x16.mp4,Video,9:16,1080x1920,1440x2560,8-12 s en bucle,numa-estilo/01-cabos-fachada.jpg,Higgsfield
-2,Póster hero NUMA (vertical),numa,numa-hero-9x16-poster.jpg,Foto,9:16,1080x1920,1440x2560,—,primer cuadro del video,Higgsfield
+2,NUMA · Portada en video (horizontal),numa,numa-hero-16x9.mp4,Video,16:9,1920x1080,2560x1440,8-12 s en bucle,numa-hero-still-16x9.jpg,Higgsfield
+2,NUMA · Póster video (horizontal),numa,numa-hero-16x9-poster.jpg,Foto,16:9,1920x1080,2560x1440,—,primer cuadro del video,Higgsfield
+2,NUMA · Portada en video (vertical),numa,numa-hero-9x16.mp4,Video,9:16,1080x1920,1440x2560,8-12 s en bucle,numa-hero-still-16x9.jpg,Higgsfield
+2,NUMA · Póster video (vertical),numa,numa-hero-9x16-poster.jpg,Foto,9:16,1080x1920,1440x2560,—,primer cuadro del video,Higgsfield
 2,Video Creative Studio,services,hero-creative-16x9.mp4,Video,16:9,1920x1080,2560x1440,6-10 s,productos/olma-02.jpg,Higgsfield
 2,Video Social & Content,services,hero-social-16x9.mp4,Video,16:9,1920x1080,2560x1440,6-10 s,vela-01 / the-sunday-club-04 / ruido-03,Higgsfield
 2,Producción en locación,creative,on-location-3x2.jpg,Foto,3:2,2000x1333,2400x1600,—,—,Higgsfield (o foto real)

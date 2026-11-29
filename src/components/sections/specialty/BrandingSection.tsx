@@ -12,7 +12,7 @@ import { themes } from "./theme";
 
 const allApplications: { key: string; label: L; caption: L; asset: AssetId }[] = [
   { key: "packaging", label: { es: "Empaques", en: "Packaging" }, caption: { es: "ZUNVO · Animación del empaque", en: "ZUNVO · Packaging animation" }, asset: "branding.app.packaging" },
-  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, caption: { es: "Olma · Etiqueta del suero", en: "Olma · Serum label" }, asset: "branding.app.labels" },
+  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, caption: { es: "CRUJE · Etiqueta de pepinillos", en: "CRUJE · Pickle jar label" }, asset: "branding.app.labels" },
   { key: "social", label: { es: "Redes sociales", en: "Social media" }, caption: { es: "RUIDO · Video UGC para redes", en: "RUIDO · UGC video for social" }, asset: "branding.app.social" },
   { key: "cards", label: { es: "Tarjetas", en: "Business cards" }, caption: { es: "RUIDO · Tarjetas de presentación", en: "RUIDO · Business cards" }, asset: "branding.app.cards" },
   { key: "menus", label: { es: "Menús", en: "Menus" }, caption: { es: "FUSO · Menú", en: "FUSO · Menu" }, asset: "branding.app.menus" },

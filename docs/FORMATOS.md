@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **26 de 47** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **21 de 54** archivos.
 
 ## Cómo agregar un archivo
 
@@ -95,13 +95,20 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 |---|---|---|---|---|---|
 | ⬜ | `numa.hero` | Video | 16:9 · mín. 1920 px | `public/media/numa/numa-hero-16x9.mp4` | Imagen o video de fondo para el inicio de NUMA, en tonos rojos/cálidos (atardecer, terracota, interiores con luz cálida). Sin texto. El logo de NUMA va encima en blanco, así que debe tener zonas oscuras o tranquilas. Entregar también la versión vertical 9:16. |
 | ⬜ | `numa.hero` (celular) | Video | 9:16 · mín. 1080 px | `public/media/numa/numa-hero-9x16.mp4` | Versión vertical del mismo video. |
-| ✅ | `numa.segment.hotels` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-hotels-4x5.webp` | Fachada, alberca o suite de un hotel o resort. |
-| ✅ | `numa.segment.vacation` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-vacation-4x5.webp` | Interior o terraza de una renta vacacional. |
-| ✅ | `numa.segment.sale` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-sale-4x5.webp` | Casa o departamento residencial. |
+| ⬜ | `numa.segment.hotels` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-hotels-4x5.jpg` | Fachada, alberca o suite de un hotel o resort. |
+| ⬜ | `numa.segment.vacation` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-vacation-4x5.jpg` | Interior o terraza de una renta vacacional. |
+| ⬜ | `numa.segment.sale` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-sale-4x5.jpg` | Casa o departamento residencial. |
 | ⬜ | `numa.segment.land` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-land-4x5.jpg` | Toma aérea de un terreno o desarrollo. |
 | ⬜ | `numa.segment.yachts` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-yachts-4x5.jpg` | Yate o embarcación navegando, de preferencia en la zona hotelera. |
-| ✅ | `numa.market.cabos` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-cabos-16x9.webp` | Paisaje o propiedad icónica de Los Cabos: mar, arco, marina o zona hotelera. |
+| ⬜ | `numa.market.cabos` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-cabos-16x9.jpg` | Paisaje o propiedad icónica de Los Cabos: mar, arco, marina o zona hotelera. |
 | ⬜ | `numa.market.gdl` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-gdl-16x9.jpg` | Propiedad residencial premium o vista urbana de Guadalajara (Zapopan, Puerta de Hierro, Providencia…). |
 | ✅ | `numa.logo.white` | Imagen | 3:1 · mín. 800 px | `public/media/numa/numa-logo-white.png` | Logo de NUMA en blanco, fondo transparente (SVG de preferencia, o PNG). Se usa sobre fondos oscuros. |
 | ✅ | `numa.logo.black` | Imagen | 3:1 · mín. 800 px | `public/media/numa/numa-logo-black.png` | Logo de NUMA en negro, fondo transparente (SVG de preferencia, o PNG). Se usa sobre fondos claros. |
-| ✅ | `numa.hero.still` | Imagen | 16:9 · mín. 2560 px | `public/media/numa/numa-hero-still-16x9.webp` | Foto fija del hero de NUMA mientras no exista el video (numa-hero-16x9.mp4). |
+| ⬜ | `numa.hero.still` | Imagen | 16:9 · mín. 2560 px | `public/media/numa/numa-hero-still-16x9.jpg` | Foto fija del hero de NUMA mientras no exista el video (numa-hero-16x9.mp4). |
+| ⬜ | `numa.zone.cabo-san-lucas` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-cabo-san-lucas-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ⬜ | `numa.zone.corredor` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-corredor-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ⬜ | `numa.zone.san-jose` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-san-jose-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ⬜ | `numa.zone.colinas-san-javier` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-colinas-san-javier-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ⬜ | `numa.zone.santa-anita` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-santa-anita-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ⬜ | `numa.zone.providencia` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-providencia-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ⬜ | `numa.zone.zona-real` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-zona-real-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |

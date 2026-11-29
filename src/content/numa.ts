@@ -88,6 +88,12 @@ const es = {
         text: "Propiedades frente al mar, hoteles y resorts, rentas vacacionales, villas, terrenos y experiencias náuticas en la zona hotelera, para compradores y huéspedes nacionales e internacionales.",
         tags: ["Frente al mar", "Hoteles y resorts", "Rentas vacacionales", "Yates"],
         media: "numa.market.cabos" as AssetId,
+        /** Zonas que se muestran como tira de fotos debajo del mercado. */
+        zones: [
+          { key: "cabo-san-lucas", name: "Cabo San Lucas", kind: { es: "Villas frente al mar", en: "Beachfront villas" }, media: "numa.zone.cabo-san-lucas" as AssetId },
+          { key: "corredor", name: "Corredor turístico", kind: { es: "Hoteles y resorts", en: "Hotels & resorts" }, media: "numa.zone.corredor" as AssetId },
+          { key: "san-jose", name: "San José del Cabo", kind: { es: "Marina y yates", en: "Marina & yachts" }, media: "numa.zone.san-jose" as AssetId },
+        ],
       },
       {
         key: "gdl",
@@ -97,6 +103,12 @@ const es = {
         text: "Propiedades residenciales de 3 a 10 millones de pesos: casas y departamentos en las zonas de mayor plusvalía, presentadas para compradores que buscan calidad.",
         tags: ["Residencial", "Venta y renta", "3 a 10 MDP"],
         media: "numa.market.gdl" as AssetId,
+        zones: [
+          { key: "colinas-san-javier", name: "Colinas de San Javier", kind: { es: "Casas", en: "Homes" }, media: "numa.zone.colinas-san-javier" as AssetId },
+          { key: "santa-anita", name: "Bosques de Santa Anita", kind: { es: "Casas en coto", en: "Gated homes" }, media: "numa.zone.santa-anita" as AssetId },
+          { key: "providencia", name: "Providencia", kind: { es: "Departamentos", en: "Apartments" }, media: "numa.zone.providencia" as AssetId },
+          { key: "zona-real", name: "Zona Real", kind: { es: "Departamentos", en: "Apartments" }, media: "numa.zone.zona-real" as AssetId },
+        ],
       },
     ],
   },

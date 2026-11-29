@@ -29,7 +29,7 @@ export default async function NumaPage() {
   const en = lang === "en";
   const numa = numaContent(lang);
   // Si las fotos de propiedades son conceptuales (IA), se aclara en la página.
-  const conceptImages = [...numa.segments.items, ...numa.markets.items].some((x) => {
+  const conceptImages = [...numa.segments.items, ...numa.markets.items, ...numa.markets.items.flatMap((m) => m.zones)].some((x) => {
     const a = getAsset(x.media);
     return a.src && a.isConcept;
   });
@@ -163,6 +163,19 @@ export default async function NumaPage() {
                     <p className="text-[11px] uppercase tracking-[0.06em] text-charcoal/50">{m.region}</p>
                   </div>
                   <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-charcoal/65">{m.text}</p>
+                  {m.zones.some((z) => getAsset(z.media).src) && (
+                    <ul className={`mt-6 grid gap-2 ${m.zones.length > 3 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
+                      {m.zones.map((z) => (
+                        <li key={z.key}>
+                          <div className="relative aspect-[4/5] overflow-hidden">
+                            <MediaSlot id={z.media} fill quiet sizes="(min-width: 768px) 12vw, 45vw" />
+                          </div>
+                          <p className="mt-2 text-[13px] font-medium leading-tight">{z.name}</p>
+                          <p className="text-[11px] uppercase tracking-[0.06em] text-charcoal/50">{z.kind[lang]}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </Reveal>
             ))}

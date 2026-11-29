@@ -5,8 +5,8 @@ Este kit sirve para producir **todas las fotos y videos que faltan en la web de 
 ## Cómo usarlo (4 pasos)
 
 1. **Abre ChatGPT** y adjunta este ZIP completo (o la carpeta `referencias/` y el archivo `01-BRIEF-PARA-CHATGPT.md`).
-2. **Pega el texto** del archivo `01-BRIEF-PARA-CHATGPT.md`. ChatGPT te va a ayudar a ajustar cada prompt y a revisar los resultados.
-3. **Genera en Higgsfield** cada pieza de la lista (`02-LISTA-DE-PIEZAS.csv`), empezando por la **Prioridad 1** (lo que hoy se ve vacío) y usando las fotos de `referencias/` cuando el prompt lo indique. Para NUMA, usa `referencias/numa-estilo/`: son las fotos de nuestra página NUMA Private Residences, y lo nuevo debe verse igual.
+2. **Pega el texto** del archivo `01-BRIEF-PARA-CHATGPT.md` y adjunta la **imagen de inspiración del frasco de pepinillos** (para la etiqueta de CRUJE). ChatGPT te va a ayudar a ajustar cada prompt y a revisar los resultados.
+3. **Genera en Higgsfield** cada pieza de la lista (`02-LISTA-DE-PIEZAS.csv`), empezando por la **Prioridad 1** (lo que hoy se ve vacío) y usando las fotos de `referencias/` cuando el prompt lo indique. Para NUMA, `referencias/numa-estilo/` (fotos de nuestra página NUMA Private Residences) es **solo referencia de estilo**: todas las fotos de NUMA deben ser lugares NUEVOS (hoteles, yates, villas en Los Cabos y Punta Mita; casas y departamentos en Colinas de San Javier, Bosques de Santa Anita, Providencia y Zona Real).
 4. **Guarda cada archivo con su nombre exacto** dentro de la carpeta `ENTREGA/` que le corresponde. Comprime `ENTREGA/` en un ZIP y mándamelo: yo lo optimizo y lo subo a la web.
 
 > Si un archivo trae otro nombre o va en otra carpeta, la web no lo encuentra. El nombre exacto de cada uno está en `02-LISTA-DE-PIEZAS.csv` y en el `_ARCHIVOS.txt` de cada carpeta.
@@ -35,7 +35,7 @@ Consejo: ropa negra o neutra, fondo liso, luz lateral (ventana), y alguna herram
 
 ## Etiqueta "Concept"
 
-Las imágenes hechas con IA para NUMA (terreno, yate, Guadalajara) y las de demostración de VINK (antes/después, etiquetas, tarjetas, menú, papelería, locación, dron) se marcan solas en la web como **"Concept"**. Así nadie las confunde con trabajos reales de clientes. Cuando tengan fotos reales de un proyecto, me las mandan y quito la etiqueta.
+Las imágenes hechas con IA para NUMA (propiedades, hoteles, yates, zonas) y las de demostración de VINK (antes/después, etiquetas, tarjetas, menú, papelería, locación, dron) se marcan solas en la web como **"Concept"**. Así nadie las confunde con trabajos reales de clientes. Cuando tengan fotos reales de un proyecto, me las mandan y quito la etiqueta.
 
 ## Más proyectos (opcional)
 
