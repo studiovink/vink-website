@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **21 de 54** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **44 de 54** archivos.
 
 ## Cómo agregar un archivo
 
@@ -15,8 +15,8 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
-| ⬜ | `hero.video` | Video | 16:9 · mín. 1920 px | `public/media/hero/hero-vink-16x9.mp4` | Montaje cinematográfico de 8–12 s en bucle limpio: productos, escenarios creativos y transformaciones visuales. Sin texto quemado. Zona inferior y superior izquierda con aire para el texto. Entregar también versión 9:16 (1080×1920) para móvil y un fotograma de póster de cada versión. |
-| ⬜ | `hero.video` (celular) | Video | 9:16 · mín. 1080 px | `public/media/hero/hero-vink-9x16.mp4` | Versión vertical del mismo video. |
+| ✅ | `hero.video` | Video | 16:9 · mín. 1920 px | `public/media/hero/hero-vink-16x9.mp4` | Montaje cinematográfico de 8–12 s en bucle limpio: productos, escenarios creativos y transformaciones visuales. Sin texto quemado. Zona inferior y superior izquierda con aire para el texto. Entregar también versión 9:16 (1080×1920) para móvil y un fotograma de póster de cada versión. |
+| ✅ | `hero.video` (celular) | Video | 9:16 · mín. 1080 px | `public/media/hero/hero-vink-9x16.mp4` | Versión vertical del mismo video. |
 
 ## About Us / Meet the Founders — fotos REALES
 
@@ -48,8 +48,8 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
-| ⬜ | `creative.before` | Imagen | 4:5 · mín. 1600 px | `public/media/creative/creative-before-4x5.jpg` | Foto sencilla del producto real (material inicial). MISMA resolución y encuadre que creative.after. |
-| ⬜ | `creative.after` | Imagen | 4:5 · mín. 1600 px | `public/media/creative/creative-after-4x5.jpg` | Campaña comercial con IA del mismo producto, sin alterar etiquetas, colores ni detalles. MISMO encuadre que creative.before. |
+| ✅ | `creative.before` | Imagen | 4:5 · mín. 1600 px | `public/media/creative/creative-before-4x5.webp` | Foto sencilla del producto real (material inicial). MISMA resolución y encuadre que creative.after. |
+| ✅ | `creative.after` | Imagen | 4:5 · mín. 1600 px | `public/media/creative/creative-after-4x5.webp` | Campaña comercial con IA del mismo producto, sin alterar etiquetas, colores ni detalles. MISMO encuadre que creative.before. |
 | ⬜ | `creative.on-location` | Imagen | 3:2 · mín. 2000 px | `public/media/creative/on-location-3x2.jpg` | Foto o fotograma de una producción presencial real (negocio, exterior). No estudio. |
 | ⬜ | `creative.drone` | Video | 16:9 · mín. 1920 px | `public/media/creative/drone-16x9.mp4` | Toma aérea con dron de un proyecto real, 6–10 s. |
 
@@ -58,11 +58,11 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
 | ✅ | `branding.identity` | Imagen | 16:9 · mín. 2000 px | `public/media/branding/identity-16x9.webp` | Lámina de identidad de un proyecto real: logo, paleta y tipografías. |
-| ⬜ | `branding.app.cards` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-cards-3x4.jpg` | Aplicación real: tarjetas de presentación. Puede presentarse en un escenario generado con Higgsfield. |
-| ⬜ | `branding.app.labels` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-labels-3x4.jpg` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.cards` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-cards-3x4.webp` | Aplicación real: tarjetas de presentación. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.labels` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-labels-3x4.webp` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.packaging` | Video | 3:4 · mín. 1536 px | `public/media/branding/app-packaging-3x4.mp4` | Aplicación real: empaques. Puede presentarse en un escenario generado con Higgsfield. |
-| ⬜ | `branding.app.menus` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-menus-3x4.jpg` | Aplicación real: menús. Puede presentarse en un escenario generado con Higgsfield. |
-| ⬜ | `branding.app.stationery` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-stationery-3x4.jpg` | Aplicación real: papelería. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.menus` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-menus-3x4.webp` | Aplicación real: menús. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.stationery` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-stationery-3x4.webp` | Aplicación real: papelería. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.social` | Video | 3:4 · mín. 1536 px | `public/media/branding/app-social-3x4.mp4` | Aplicación real: plantillas para redes. Puede presentarse en un escenario generado con Higgsfield. |
 
 ## Web Studio
@@ -95,20 +95,20 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 |---|---|---|---|---|---|
 | ⬜ | `numa.hero` | Video | 16:9 · mín. 1920 px | `public/media/numa/numa-hero-16x9.mp4` | Imagen o video de fondo para el inicio de NUMA, en tonos rojos/cálidos (atardecer, terracota, interiores con luz cálida). Sin texto. El logo de NUMA va encima en blanco, así que debe tener zonas oscuras o tranquilas. Entregar también la versión vertical 9:16. |
 | ⬜ | `numa.hero` (celular) | Video | 9:16 · mín. 1080 px | `public/media/numa/numa-hero-9x16.mp4` | Versión vertical del mismo video. |
-| ⬜ | `numa.segment.hotels` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-hotels-4x5.jpg` | Fachada, alberca o suite de un hotel o resort. |
-| ⬜ | `numa.segment.vacation` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-vacation-4x5.jpg` | Interior o terraza de una renta vacacional. |
-| ⬜ | `numa.segment.sale` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-sale-4x5.jpg` | Casa o departamento residencial. |
-| ⬜ | `numa.segment.land` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-land-4x5.jpg` | Toma aérea de un terreno o desarrollo. |
-| ⬜ | `numa.segment.yachts` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-yachts-4x5.jpg` | Yate o embarcación navegando, de preferencia en la zona hotelera. |
-| ⬜ | `numa.market.cabos` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-cabos-16x9.jpg` | Paisaje o propiedad icónica de Los Cabos: mar, arco, marina o zona hotelera. |
-| ⬜ | `numa.market.gdl` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-gdl-16x9.jpg` | Propiedad residencial premium o vista urbana de Guadalajara (Zapopan, Puerta de Hierro, Providencia…). |
+| ✅ | `numa.segment.hotels` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-hotels-4x5.webp` | Fachada, alberca o suite de un hotel o resort. |
+| ✅ | `numa.segment.vacation` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-vacation-4x5.webp` | Interior o terraza de una renta vacacional. |
+| ✅ | `numa.segment.sale` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-sale-4x5.webp` | Casa o departamento residencial. |
+| ✅ | `numa.segment.land` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-land-4x5.webp` | Toma aérea de un terreno o desarrollo. |
+| ✅ | `numa.segment.yachts` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-segment-yachts-4x5.webp` | Yate o embarcación navegando, de preferencia en la zona hotelera. |
+| ✅ | `numa.market.cabos` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-cabos-16x9.webp` | Paisaje o propiedad icónica de Los Cabos: mar, arco, marina o zona hotelera. |
+| ✅ | `numa.market.gdl` | Imagen | 16:9 · mín. 2000 px | `public/media/numa/numa-market-gdl-16x9.webp` | Propiedad residencial premium o vista urbana de Guadalajara (Zapopan, Puerta de Hierro, Providencia…). |
 | ✅ | `numa.logo.white` | Imagen | 3:1 · mín. 800 px | `public/media/numa/numa-logo-white.png` | Logo de NUMA en blanco, fondo transparente (SVG de preferencia, o PNG). Se usa sobre fondos oscuros. |
 | ✅ | `numa.logo.black` | Imagen | 3:1 · mín. 800 px | `public/media/numa/numa-logo-black.png` | Logo de NUMA en negro, fondo transparente (SVG de preferencia, o PNG). Se usa sobre fondos claros. |
-| ⬜ | `numa.hero.still` | Imagen | 16:9 · mín. 2560 px | `public/media/numa/numa-hero-still-16x9.jpg` | Foto fija del hero de NUMA mientras no exista el video (numa-hero-16x9.mp4). |
-| ⬜ | `numa.zone.cabo-san-lucas` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-cabo-san-lucas-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
-| ⬜ | `numa.zone.corredor` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-corredor-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
-| ⬜ | `numa.zone.san-jose` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-san-jose-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
-| ⬜ | `numa.zone.colinas-san-javier` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-colinas-san-javier-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
-| ⬜ | `numa.zone.santa-anita` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-santa-anita-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
-| ⬜ | `numa.zone.providencia` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-providencia-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
-| ⬜ | `numa.zone.zona-real` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-zona-real-4x5.jpg` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.hero.still` | Imagen | 16:9 · mín. 2560 px | `public/media/numa/numa-hero-still-16x9.webp` | Foto fija del hero de NUMA mientras no exista el video (numa-hero-16x9.mp4). |
+| ✅ | `numa.zone.cabo-san-lucas` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-cabo-san-lucas-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.zone.corredor` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-corredor-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.zone.san-jose` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-san-jose-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.zone.colinas-san-javier` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-colinas-san-javier-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.zone.santa-anita` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-santa-anita-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.zone.providencia` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-providencia-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
+| ✅ | `numa.zone.zona-real` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-zona-real-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
