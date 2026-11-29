@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BeforeAfterSlider } from "@/components/interactive/BeforeAfterSlider";
-import { Parallax } from "@/components/fx/Parallax";
 import { LiveSites } from "@/components/interactive/LiveSites";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
@@ -97,9 +96,9 @@ function ProjectContent({ slug, lang }: { slug: string; lang: Lang }) {
           </Reveal>
         ) : (
           <Reveal>
-            <Parallax className="aspect-[4/5] rounded-2xl md:aspect-[16/8]">
-              <MediaSlot id={project.cover} fill priority sizes="100vw" />
-            </Parallax>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl md:aspect-[16/8]">
+              <MediaSlot id={project.cover} fill parallax priority sizes="100vw" />
+            </div>
           </Reveal>
         )}
       </div>
@@ -144,11 +143,17 @@ function ProjectContent({ slug, lang }: { slug: string; lang: Lang }) {
 
       {project.links && project.links.length > 0 && (
         <section className="container-vink flex flex-wrap gap-3 pb-20">
-          {project.links.map((l) => (
-            <PillLink key={l.url} href={l.url} variant="dark" target="_blank" rel="noopener noreferrer">
-              {l.label[lang]}
-            </PillLink>
-          ))}
+          {project.links.map((l) =>
+            l.url.startsWith("/") ? (
+              <PillLink key={l.url} href={h(l.url)} variant="light">
+                {l.label[lang]}
+              </PillLink>
+            ) : (
+              <PillLink key={l.url} href={l.url} variant="dark" target="_blank" rel="noopener noreferrer">
+                {l.label[lang]}
+              </PillLink>
+            ),
+          )}
         </section>
       )}
 

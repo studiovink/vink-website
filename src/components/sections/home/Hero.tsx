@@ -14,6 +14,14 @@ import { serviceHref, specialties } from "@/content/site";
  * funde en negro, "VINK" y "STUDIO" escalonados (se difuminan al pasar el cursor),
  * servicios y hora local.
  */
+/* La máscara de entrada deja margen alrededor para que el desenfoque no se corte. */
+const mask = "block overflow-hidden -mx-[0.25em] px-[0.25em] -my-[0.12em] py-[0.12em]";
+
+const clocks = [
+  { city: "Los Cabos", tz: "America/Mazatlan" },
+  { city: "Guadalajara", tz: "America/Mexico_City" },
+];
+
 export async function Hero() {
   const lang = await getLang();
   const { hero } = homeContent(lang);
@@ -25,19 +33,17 @@ export async function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/30 via-transparent via-55% to-ink" />
 
       <div className="container-vink flex min-h-[100svh] flex-col pb-10 pt-32 md:pb-14 md:pt-40">
-        <h1 className="display uppercase leading-[0.82]">
+        {/* Bloque compacto y centrado: lejos de las orillas y con aire para el desenfoque. */}
+        <h1 className="display mx-auto w-fit uppercase leading-[0.84] text-[clamp(3.6rem,0.4rem+11vw,11.5rem)] md:mt-4">
           <span className="sr-only">{hero.title}</span>
-          <ScrollShift x="-18%" className="text-mega">
+          <ScrollShift x="-10%">
             <span aria-hidden className="block">
-            <MaskLines
-              lines={[<BlurText key="v" text="VINK" />]}
-              delay={0.1}
-            />
+              <MaskLines lines={[<BlurText key="v" text="VINK" />]} delay={0.1} maskClassName={mask} />
             </span>
           </ScrollShift>
-          <ScrollShift x="18%" className="mt-2 text-right text-mega md:-mt-2">
+          <ScrollShift x="10%" className="pl-[0.9em]">
             <span aria-hidden className="block">
-              <MaskLines lines={[<BlurText key="s" text="Studio" />]} delay={0.25} />
+              <MaskLines lines={[<BlurText key="s" text="Studio" />]} delay={0.25} maskClassName={mask} />
             </span>
           </ScrollShift>
         </h1>
@@ -55,9 +61,15 @@ export async function Hero() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.6} className="md:text-right">
-            <p className="label text-cream/55">{lang === "en" ? "Los Cabos · Local time" : "Los Cabos · Hora local"}</p>
-            <LiveClock timeZone="America/Mazatlan" className="display mt-2 text-2xl uppercase leading-[1.1] md:text-[2rem]" />
+          <Reveal delay={0.6} className="grid grid-cols-2 gap-6 md:ml-auto md:w-fit md:gap-12 md:text-right">
+            {clocks.map((c) => (
+              <div key={c.city}>
+                <p className="label text-cream/55">
+                  {c.city} · {lang === "en" ? "Local time" : "Hora local"}
+                </p>
+                <LiveClock timeZone={c.tz} className="display mt-2 text-xl uppercase leading-[1.1] md:text-[1.75rem]" />
+              </div>
+            ))}
           </Reveal>
         </div>
       </div>

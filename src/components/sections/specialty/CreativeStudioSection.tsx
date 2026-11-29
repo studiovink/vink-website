@@ -5,7 +5,7 @@ import { homeContent } from "@/content/home";
 import { getLang } from "@/lib/lang";
 import { getServicePage } from "@/content/service-pages";
 import { cn } from "@/lib/cn";
-import { Closing, Needs, Offerings, Process, SpecialtyIntro, WhatIs } from "./parts";
+import { Closing, Needs, Offerings, SpecialtyIntro, WhatIs } from "./parts";
 import { themes } from "./theme";
 
 /** 06 — Creative Studio: producción visual, campañas y Before/After. */
@@ -66,19 +66,9 @@ export async function CreativeStudioSection() {
             </span>
           </Reveal>
         </div>
-        {page.notes && (
-          <ul className={cn("mt-8 grid gap-3 text-sm md:grid-cols-3", t.muted)}>
-            {page.notes.map((n) => (
-              <li key={n} className={cn("rounded-2xl border p-4", t.rule)}>
-                {n}
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
 
       <Needs page={page} theme={t} />
-      <Process page={page} theme={t} />
       <Closing page={page} theme={t} />
     </section>
   );

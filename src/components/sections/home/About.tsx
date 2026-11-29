@@ -1,4 +1,3 @@
-import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
@@ -37,17 +36,15 @@ export async function About() {
         <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl lg:sticky lg:top-28">
-              <Parallax className="aspect-[4/5]">
-                <MediaSlot id={meetFounders.together} fill sizes="(min-width: 1024px) 40vw, 100vw" />
-              </Parallax>
+              <div className="relative aspect-[4/5]">
+                <MediaSlot id={meetFounders.together} fill parallax sizes="(min-width: 1024px) 40vw, 100vw" />
+              </div>
             </div>
           </Reveal>
 
           <div className="flex flex-col lg:col-span-7">
             <Reveal className="max-w-2xl space-y-5 text-lg leading-relaxed text-cream/80 md:text-xl">
-              {about.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
+              <p>{about.body[0]}</p>
               <p className="display pt-2 text-3xl text-cream md:text-4xl">{about.closing}</p>
             </Reveal>
 
@@ -106,9 +103,7 @@ export async function About() {
                     </h3>
                     <p className="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-cream/50">{f.role}</p>
                     <div className="mt-5 space-y-4 text-base leading-relaxed text-cream/80 md:text-lg">
-                      {f.bio.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
+                      <p>{f.bio[0]}</p>
                     </div>
                   </article>
                 </Reveal>

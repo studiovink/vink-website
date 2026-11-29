@@ -1,139 +1,120 @@
-# Brief para ChatGPT: imágenes y videos de la web VINK + NUMA
+# Brief para ChatGPT: lo que falta en la web VINK + NUMA
 
 > **Copia todo este texto en ChatGPT** junto con las imágenes de la carpeta `referencias/`.
 
 ---
 
-Actúa como director de arte y productor de VINK Creative Studio, un estudio creativo de Los Cabos y Guadalajara. Voy a generar en **Higgsfield** las fotos y videos que faltan en nuestra web. Ayúdame a:
+Actúa como director de arte y productor de VINK Creative Studio (Los Cabos y Guadalajara). Voy a generar en **Higgsfield** las fotos y videos que faltan en nuestra web. Ayúdame a:
 1. ajustar cada prompt (en inglés) a lo que veas en las referencias;
 2. revisar cada resultado contra la lista de control;
-3. decirme el nombre y tamaño exacto con que debo guardar cada archivo.
+3. decirme el nombre y el tamaño exactos con que debo guardar cada archivo.
 
-## Nuestro universo visual
+## Universo visual
 
-- **VINK (web negra):** negro profundo #0A0A0A, crema #F7F5F2 y vino #3F1521 **solo como acento** (en un objeto, una tela o la luz, nunca como filtro). Luz lateral dura, sombras largas, grano fino de película, mucho espacio vacío. Editorial y minimalista, nada que "se vea IA" (sin brillos plásticos, sin fondos de fantasía, sin texto inventado).
-- **Nuestros productos de portafolio**, que deben verse IGUAL que en las referencias (`referencias/productos/`): misma forma, etiqueta, letras y colores.
-  - **VELA**: lata de soda natural, letras azules condensadas sobre crema, acento rosa "FRESA".
-  - **Olma**: frasco de suero de vidrio esmerilado, tapa vino, letras serif "olma".
-  - **The Sunday Club**: gorras crema/verde, amarilla y azul rey con bordados script.
-  - **RUIDO**: bolsa de papas color vino con letras crema gigantes "RUI DO", "CHILE + LIMÓN".
-  - **ZUNVO**: sobre de gel energético blanco con tapa verde/morada y letras negras "ZUNVO".
-- **NUMA Real Estate (web blanca):** arquitectura y propiedades de lujo en Los Cabos y Guadalajara. Luz natural cálida (hora dorada), tonos tierra y terracota, blanco, verde muy suave #EEF1EA. Estilo revista de arquitectura: limpio, sin gente o con gente muy pequeña de espaldas, nada recargado.
+- **VINK (web negra):** negro profundo #0A0A0A, crema #F7F5F2 y vino #3F1521 **solo como acento** (en un objeto, una tela o la luz; nunca como filtro). Luz lateral dura, sombras largas, grano fino, mucho espacio vacío. Editorial y minimalista, nada que "se vea IA".
+- **Productos del portafolio** (`referencias/productos/`): deben verse IGUAL, con la misma forma, letras y colores.
+  - **VELA**: lata de soda azul y crema.
+  - **Olma**: frasco de suero esmerilado con tapa vino.
+  - **The Sunday Club**: gorras crema/verde, amarilla y azul rey.
+  - **RUIDO**: bolsa vino con letras crema gigantes.
+  - **ZUNVO**: sobre de gel energético blanco con tapa morada.
+- **NUMA Real Estate (web blanca):** el estilo de nuestra página **NUMA Private Residences** (`referencias/numa-estilo/`). Residencias contemporáneas de travertino y piedra clara, techos de madera cálida, ventanales de piso a techo, albercas infinitas, palmeras y agaves, el Pacífico de Los Cabos y Punta Mita. **Luz de día brillante y cielo azul limpio**, fotografía de arquitectura nítida, sin gente.
 
-## Reglas para todas las piezas
+## Reglas para todo
 
-- La proporción es **exacta** y el tamaño, al menos el mínimo indicado. Si sale más chico, usar Upscale ×2. Nunca estirar.
-- Sin texto, logos inventados, marcas de agua ni subtítulos.
-- Los productos de referencia no cambian ni una letra. Si cambian, se corrige con retoque y no se vuelve a generar.
-- Videos: MP4, 24 o 30 fps, sin audio, de 6 a 12 s, con el final empatando con el inicio (bucle).
-- Primero se genera la **foto fija**. Cuando está aprobada, se **anima** (imagen → video), para no gastar créditos de video en tomas que no sirven.
+- Proporción **exacta** y tamaño al menos el mínimo. Si sale más chico, usar Upscale ×2. Nunca estirar.
+- Sin texto inventado, logos raros, marcas de agua ni subtítulos.
+- Productos de referencia sin cambiar ni una letra.
+- Videos: MP4, 24/30 fps, sin audio, de 6 a 12 s, en bucle.
+- Primero la **foto fija**. Cuando está aprobada, se **anima** (imagen → video).
 
 ---
 
-## Lista de piezas
+## PRIORIDAD 1: lo que se ve vacío hoy
 
-### A. VINK: inicio y servicios
-
-**A1 · Video del inicio (hero)**
-- Archivos: `hero/hero-vink-16x9.mp4` (1920×1080, ideal 2560×1440) y `hero/hero-vink-9x16.mp4` (1080×1920). Más un póster de cada uno (el primer cuadro en JPG): `hero-vink-16x9-poster.jpg` y `hero-vink-9x16-poster.jpg`.
-- Idea: montaje de 4 o 5 planos de unos 2 s, uno por producto del portafolio, todos en el mismo set negro. La web le pone un tinte vino encima, así que conviene que no sea muy colorido. Deja aire arriba a la izquierda y abajo, porque ahí va el texto "VINK STUDIO".
-- Prompt base, por plano y cambiando el producto con su referencia:
+### 1 · Video del inicio de VINK
+- `hero/hero-vink-16x9.mp4`: 1920×1080 (ideal 2560×1440).
+- `hero/hero-vink-9x16.mp4`: 1080×1920.
+- Un póster JPG de cada uno, con el primer cuadro: `hero-vink-16x9-poster.jpg` y `hero-vink-9x16-poster.jpg`.
+- Montaje de 4 o 5 planos de unos 2 s, uno por producto, todos en el mismo set negro: Olma → VELA con hielo → gorra girando → RUIDO con papas cayendo → ZUNVO.
+- La web le pone un tinte vino encima y el texto "VINK STUDIO" va al centro, así que el producto debe ir **abajo o a un lado**, con aire en el centro.
 ```
-Use @image1 as the exact product reference (keep shape, label, typography and colors identical). Cinematic slow-motion product shot in a pitch-black studio: the product rotates slowly on a dark stone pedestal under a single hard side light, long shadow, subtle deep wine-red (#3F1521) rim light, floating dust in the light beam, 35mm film grain, deep blacks, shallow depth of field, minimal and editorial, no text, generous negative space on the upper left and bottom third.
-```
-- Orden sugerido: Olma → VELA (con hielo) → gorra Sunday Club girando en el aire → RUIDO (papas cayendo) → ZUNVO.
-
-**A2 · Video de Creative Studio**
-- Archivo: `services/hero-creative-16x9.mp4` (1920×1080), de 6 a 10 s.
-- Referencia: `olma-05.jpg`.
-```
-Use @image1 as the exact product reference. Commercial film shot, 16:9: slow macro dolly-in on the frosted glass serum bottle on a dark pedestal, a beam of hard sunlight sweeps across it and reveals the label, warm shadows of window blinds, dust particles, wine-red rim light, confident slow camera move, 24fps cinematic motion blur, deep blacks, film grain, no text.
+Use @image1 as the exact product reference (keep shape, label, typography and colors identical). Cinematic slow-motion product shot in a pitch-black studio: the product rotates slowly on a dark stone pedestal under a single hard side light, long shadow, subtle deep wine-red (#3F1521) rim light, floating dust in the light beam, 35mm film grain, deep blacks, shallow depth of field, minimal and editorial, no text, product placed low in the frame with empty space in the center.
 ```
 
-**A3 · Video de Social & Content**
-- Archivo: `services/hero-social-16x9.mp4` (1920×1080), de 6 a 10 s.
-- Referencias: `vela-01.jpg`, `the-sunday-club-04.jpg`, `ruido-03.jpg`.
-```
-Fast-paced social-media montage, 16:9, quick match cuts: a hand grabbing the soda can (@image1) from ice, a model in sunglasses wearing the blue cap (@image2) laughing at camera, the chips bag (@image3) torn open in the sun. Natural daylight, vivid but tasteful colors, handheld energy, premium UGC feel, keep all products identical to references, no text, no on-screen UI.
-```
-
-### B. VINK: antes / después (la idea)
-
-**La idea:** mostrar que con una foto de celular sin producción hacemos una campaña. Usamos **ZUNVO**, porque es el producto más "comercial" del portafolio y el cambio se nota muchísimo.
-
-- **ANTES** · `creative/creative-before-4x5.jpg` (1600×2000, 4:5)
+### 2 · Antes / después con ZUNVO
+Las dos fotos van en 4:5, a 1600×2000, con **el sobre en el mismo lugar y del mismo tamaño**.
+- **ANTES** · `creative/creative-before-4x5.jpg`
 ```
 Casual smartphone photo of the energy gel pouch (@image1, keep it identical) lying on a plain office desk next to a keyboard and a coffee mug, flat overhead fluorescent light, slightly off-center, no styling, realistic amateur phone photo, 4:5, no text.
 ```
-- **DESPUÉS** · `creative/creative-after-4x5.jpg` (1600×2000, 4:5, **mismo encuadre y ángulo** que el ANTES; usa el ANTES como referencia de composición)
+- **DESPUÉS** · `creative/creative-after-4x5.jpg`: usa el ANTES como referencia de encuadre.
 ```
-Use @image1 (the BEFORE photo) for exact framing and @image2 for the exact pouch design. Same camera angle and pouch position, now a premium sports-nutrition campaign: deep purple and lilac set, splashes of berry juice frozen mid-air, fresh red berries, water droplets on the pouch, hard studio key light with crisp highlights, subtle wine-red rim light, photorealistic, 4:5, no added text.
-```
-- Control: el sobre debe quedar en el MISMO lugar y tamaño en las dos fotos, para que el deslizador de la web se vea mágico.
-
-### C. VINK: producción en locación y dron (Concept)
-
-**C1 · Locación** · `creative/on-location-3x2.jpg` (2400×1600, 3:2)
-```
-Behind-the-scenes of a commercial shoot inside a warm modern restaurant: a cinema camera on a tripod and a softbox aimed at a plated pasta dish, monitor showing the shot, crew out of focus with no faces visible, warm practical lights, documentary photo, 3:2, no text, no logos.
-```
-**C2 · Dron** · `creative/drone-16x9.mp4` (1920×1080, de 6 a 10 s)
-```
-Smooth cinematic drone shot flying forward over the Los Cabos coastline at golden hour, desert mountains meeting turquoise water, a modern villa on the cliff, slow and stable movement, 16:9, no text.
+Use @image1 (the BEFORE photo) for exact framing and @image2 for the exact pouch design. Same camera angle and pouch position, now a premium sports-nutrition campaign: deep purple and lilac set, splashes of berry juice frozen mid-air, fresh red berries, water droplets on the pouch, crisp studio key light, subtle wine-red rim light, photorealistic, 4:5, no added text.
 ```
 
-### D. VINK Branding: aplicaciones de marca (Concept)
+### 3 · Aplicaciones de marca (Branding)
+Las cuatro **verticales 3:4**, archivos de 1536×2048 (mínimo 1200×1600). Mockup editorial sobre piedra oscura con luz lateral.
+- **Etiquetas (Olma)** · `branding/app-labels-3x4.jpg`
+```
+Editorial close-up of the serum bottle in @image1 showing its label: cream paper label with the wine-colored "olma" serif wordmark, frosted glass, wine cap, a few loose labels and a roll of labels beside it on dark stone, hard side light with long shadows, vertical 3:4, photorealistic.
+```
+- **Tarjetas (RUIDO)** · `branding/app-cards-3x4.jpg`
+```
+Editorial mockup of business cards for the chips brand in @image1: deep wine cards with giant cream "RUI DO" lettering, back side in cream with small contact layout, a few chips scattered, dark stone surface, hard side light, vertical 3:4, photorealistic.
+```
+- **Menú (FUSO)** · `branding/app-menus-3x4.jpg`. Colores: berenjena #36223D, mantequilla #F1D66A, lavanda #C5B2E2.
+```
+Editorial mockup of a restaurant menu for the pasta bar "FUSO": aubergine (#36223D) menu with bold condensed butter-yellow (#F1D66A) lettering and lavender accents, on a dark wood table next to a plate of rigatoni and a spritz, warm side light, vertical 3:4, photorealistic, minimal legible menu text.
+```
+- **Papelería (The Sunday Club)** · `branding/app-stationery-3x4.jpg`
+```
+Editorial stationery flat lay for the cap brand in @image1: letterhead, envelope, round stickers, hang tags and tissue paper in cream, forest green, butter yellow and royal blue, script logo, one cap partly in frame, dark stone, hard side light, vertical 3:4, photorealistic.
+```
 
-Las tres a 4:3, archivos de 2000×1500 (mínimo 1600×1200), estilo mockup editorial sobre superficie negra o piedra oscura, luz lateral.
-- **D1 · Tarjetas (Olma)** · `branding/app-cards-4x3.jpg`. Referencias: `olma-*.jpg`.
+### 4 · NUMA: lo que falta
+Usa 2 o 3 fotos de `referencias/numa-estilo/` como referencia de estilo en cada una.
+
+Estilo común (al final de cada prompt): `contemporary Mexican Pacific architecture in the same style as the references (light travertine stone, warm wood, floor-to-ceiling glass, agaves and palms), bright natural daylight, clean blue sky, crisp architectural photography, luxury real estate magazine quality, photorealistic, no people, no text`
+
+- **Terrenos** · `numa/numa-segment-land-4x5.jpg`: 4:5, 1600×2000.
 ```
-Editorial mockup of business cards for the skincare brand in @image1: cream cotton paper cards with the "olma" serif wordmark in wine color, one card flipped showing a frosted texture, the serum bottle partly in frame, dark stone surface, hard side light with long shadows, 4:3, photorealistic.
+Aerial drone photo of an empty oceanfront lot on a desert hillside in Los Cabos with discreet boundary stakes, a gravel access road, cacti and boulders, the Pacific and rocky coastline below, a finished villa in the same style visible on the neighboring lot, vertical 4:5,
 ```
-- **D2 · Menú (FUSO)** · `branding/app-menus-4x3.jpg`. Referencia: `web-actual/05-web-studio.jpg` (colores de FUSO: berenjena #36223D, mantequilla #F1D66A, lavanda #C5B2E2).
+- **Yates** · `numa/numa-segment-yachts-4x5.jpg`: 4:5, 1600×2000.
 ```
-Editorial mockup of a restaurant menu for the pasta bar "FUSO": aubergine (#36223D) menu cover with bold condensed butter-yellow (#F1D66A) lettering, open inner page with lavender accents, on a dark wood table next to a plate of rigatoni and a spritz, warm side light, 4:3, photorealistic, menu text kept minimal and legible.
+Sleek white luxury motor yacht anchored in turquoise water near the rock formations of Cabo San Lucas, a modern villa in the same style on the cliff behind, elevated angle, vertical 4:5,
 ```
-- **D3 · Papelería (The Sunday Club)** · `branding/app-stationery-4x3.jpg`. Referencias: `the-sunday-club-*.jpg`.
+- **Mercado Guadalajara** · `numa/numa-market-gdl-16x9.jpg`: 16:9, 2560×1440.
 ```
-Editorial stationery mockup for the cap brand in @image1: letterhead, envelope, round stickers, hang tags and tissue paper in cream, forest green, butter yellow and royal blue, script embroidery-style logo, one cap partly in frame, flat lay on dark stone, hard side light, 4:3, photorealistic.
+Contemporary residential street in an upscale Guadalajara neighborhood: two-story homes in light stone and warm wood with large windows, blooming purple jacaranda trees, manicured gardens, wide 16:9,
 ```
 
-### E. NUMA Real Estate (Concept)
-
-Bloque de estilo común (pégalo al final de cada prompt de NUMA):
-`architectural editorial photography, natural warm light, warm neutral and terracotta palette, clean composition, luxury real estate magazine quality, photorealistic, no text, no logos`
-
-**E1 · Hero de NUMA** · `numa/numa-hero-16x9.mp4` (1920×1080) + `numa/numa-hero-9x16.mp4` (1080×1920) + pósters `.jpg`. Si prefieres foto fija: `numa-hero-16x9.jpg` (2560×1440).
-```
-Golden-hour cinematic drone push-in towards a minimalist luxury villa on a desert cliff above the Pacific in Los Cabos, warm terracotta and red-earth tones, infinity pool reflecting a burnt-orange sky, soft haze, calm and editorial, 16:9, no people, subtle film grain, keep the center-left area clean for a logo.
-```
-**E2 · Segmentos**: cinco fotos verticales **4:5**, archivos de 1600×2000 (mínimo 1200×1500).
-
-| Archivo | Prompt (+ bloque de estilo) |
-|---|---|
-| `numa/numa-segment-hotels-4x5.jpg` | `Boutique resort pool deck at sunset in Los Cabos, white stucco architecture, palm shadows, linen loungers, ocean on the horizon, 4:5,` |
-| `numa/numa-segment-vacation-4x5.jpg` | `Bright vacation rental living room opening to a terrace with ocean view, natural oak, linen sofa, ceramic vases, morning light, 4:5,` |
-| `numa/numa-segment-sale-4x5.jpg` | `Contemporary residential house in Guadalajara, board-formed concrete and warm wood facade, lush tropical garden, late-afternoon light, 4:5,` |
-| `numa/numa-segment-land-4x5.jpg` | `Aerial top-down drone photo of an empty coastal desert lot with marked boundary stakes, dirt access road, cacti, the Pacific Ocean edge, 4:5,` |
-| `numa/numa-segment-yachts-4x5.jpg` | `Luxury white motor yacht anchored near the rock arch of Cabo San Lucas, turquoise water, golden hour, slightly elevated angle, 4:5,` |
-
-**E3 · Mercados**: dos fotos horizontales **16:9**, archivos de 2560×1440 (mínimo 2000×1125).
-- `numa/numa-market-cabos-16x9.jpg`
-```
-Wide panoramic view of the Cabo San Lucas coastline at golden hour, desert mountains meeting turquoise sea, the rock arch in the distance, modern villas on the hillside, 16:9,
-```
-- `numa/numa-market-gdl-16x9.jpg`
-```
-Elegant residential street in Guadalajara at golden hour, blooming jacaranda trees, contemporary homes and low-rise buildings, warm light, 16:9,
-```
+### 5 · Fotos de Pau y Dany (REALES, no IA)
+- `founders/founders-together-4x5.jpg`: 1600×2000.
+- `founders/founder-pau-4x5.jpg`: 1200×1500.
+- `founders/founder-dany-4x5.jpg`: 1200×1500.
 
 ---
 
-## Lista de control (antes de guardar cada pieza)
+## PRIORIDAD 2: mejoras opcionales (hoy hay una foto en su lugar)
+
+- **Hero NUMA en video** · `numa/numa-hero-16x9.mp4` y `numa/numa-hero-9x16.mp4`, más sus pósters. Anima la foto `numa-estilo/01-cabos-fachada.jpg`:
+```
+Use @image1 as the first frame. Very slow cinematic drone push-in towards the villa, gentle ripples on the infinity pool, palms swaying softly, keep architecture identical, bright daylight, seamless loop, no people, no text.
+```
+- **Video de Creative Studio** · `services/hero-creative-16x9.mp4`: 16:9. Anima `productos/olma-02.jpg` con una luz que recorre el frasco.
+- **Video de Social & Content** · `services/hero-social-16x9.mp4`: 16:9. Cortes rápidos con VELA, la gorra azul y RUIDO, estilo UGC premium.
+- **Producción en locación** · `creative/on-location-3x2.jpg`: 3:2, 2400×1600. Cámara de cine filmando un platillo en un restaurante cálido, sin caras.
+- **Toma con dron** · `creative/drone-16x9.mp4`: 16:9. Vuelo suave sobre la costa de Los Cabos.
+
+---
+
+## Lista de control antes de guardar
 
 - [ ] Proporción exacta y tamaño al menos el mínimo.
-- [ ] Productos idénticos a la referencia: forma, letras y colores.
-- [ ] Sin texto inventado, logos raros, manos con dedos de más ni objetos derretidos.
+- [ ] Productos idénticos a la referencia.
+- [ ] NUMA con el mismo estilo de casas y luz que `numa-estilo/`.
+- [ ] Sin texto inventado, sin dedos de más, sin objetos derretidos.
 - [ ] Antes y después con el mismo encuadre.
-- [ ] Videos en bucle, sin audio, de 6 a 12 s, en MP4.
-- [ ] Guardado con el **nombre exacto** dentro de su carpeta de `ENTREGA/`.
+- [ ] Guardado con el **nombre exacto** en su carpeta de `ENTREGA/`.

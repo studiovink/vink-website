@@ -35,18 +35,21 @@ export function MaskLines({
   lines,
   className,
   lineClassName,
+  maskClassName,
   delay = 0,
 }: {
   lines: ReactNode[];
   className?: string;
   lineClassName?: string;
+  /** Clases extra de la máscara (p. ej. margen para que un desenfoque no se recorte). */
+  maskClassName?: string;
   delay?: number;
 }) {
   const reduce = useReducedMotion();
   return (
     <span className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.04em]">
+        <span key={i} className={maskClassName ?? "block overflow-hidden pb-[0.04em]"}>
           <motion.span
             className={lineClassName ?? "block"}
             initial={reduce ? false : { y: "105%" }}

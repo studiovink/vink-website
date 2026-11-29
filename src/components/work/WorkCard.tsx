@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { ArrowDot } from "@/components/ui/Button";
 import { productionTypeLabels, type Project } from "@/content/projects";
@@ -30,10 +29,8 @@ export function WorkCard({ project, lang, wide = false }: { project: Project; la
         )}
       >
         <div className="absolute inset-0 transition-transform duration-[900ms] ease-vink group-hover:scale-[1.05] group-focus-visible:scale-[1.05] motion-reduce:transition-none">
-          <Parallax fill amount={6}>
-            <MediaSlot id={project.cover} fill quiet sizes={wide ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"} />
-            {project.previewVideo && <MediaSlot id={project.previewVideo} fill quiet videoMode="preview" />}
-          </Parallax>
+          <MediaSlot id={project.cover} fill quiet parallax sizes={wide ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"} />
+          {project.previewVideo && <MediaSlot id={project.previewVideo} fill quiet parallax videoMode="preview" />}
         </div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 

@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
-import { Parallax } from "@/components/fx/Parallax";
-import { ScrollDrift } from "@/components/fx/ScrollDrift";
 import { QuoteLink } from "@/components/contact/QuoteLink";
 import { ServiceAccordion } from "@/components/interactive/ServiceAccordion";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { PillLink } from "@/components/ui/Button";
-import { getAsset, type AssetId } from "@/content/assets";
+import { assets as assetsIndex, getAsset, type AssetId } from "@/content/assets";
 import type { ServicePage } from "@/content/service-pages";
 import { cn } from "@/lib/cn";
 import { href as toHref } from "@/lib/i18n";
@@ -27,19 +25,13 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
       </Reveal>
 
       <Reveal y={60}>
-        <ScrollDrift from="0%" to="-10%">
-          <h2 className={cn("display mt-8 text-mega uppercase", theme.heading)}>{page.short}</h2>
-        </ScrollDrift>
+        <h2 className={cn("display mt-8 text-mega uppercase", theme.heading)}>{page.short}</h2>
       </Reveal>
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <p className={cn("display text-title", theme.accent)}>{page.headline}</p>
-          <div className={cn("mt-6 space-y-4 text-lg leading-relaxed", theme.muted)}>
-            {page.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          <p className={cn("mt-6 text-lg leading-relaxed", theme.muted)}>{page.intro[0]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteLink service={page.slug} variant={theme.dark ? "light" : "dark"}>
               {page.primaryCta}
@@ -52,20 +44,19 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
           </div>
         </Reveal>
         <Reveal className="lg:col-span-7" delay={0.1}>
-          <Parallax className="aspect-video rounded-2xl">
-            <MediaSlot id={heroMedia(page)} fill sizes="(min-width: 1024px) 58vw, 100vw" />
-          </Parallax>
+          <div className="relative aspect-video overflow-hidden rounded-2xl">
+            <MediaSlot id={heroMedia(page)} fill parallax sizes="(min-width: 1024px) 58vw, 100vw" />
+          </div>
         </Reveal>
       </div>
     </div>
   );
 }
 
-/** Medio principal; si aún no existe, usa la imagen de la especialidad. */
+/** Medio principal; si aún no existe, usa la foto fija y luego la imagen de la especialidad. */
 function heroMedia(page: ServicePage): AssetId {
-  if (getAsset(page.heroMedia).src) return page.heroMedia;
-  const fallback = `services.${page.slug}` as AssetId;
-  return getAsset(fallback).src ? fallback : page.heroMedia;
+  const order = [page.heroMedia, `service-still.${page.slug}`, `services.${page.slug}`] as AssetId[];
+  return order.find((id) => id in assetsIndex && getAsset(id).src) ?? page.heroMedia;
 }
 
 /** "¿Qué es…?": frase que se revela con el scroll + texto. */
@@ -75,11 +66,6 @@ export function WhatIs({ page, theme }: { page: ServicePage; theme: Theme }) {
       <p className={cn("label lg:col-span-3 lg:pt-3", theme.accent)}>{page.whatIs.title}</p>
       <div className="lg:col-span-9">
         <WordReveal text={page.whatIs.statement} className={cn("display text-headline", theme.heading)} />
-        <div className={cn("mt-8 grid gap-6 text-base leading-relaxed md:grid-cols-2 md:text-lg", theme.muted)}>
-          {page.whatIs.text.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
       </div>
     </div>
   );
@@ -138,7 +124,7 @@ export function Needs({ page, theme }: { page: ServicePage; theme: Theme }) {
         <h3 className={cn("display text-headline", theme.heading)}>{page.needs.title}</h3>
       </Reveal>
       <dl className={cn("mt-10 border-t", theme.rule)}>
-        {page.needs.rows.map((r, i) => (
+        {page.needs.rows.slice(0, 4).map((r, i) => (
           <Reveal key={r.need} delay={i * 0.04}>
             <div
               className={cn(
@@ -204,7 +190,6 @@ export function Closing({ page, theme, children }: { page: ServicePage; theme: T
       <Reveal className={cn("grid gap-8 border-t pt-12 lg:grid-cols-12 lg:items-end", theme.rule)}>
         <div className="lg:col-span-8">
           <p className={cn("display text-headline", theme.heading)}>{page.closing.title}</p>
-          <p className={cn("mt-5 max-w-2xl text-lg leading-relaxed", theme.muted)}>{page.closing.text}</p>
           <p className={cn("display mt-6 text-2xl", theme.accent)}>{page.closing.tagline}</p>
         </div>
         <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">

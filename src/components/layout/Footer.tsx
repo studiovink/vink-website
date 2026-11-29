@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ScrollDrift } from "@/components/fx/ScrollDrift";
 import { Logo } from "@/components/brand/Logo";
 import {
   legalNav,
@@ -72,11 +71,9 @@ export async function Footer() {
           </div>
         </div>
 
-        <ScrollDrift from="12%" to="-4%">
-          <p aria-hidden className="display mt-20 whitespace-nowrap text-center text-[11vw] leading-[0.9] text-cream md:mt-28 md:text-[9vw] uppercase">
-            Think with <span className="text-cream/50">Vink.</span>
-          </p>
-        </ScrollDrift>
+        <p aria-hidden className="display mt-20 whitespace-nowrap text-center text-[11vw] leading-[0.9] text-cream md:mt-28 md:text-[9vw] uppercase">
+          Think with <span className="text-cream/50">Vink.</span>
+        </p>
 
         <div className="flex flex-col gap-3 border-t border-cream/15 py-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 VINK Creative Studio. {lang === "en" ? "All rights reserved." : "Todos los derechos reservados."}</p>

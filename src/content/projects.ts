@@ -225,6 +225,30 @@ export const projects: Project[] = [
   },
   {
     ...concept,
+    slug: "numa-private-residences",
+    title: "NUMA Private Residences",
+    categories: ["web-studio"],
+    summary: {
+      es: "Sitio web de residencias de lujo en Los Cabos y Punta Mita.",
+      en: "Website for luxury residences in Los Cabos and Punta Mita.",
+    },
+    concept: {
+      es: "Una colección para recorrer espacio por espacio: fachada, sala, recámara, baño y terraza de cada casa, con fichas por residencia. Hecho por VINK para su submarca NUMA Real Estate.",
+      en: "A collection to explore space by space: facade, living room, bedroom, bathroom and terrace of each home, with a page per residence. Made by VINK for its sub-brand NUMA Real Estate.",
+    },
+    whatWeDid: {
+      es: ["Diseño web", "Desarrollo", "Fichas de propiedad", "Imágenes con IA"],
+      en: ["Web design", "Development", "Property pages", "AI imagery"],
+    },
+    cover: "project.numa-residences.desktop-0",
+    live: "/examples/numa/index.html",
+    gallery: ["project.numa-residences.desktop-1", "project.numa-residences.mobile", "project.numa-residences.desktop-2", "project.numa-residences.desktop-3"],
+    links: [{ label: { es: "Conoce NUMA Real Estate", en: "Discover NUMA Real Estate" }, url: "/numa-real-estate" }],
+    featured: false,
+    order: 7.5,
+  },
+  {
+    ...concept,
     slug: "zunvo",
     title: "ZUNVO",
     categories: ["branding", "creative-studio"],

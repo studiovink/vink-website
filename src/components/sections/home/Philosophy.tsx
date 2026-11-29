@@ -1,4 +1,3 @@
-import { ProcessTimeline } from "@/components/interactive/ProcessTimeline";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { homeContent } from "@/content/home";
@@ -69,14 +68,6 @@ export async function Philosophy() {
           ))}
         </ul>
 
-        <div className="mt-28">
-          <SectionLabel>{philosophy.process.label}</SectionLabel>
-          <Reveal>
-            <h3 className="display mt-8 max-w-4xl text-headline uppercase">{philosophy.process.title}</h3>
-          </Reveal>
-          <ProcessTimeline steps={philosophy.process.steps} />
-          <p className="mt-6 text-sm text-cream/55">{philosophy.process.note}</p>
-        </div>
       </div>
     </section>
   );

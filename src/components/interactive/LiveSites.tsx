@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useT } from "@/components/i18n/LangProvider";
 import { cn } from "@/lib/cn";
 
@@ -10,19 +11,37 @@ import { cn } from "@/lib/cn";
  * y se muestra dentro de un iframe: no es una captura, se puede hacer scroll y dar clic.
  * Escritorio: el sitio se renderiza a 1440 px y se escala al ancho disponible.
  */
-const sites = [
+type Site = {
+  slug: string;
+  name: string;
+  kind: { es: string; en: string };
+  /** Botón extra debajo del sitio (p. ej. ir a la landing de NUMA). */
+  cta?: { href: string; label: { es: string; en: string } };
+};
+
+const sites: Site[] = [
   { slug: "fuso", name: "FUSO", kind: { es: "Restaurante", en: "Restaurant" } },
   { slug: "clara", name: "CLARA", kind: { es: "Salud integral", en: "Integrative health" } },
   { slug: "mozvar", name: "MOZVAR", kind: { es: "Despacho legal", en: "Law firm" } },
-] as const;
+  {
+    slug: "numa",
+    name: "NUMA",
+    kind: { es: "Inmobiliaria", en: "Real estate" },
+    cta: { href: "/numa-real-estate", label: { es: "Conoce NUMA Real Estate", en: "Discover NUMA Real Estate" } },
+  },
+];
+
+/** Slug del proyecto en /work → carpeta del sitio en /examples. */
+const projectToSite: Record<string, string> = { "numa-private-residences": "numa" };
 
 type Device = "desktop" | "mobile";
 const DESKTOP_W = 1440;
 const MOBILE = { w: 390, h: 844 };
 
 export function LiveSites({ only }: { only?: string }) {
-  const { t } = useT();
-  const list = only ? sites.filter((s) => s.slug === only) : sites;
+  const { t, h } = useT();
+  const onlySite = only ? (projectToSite[only] ?? only) : undefined;
+  const list = onlySite ? sites.filter((s) => s.slug === onlySite) : sites;
   const [active, setActive] = useState<string>(list[0]?.slug ?? "fuso");
   const [device, setDevice] = useState<Device>("desktop");
   const site = list.find((s) => s.slug === active) ?? list[0];
@@ -110,7 +129,18 @@ export function LiveSites({ only }: { only?: string }) {
             )}
           </motion.div>
         </AnimatePresence>
-        <p className="mt-4 text-xs text-cream/50">
+        {site.cta && (
+          <div className="mt-5 flex justify-center">
+            <Link
+              href={h(site.cta.href)}
+              className="group inline-flex min-h-11 items-center gap-3 rounded-full bg-white px-6 text-[13px] font-medium tracking-wide text-charcoal transition-opacity hover:opacity-90"
+            >
+              {t(site.cta.label)}
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        )}
+        <p className="mt-4 text-center text-xs text-cream/50">
           {t({
             es: "Sitio conceptual creado por VINK. Imágenes generadas con IA.",
             en: "Concept site created by VINK. AI-generated imagery.",

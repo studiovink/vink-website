@@ -1,5 +1,4 @@
 import { MediaSwitcher } from "@/components/interactive/MediaSwitcher";
-import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Reveal } from "@/components/motion/Reveal";
 import type { AssetId } from "@/content/assets";
@@ -11,13 +10,13 @@ import { cn } from "@/lib/cn";
 import { Closing, SpecialtyIntro, WhatIs } from "./parts";
 import { themes } from "./theme";
 
-const allApplications: { key: string; label: L; asset: AssetId }[] = [
-  { key: "packaging", label: { es: "Empaques", en: "Packaging" }, asset: "branding.app.packaging" },
-  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, asset: "branding.app.labels" },
-  { key: "social", label: { es: "Redes sociales", en: "Social media" }, asset: "branding.app.social" },
-  { key: "cards", label: { es: "Tarjetas", en: "Business cards" }, asset: "branding.app.cards" },
-  { key: "menus", label: { es: "Menús", en: "Menus" }, asset: "branding.app.menus" },
-  { key: "stationery", label: { es: "Papelería", en: "Stationery" }, asset: "branding.app.stationery" },
+const allApplications: { key: string; label: L; caption: L; asset: AssetId }[] = [
+  { key: "packaging", label: { es: "Empaques", en: "Packaging" }, caption: { es: "ZUNVO · Animación del empaque", en: "ZUNVO · Packaging animation" }, asset: "branding.app.packaging" },
+  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, caption: { es: "Olma · Etiqueta del suero", en: "Olma · Serum label" }, asset: "branding.app.labels" },
+  { key: "social", label: { es: "Redes sociales", en: "Social media" }, caption: { es: "RUIDO · Video UGC para redes", en: "RUIDO · UGC video for social" }, asset: "branding.app.social" },
+  { key: "cards", label: { es: "Tarjetas", en: "Business cards" }, caption: { es: "RUIDO · Tarjetas de presentación", en: "RUIDO · Business cards" }, asset: "branding.app.cards" },
+  { key: "menus", label: { es: "Menús", en: "Menus" }, caption: { es: "FUSO · Menú", en: "FUSO · Menu" }, asset: "branding.app.menus" },
+  { key: "stationery", label: { es: "Papelería", en: "Stationery" }, caption: { es: "The Sunday Club · Papelería", en: "The Sunday Club · Stationery" }, asset: "branding.app.stationery" },
 ];
 
 /* Solo se muestran las aplicaciones que ya tienen imagen (si ninguna, todas como espacio reservado). */
@@ -51,9 +50,9 @@ export async function BrandingSection() {
           </ul>
         </Reveal>
         <Reveal className="overflow-hidden rounded-2xl lg:col-span-7" delay={0.1}>
-          <Parallax className="aspect-video">
-            <MediaSlot id="branding.identity" fill sizes="(min-width: 1024px) 58vw, 100vw" />
-          </Parallax>
+          <div className="relative aspect-video">
+            <MediaSlot id="branding.identity" fill parallax sizes="(min-width: 1024px) 58vw, 100vw" />
+          </div>
         </Reveal>
       </div>
 
@@ -75,7 +74,20 @@ export async function BrandingSection() {
             items={applications.map((a) => ({
               key: a.key,
               label: a.label[lang],
-              media: <MediaSlot id={a.asset} sizes="(min-width: 1024px) 60vw, 100vw" />,
+              // Cada pieza en su formato real (3:4), centrada y con una línea de descripción.
+              media: (
+                <figure>
+                  <div className="flex h-[min(72vh,640px)] items-center justify-center rounded-2xl bg-ink-3 p-3 md:p-6">
+                    <div
+                      className="relative h-full max-w-full overflow-hidden rounded-xl"
+                      style={{ aspectRatio: getAsset(a.asset as Id).ratio.replace(":", " / ") }}
+                    >
+                      <MediaSlot id={a.asset} fill sizes="(min-width: 1024px) 30vw, 80vw" />
+                    </div>
+                  </div>
+                  <figcaption className="mt-3 text-center text-sm text-cream/60">{a.caption[lang]}</figcaption>
+                </figure>
+              ),
             }))}
           />
         </Reveal>

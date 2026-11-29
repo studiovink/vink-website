@@ -3,7 +3,6 @@ import { NumaLogo } from "@/components/brand/NumaLogo";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { FocusCarousel } from "@/components/interactive/FocusCarousel";
 import { ServiceAccordion } from "@/components/interactive/ServiceAccordion";
-import { Parallax } from "@/components/fx/Parallax";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { MaskLines, Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -34,13 +33,13 @@ export default async function NumaPage() {
     const a = getAsset(x.media);
     return a.src && a.isConcept;
   });
-  const [hotels, , sale, land] = numa.segments.items;
+  const [hotels, vacation, sale] = numa.segments.items;
 
   return (
     <>
       {/* Inicio */}
       <section aria-label={numa.name} className="relative isolate overflow-hidden bg-charcoal text-white">
-        <MediaSlot id={numa.hero.media} fill priority className="-z-20" />
+        <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority className="-z-20" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-black/10 to-black/30" />
         <div className="container-vink grid min-h-[100svh] grid-rows-[1fr_auto] pb-8 pt-28 md:pb-12">
           <div className="flex flex-col justify-center gap-10 md:flex-row md:items-end md:justify-between">
@@ -74,12 +73,10 @@ export default async function NumaPage() {
       <section id="about" className="scroll-mt-20 bg-numa-soft py-24 md:py-32">
         <div className="container-vink grid gap-12 lg:grid-cols-12">
           <div className="grid grid-cols-3 gap-2 lg:col-span-4 lg:grid-cols-1">
-            {[hotels, sale, land].map((s, i) => (
+            {[hotels, vacation, sale].map((s, i) => (
               <Reveal key={s.key} delay={i * 0.08} className="overflow-hidden">
                 <div className="relative aspect-[4/3]">
-                  <Parallax fill amount={6}>
-                    <MediaSlot id={s.media} fill quiet sizes="(min-width: 1024px) 30vw, 33vw" />
-                  </Parallax>
+                  <MediaSlot id={s.media} fill quiet parallax sizes="(min-width: 1024px) 30vw, 33vw" />
                 </div>
               </Reveal>
             ))}
@@ -156,9 +153,9 @@ export default async function NumaPage() {
                 <article className="group">
                   <div className="overflow-hidden">
                     <div className="transition-transform duration-[1200ms] ease-vink group-hover:scale-[1.03] motion-reduce:transition-none">
-                      <Parallax className="aspect-video" amount={6}>
-                        <MediaSlot id={m.media} fill sizes="(min-width: 768px) 50vw, 100vw" />
-                      </Parallax>
+                      <div className="relative aspect-video">
+                        <MediaSlot id={m.media} fill parallax sizes="(min-width: 768px) 50vw, 100vw" />
+                      </div>
                     </div>
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4">

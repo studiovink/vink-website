@@ -12,11 +12,14 @@ export function BlurText({
   text,
   className,
   maxBlur = 14,
+  tint = "#9b3d6e",
 }: {
   text: string;
   className?: string;
   /** Desenfoque máximo en px justo bajo el cursor. */
   maxBlur?: number;
+  /** Color que toman las letras al difuminarse. */
+  tint?: string;
 }) {
   const root = useRef<HTMLSpanElement>(null);
 
@@ -33,6 +36,8 @@ export function BlurText({
         if (!point) {
           l.style.filter = "";
           l.style.opacity = "";
+          l.style.color = "";
+          l.style.textShadow = "";
           continue;
         }
         const r = l.getBoundingClientRect();
@@ -40,8 +45,12 @@ export function BlurText({
         const radius = r.height * 1.1;
         const d = Math.hypot(point.x - (r.left + r.width / 2), point.y - (r.top + r.height / 2));
         const k = Math.max(0, 1 - d / radius) ** 1.6;
-        l.style.filter = k > 0.01 ? `blur(${(k * maxBlur).toFixed(1)}px)` : "";
-        l.style.opacity = k > 0.01 ? String(1 - k * 0.35) : "";
+        const on = k > 0.01;
+        l.style.filter = on ? `blur(${(k * maxBlur).toFixed(1)}px)` : "";
+        l.style.opacity = on ? String(1 - k * 0.2) : "";
+        // Al difuminarse, la letra toma el morado vino de VINK y brilla un poco.
+        l.style.color = on ? `color-mix(in oklab, ${tint} ${Math.round(k * 100)}%, currentColor)` : "";
+        l.style.textShadow = on ? `0 0 ${Math.round(k * 42)}px rgba(155, 61, 110, ${(k * 0.85).toFixed(2)})` : "";
       }
     };
     const schedule = () => {
@@ -69,7 +78,7 @@ export function BlurText({
       document.documentElement.removeEventListener("pointerleave", leave);
       window.removeEventListener("blur", leave);
     };
-  }, [maxBlur]);
+  }, [maxBlur, tint]);
 
   return (
     <span ref={root} className={cn("inline-block", className)}>
@@ -77,7 +86,7 @@ export function BlurText({
         <span
           key={i}
           data-l
-          className="inline-block transition-[filter,opacity] duration-500 ease-out will-change-[filter]"
+          className="inline-block transition-[filter,opacity,color,text-shadow] duration-500 ease-out will-change-[filter]"
         >
           {ch === " " ? " " : ch}
         </span>

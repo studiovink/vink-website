@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getAsset, type AssetId, type AssetTone } from "@/content/assets";
 import { cn } from "@/lib/cn";
+import { ParallaxLayer } from "@/components/fx/Parallax";
 import { LoopVideo } from "./LoopVideo";
 
 type MediaSlotProps = {
@@ -14,6 +15,8 @@ type MediaSlotProps = {
   quiet?: boolean;
   /** Videos: "preview" se reproduce al pasar el cursor (o visible en táctil). */
   videoMode?: "loop" | "preview";
+  /** Parallax suave al hacer scroll (la etiqueta "Concept" queda fija). */
+  parallax?: boolean;
 };
 
 /*
@@ -35,7 +38,7 @@ const toneClasses: Record<AssetTone, string> = {
  * Espacio visual gestionado desde `src/content/assets.ts`.
  * Sin archivo → espacio reservado con la proporción exacta.
  */
-export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMode }: MediaSlotProps) {
+export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMode, parallax }: MediaSlotProps) {
   const asset = getAsset(id);
   const [w, h] = asset.ratio.split(":").map(Number);
   const box = cn(
@@ -58,27 +61,23 @@ export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMo
     );
   }
 
+  const media =
+    asset.kind === "video" ? (
+      <LoopVideo
+        src={asset.src}
+        srcMobile={asset.srcMobile ?? undefined}
+        poster={asset.poster ?? undefined}
+        posterMobile={asset.posterMobile ?? undefined}
+        label={asset.alt}
+        mode={videoMode}
+      />
+    ) : (
+      <Image src={asset.src} alt={asset.alt} fill sizes={sizes ?? "100vw"} priority={priority} className="object-cover" />
+    );
+
   return (
     <div className={box} style={style}>
-      {asset.kind === "video" ? (
-        <LoopVideo
-          src={asset.src}
-          srcMobile={asset.srcMobile ?? undefined}
-          poster={asset.poster ?? undefined}
-          posterMobile={asset.posterMobile ?? undefined}
-          label={asset.alt}
-          mode={videoMode}
-        />
-      ) : (
-        <Image
-          src={asset.src}
-          alt={asset.alt}
-          fill
-          sizes={sizes ?? "100vw"}
-          priority={priority}
-          className="object-cover"
-        />
-      )}
+      {parallax ? <ParallaxLayer>{media}</ParallaxLayer> : media}
       {asset.isConcept && !quiet && (
         <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.08em] text-cream/90 backdrop-blur">
           Concept

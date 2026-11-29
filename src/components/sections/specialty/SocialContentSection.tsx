@@ -7,7 +7,7 @@ import { getServicePage } from "@/content/service-pages";
 import type { L } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { cn } from "@/lib/cn";
-import { Closing, Needs, Offerings, Process, SpecialtyIntro, WhatIs } from "./parts";
+import { Closing, Needs, Offerings, SpecialtyIntro, WhatIs } from "./parts";
 import { themes } from "./theme";
 
 const reel = { es: "Reel", en: "Reel" };
@@ -41,11 +41,8 @@ export async function SocialContentSection() {
           <p className="label text-cream/70">{approach.eyebrow}</p>
           <WordReveal text={approach.title} className="display mt-5 text-giant" />
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
-            <Reveal className="space-y-4 text-lg leading-relaxed text-cream/75 lg:col-span-5">
-              {approach.text.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              <p className="pt-2 text-sm text-cream/60">{approach.note}</p>
+            <Reveal className="text-lg leading-relaxed text-cream/75 lg:col-span-5">
+              <p>{approach.text[0]}</p>
             </Reveal>
             <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
               {approach.aspects.map((a, i) => (
@@ -91,7 +88,6 @@ export async function SocialContentSection() {
       </div>
 
       <Needs page={page} theme={t} />
-      <Process page={page} theme={t} />
 
       {/* Meta Ads: servicio adicional, separado del mensual */}
       <div className="container-vink">
@@ -101,11 +97,7 @@ export async function SocialContentSection() {
             <h3 className="display mt-3 text-5xl md:text-6xl">{addOn.title}</h3>
           </div>
           <div className="md:col-span-7">
-            {addOn.text.map((p) => (
-              <p key={p} className="mt-3 first:mt-0 text-base leading-relaxed text-cream/80">
-                {p}
-              </p>
-            ))}
+            <p className="text-base leading-relaxed text-cream/80">{addOn.text[0]}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {addOn.tags.map((tag) => (
                 <li key={tag} className="rounded-full border border-cream/25 px-3.5 py-1.5 text-xs">

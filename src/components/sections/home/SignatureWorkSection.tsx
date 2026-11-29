@@ -24,7 +24,7 @@ export async function SignatureWorkSection() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
           <Reveal>
-            <ScrollDrift from="-6%" to="6%">
+            <ScrollDrift from="0%" to="12%">
             <h2 className="display text-giant">
               Latest
               <br />
