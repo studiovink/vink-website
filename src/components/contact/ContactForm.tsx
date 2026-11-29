@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendContact } from "@/app/actions/contact";
 import { PillButton } from "@/components/ui/Button";
 import { SERVICE_EVENT } from "./QuoteLink";
 import { useT } from "@/components/i18n/LangProvider";
 import { cn } from "@/lib/cn";
+import { staticPreview } from "@/lib/static-preview";
 import { serviceOptions, type ContactField, type ContactState } from "@/lib/contact-schema";
 
 const initial: ContactState = { status: "idle" };
@@ -24,6 +25,7 @@ export function ContactForm({
   const accent = brand === "numa" ? "[--accent:#b9c7a5]" : "[--accent:var(--color-rose)]";
   const [state, action, pending] = useActionState(sendContact, initial);
   const startedAt = useRef(0);
+  const [previewNote, setPreviewNote] = useState(false);
   const serviceRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
@@ -49,6 +51,8 @@ export function ContactForm({
 
   // Se adjunta al enviar: un reinicio del formulario no puede borrarlo.
   const submit = (formData: FormData) => {
+    // En la vista previa no hay servidor: se avisa en lugar de enviar.
+    if (staticPreview()) return setPreviewNote(true);
     formData.set("started_at", String(startedAt.current));
     formData.set("lang", lang);
     action(formData);
@@ -170,6 +174,15 @@ export function ContactForm({
         </label>
         <FieldError id="privacy-error" message={err("privacy")} />
       </div>
+
+      {previewNote && (
+        <p role="status" className="mt-6 border-l-2 border-(--accent) pl-4 text-sm text-cream/85">
+          {t({
+            es: "Esta es una vista previa: el formulario se activa al publicar la web. Mientras, escríbenos a studiovink27@gmail.com o por WhatsApp.",
+            en: "This is a preview: the form goes live when the site is published. Meanwhile, write to studiovink27@gmail.com or on WhatsApp.",
+          })}
+        </p>
+      )}
 
       {state.status === "error" && (
         <p role="alert" className="mt-6 border-l-2 border-(--accent) pl-4 text-sm text-(--accent)">

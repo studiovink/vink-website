@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { cn } from "@/lib/cn";
 import { locales, switchPath, type Lang } from "@/lib/i18n";
+import { staticPreview } from "@/lib/static-preview";
 import { useLang } from "./LangProvider";
 
 /**
@@ -19,7 +20,9 @@ export function LangSwitch({ tone = "dark", className }: { tone?: "dark" | "ligh
 
   const go = (to: Lang) => {
     if (to === lang) return;
-    const target = switchPath(pathname, to) + window.location.search + window.location.hash;
+    const preview = staticPreview();
+    const target = switchPath(preview?.route ?? pathname, to) + window.location.search + window.location.hash;
+    if (preview) return preview.go(target, true);
     startTransition(() => router.push(target, { scroll: false }));
   };
 

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "media:scan": "node scripts/scan-media.mjs",
+    "preview:static": "node scripts/build-preview.mjs",
     "predev": "node scripts/scan-media.mjs",
     "prebuild": "node scripts/scan-media.mjs"
   },
