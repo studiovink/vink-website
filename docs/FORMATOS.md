@@ -59,7 +59,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 |---|---|---|---|---|---|
 | ✅ | `branding.identity` | Imagen | 16:9 · mín. 2000 px | `public/media/branding/identity-16x9.webp` | Lámina de identidad de un proyecto real: logo, paleta y tipografías. |
 | ✅ | `branding.app.cards` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-cards-3x4.webp` | Aplicación real: tarjetas de presentación. Puede presentarse en un escenario generado con Higgsfield. |
-| ✅ | `branding.app.labels` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-labels-3x4.webp` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
+| ✅ | `branding.app.labels` | Imagen | 4:5 · mín. 1536 px | `public/media/branding/app-labels-3x4.webp` | Aplicación real: etiquetas. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.packaging` | Video | 3:4 · mín. 1536 px | `public/media/branding/app-packaging-3x4.mp4` | Aplicación real: empaques. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.menus` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-menus-3x4.webp` | Aplicación real: menús. Puede presentarse en un escenario generado con Higgsfield. |
 | ✅ | `branding.app.stationery` | Imagen | 3:4 · mín. 1536 px | `public/media/branding/app-stationery-3x4.webp` | Aplicación real: papelería. Puede presentarse en un escenario generado con Higgsfield. |

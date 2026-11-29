@@ -295,9 +295,9 @@ export const assets = {
   },
   "branding.app.labels": {
     kind: "image",
-    ratio: "3:4",
+    ratio: "4:5",
     minWidth: 1536,
-    alt: "Etiqueta desplegada del frasco de pepinillos CRUJE",
+    alt: "Etiqueta desplegada del frasco de pepinillos PEPI",
     source: "client",
     status: "final",
     isConcept: true,
