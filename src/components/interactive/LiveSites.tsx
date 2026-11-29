@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useT } from "@/components/i18n/LangProvider";
+import { GlassSwitch } from "@/components/ui/GlassSwitch";
 import { cn } from "@/lib/cn";
 
 /*
@@ -86,22 +87,16 @@ export function LiveSites({ only }: { only?: string }) {
         )}
 
         <div className="flex items-center gap-3">
-          <div role="group" aria-label={t({ es: "Dispositivo", en: "Device" })} className="inline-flex rounded-full bg-white/8 p-1">
-            {(["desktop", "mobile"] as const).map((d) => (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={device === d}
-                onClick={() => setDevice(d)}
-                className={cn(
-                  "min-h-9 rounded-full px-4 text-xs font-medium uppercase tracking-wide transition-colors",
-                  device === d ? "bg-cream text-charcoal" : "text-cream/70 hover:text-cream",
-                )}
-              >
-                {d === "desktop" ? "Desktop" : "Mobile"}
-              </button>
-            ))}
-          </div>
+          <GlassSwitch<Device>
+            label={t({ es: "Dispositivo", en: "Device" })}
+            size="md"
+            value={device}
+            onChange={setDevice}
+            options={[
+              { value: "desktop", label: "Desktop" },
+              { value: "mobile", label: "Mobile" },
+            ]}
+          />
           <a
             href={src}
             target="_blank"
