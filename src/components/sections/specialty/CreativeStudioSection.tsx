@@ -39,27 +39,19 @@ export async function CreativeStudioSection() {
         </Reveal>
       </div>
 
-      {/* Producción presencial y dron */}
+      {/* Producción en locación: toma con dron en bucle */}
       <div className="container-vink">
         <Reveal>
           <h3 className="display text-headline">{en ? "Real production, on location." : "Producción real, en locación."}</h3>
         </Reveal>
-        <div className="mt-10 grid gap-4 md:grid-cols-5">
-          <Reveal className="group relative overflow-hidden rounded-2xl md:col-span-2">
-            <MediaSlot id="creative.on-location" sizes="(min-width: 768px) 40vw, 100vw" />
-            <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal">
-              {en ? "On-location shoot" : "Grabación en locación"}
-            </span>
-          </Reveal>
-          <Reveal className="group relative overflow-hidden rounded-2xl md:col-span-3" delay={0.08}>
-            <div className="relative aspect-video">
-              <MediaSlot id="creative.drone" fill videoMode="preview" sizes="(min-width: 768px) 60vw, 100vw" />
-            </div>
-            <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal">
-              {en ? "Drone shots" : "Tomas con dron"}
-            </span>
-          </Reveal>
-        </div>
+        <Reveal className="relative mt-10 overflow-hidden rounded-2xl" delay={0.08}>
+          <div className="relative aspect-video">
+            <MediaSlot id="creative.drone" fill sizes="(min-width: 1440px) 1328px, 100vw" />
+          </div>
+          <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal">
+            {en ? "Drone shots" : "Tomas con dron"}
+          </span>
+        </Reveal>
       </div>
 
       <Closing page={page} theme={t} />

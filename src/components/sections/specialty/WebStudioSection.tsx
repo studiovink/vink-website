@@ -9,13 +9,12 @@ import { themes } from "./theme";
 /** 08 — Web Studio: Landing Pages, Business Websites y Digital Catalogs. */
 export async function WebStudioSection() {
   const lang = await getLang();
-  const en = lang === "en";
   const page = getServicePage("web-studio", lang)!;
   const t = themes.ink;
 
   return (
     <section id="web-studio" className={cn("space-y-24 py-24 md:space-y-36 md:py-36", t.bg, t.text)}>
-      <SpecialtyIntro page={page} index={8} theme={t} />
+      <SpecialtyIntro page={page} index={8} theme={t} media={<LiveSites />} />
 
       {/* Tres soluciones como tarjetas */}
       <div className="container-vink">
@@ -49,26 +48,6 @@ export async function WebStudioSection() {
             </li>
           ))}
         </ul>
-      </div>
-
-      {/* Ejemplos en vivo: los sitios reales, navegables dentro de la página */}
-      <div className="container-vink">
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className={cn("label", t.accent)}>{en ? "Live examples · Desktop · Mobile" : "Ejemplos en vivo · Desktop · Mobile"}</p>
-            <h3 className="display mt-4 text-headline">
-              {en ? "Design that connects on any screen." : "Diseño que conecta en cualquier pantalla."}
-            </h3>
-          </div>
-          <p className={cn("text-base lg:col-span-4 lg:col-start-9", t.muted)}>
-            {en
-              ? "These aren't screenshots: scroll, click and explore each site right here."
-              : "No son capturas: haz scroll, da clic y explora cada sitio aquí mismo."}
-          </p>
-        </Reveal>
-        <Reveal className="mt-10" delay={0.1}>
-          <LiveSites />
-        </Reveal>
       </div>
 
       <Closing page={page} theme={t} />

@@ -13,7 +13,18 @@ import { getLang } from "@/lib/lang";
 import type { Theme } from "./theme";
 
 /** Encabezado común de cada especialidad: número, nombre gigante, intro, CTA y medio principal. */
-export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage; index: number; theme: Theme }) {
+export async function SpecialtyIntro({
+  page,
+  index,
+  theme,
+  media,
+}: {
+  page: ServicePage;
+  index: number;
+  theme: Theme;
+  /** Reemplaza la foto principal (p. ej. los sitios web navegables de Web Studio). */
+  media?: ReactNode;
+}) {
   const lang = await getLang();
   return (
     <div className="container-vink">
@@ -29,7 +40,7 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
       </Reveal>
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
+        <Reveal className={media ? "lg:col-span-4" : "lg:col-span-5"}>
           <p className={cn("display text-title", theme.accent)}>{page.headline}</p>
           <p className={cn("mt-6 text-lg leading-relaxed", theme.muted)}>{page.intro[0]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -43,10 +54,12 @@ export async function SpecialtyIntro({ page, index, theme }: { page: ServicePage
             )}
           </div>
         </Reveal>
-        <Reveal className="lg:col-span-7" delay={0.1}>
-          <div className="relative aspect-video overflow-hidden rounded-2xl">
-            <MediaSlot id={heroMedia(page)} fill parallax sizes="(min-width: 1024px) 58vw, 100vw" />
-          </div>
+        <Reveal className={media ? "lg:col-span-8" : "lg:col-span-7"} delay={0.1}>
+          {media ?? (
+            <div className="relative aspect-video overflow-hidden rounded-2xl">
+              <MediaSlot id={heroMedia(page)} fill parallax sizes="(min-width: 1024px) 58vw, 100vw" />
+            </div>
+          )}
         </Reveal>
       </div>
     </div>
