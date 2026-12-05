@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **46 de 56** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **49 de 59** archivos.
 
 ## Cómo agregar un archivo
 
@@ -114,3 +114,6 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `numa.zone.zona-real` | Imagen | 4:5 · mín. 1200 px | `public/media/numa/numa-zone-zona-real-4x5.webp` | Zona de NUMA (ver docs/kit-higgsfield). Vertical 4:5, 1600×2000. |
 | ✅ | `numa.about.1` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-about-1.webp` | Foto de la sección Nosotros de NUMA (no repetir fotos del carrusel). |
 | ✅ | `numa.about.2` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-about-2.webp` | Foto de la sección Nosotros de NUMA (no repetir fotos del carrusel). |
+| ✅ | `numa.render` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-render-4x3.webp` | Ejemplo de render para la sección Nosotros de NUMA (se presenta como render, sin etiqueta Concept). |
+| ✅ | `numa.film.bosque` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-flash-tour-bosque-9x16.mp4` | Flash tour vertical (9:16), sin audio, en bucle. Póster: mismo nombre + -poster. |
+| ✅ | `numa.film.cabo` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-flash-tour-cabo-9x16.mp4` | Flash tour vertical (9:16), sin audio, en bucle. Póster: mismo nombre + -poster. |

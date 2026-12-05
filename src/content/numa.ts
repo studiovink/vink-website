@@ -18,7 +18,7 @@ const es = {
   /** Promesa de marca (Manual de Identidad NUMA, 1.5). */
   promise: "Cada propiedad, presentada como una marca de lujo.",
   metaDescription:
-    "Fotografía, video, dron, contenido y páginas web para hoteles, rentas vacacionales, propiedades, terrenos y yates en Los Cabos y Guadalajara.",
+    "Fotografía, video, dron, renders 3D, contenido y páginas web para hoteles, rentas vacacionales, propiedades, terrenos y yates en Los Cabos y Guadalajara.",
 
   hero: {
     eyebrow: "Real estate · Hospitality · Yachts",
@@ -33,6 +33,26 @@ const es = {
     statement:
       "NUMA es property marketing: comunicamos propiedades con la misma exigencia que una marca de lujo o una revista de arquitectura.",
     text: "Dirección de arte editorial, fotografía, video y estrategia comercial para desarrolladores, asesores, inversionistas, hoteles y empresas náuticas en Los Cabos y Guadalajara.",
+  },
+
+  /** Renders: va junto a "About us", con la planta 3D como foto. */
+  renders: {
+    label: "3D Renders",
+    title: "También hacemos renders.",
+    text: "Trabajamos con AutoCAD y los planos de arquitectos e ingenieros para crear renders y plantas 3D con calidad de revista, a un precio más accesible.",
+    caption: "Render 3D · Planta amueblada",
+    media: "numa.render" as AssetId,
+  },
+
+  /** Videos verticales que muestran el tipo de producción de NUMA. */
+  films: {
+    label: "Flash tours",
+    title: "La producción que nos gusta hacer.",
+    text: "Recorridos cortos, con ritmo y luz natural, pensados para reels y anuncios.",
+    items: [
+      { key: "bosque", title: "Casa en el bosque", media: "numa.film.bosque" as AssetId },
+      { key: "cabo", title: "Casa en Los Cabos", media: "numa.film.cabo" as AssetId },
+    ],
   },
 
   segments: {
@@ -136,6 +156,11 @@ const es = {
         text: "Amueblado digital sin alterar la arquitectura. Siempre identificado.",
       },
       {
+        title: "3D Renders",
+        subtitle: "Renders y plantas 3D",
+        text: "Desde AutoCAD y planos de ingeniería. Calidad de revista, a un precio más accesible.",
+      },
+      {
         title: "Social Content & Reels",
         subtitle: "Contenido para redes",
         text: "Reels y carruseles para Instagram y TikTok.",
@@ -176,7 +201,7 @@ const en: Numa = {
   endorsement: "A sub-brand of VINK Creative Studio",
   promise: "Every property, presented like a luxury brand.",
   metaDescription:
-    "Photography, video, drone, content and websites for hotels, vacation rentals, properties, land and yachts in Los Cabos and Guadalajara.",
+    "Photography, video, drone, 3D renders, content and websites for hotels, vacation rentals, properties, land and yachts in Los Cabos and Guadalajara.",
   hero: {
     ...es.hero,
     statement: "Properties that look as extraordinary as they are.",
@@ -187,6 +212,21 @@ const en: Numa = {
     statement:
       "NUMA is property marketing: we present properties with the same standard as a luxury brand or an architecture magazine.",
     text: "Editorial art direction, photography, video and commercial strategy for developers, agents, investors, hotels and nautical companies in Los Cabos and Guadalajara.",
+  },
+  renders: {
+    ...es.renders,
+    title: "We also create renders.",
+    text: "We work from AutoCAD files and your architects' and engineers' plans to create magazine-quality renders and 3D floor plans at a more accessible price.",
+    caption: "3D render · Furnished floor plan",
+  },
+  films: {
+    ...es.films,
+    title: "The kind of production we love to make.",
+    text: "Short walkthroughs with rhythm and natural light, made for reels and ads.",
+    items: [
+      { ...es.films.items[0], title: "House in the forest" },
+      { ...es.films.items[1], title: "House in Los Cabos" },
+    ],
   },
   segments: {
     label: "Who is NUMA for?",
@@ -248,6 +288,7 @@ const en: Numa = {
       { title: "Cinematic Tours", subtitle: "Video & walkthroughs", text: "Walkthroughs that convey space and light." },
       { title: "Drone & Aerial", subtitle: "Aerial shots", text: "Aerial shots, subject to weather and permits." },
       { title: "Virtual Staging", subtitle: "Digital staging", text: "Digital furnishing without altering the architecture. Always labeled." },
+      { title: "3D Renders", subtitle: "Renders & 3D floor plans", text: "From AutoCAD and engineering plans. Magazine quality, at a more accessible price." },
       { title: "Social Content & Reels", subtitle: "Social content", text: "Reels and carousels for Instagram and TikTok." },
       { title: "Meta Ads", subtitle: "Lead-generation campaigns", text: "Campaigns that attract buyers. Ad spend separate." },
       { title: "Listing Pages & Catalogs", subtitle: "Property pages & catalogs", text: "One page per property, with direct WhatsApp." },

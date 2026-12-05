@@ -42,7 +42,7 @@ export default async function NumaPage() {
       {/* Inicio */}
       <section aria-label={numa.name} className="relative isolate overflow-hidden bg-charcoal text-white">
         <HeroBackdrop>
-          <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority focus="72% 50%" />
+          <MediaSlot id={getAsset(numa.hero.media).src ? numa.hero.media : "numa.hero.still"} fill priority focus="55% 50%" />
         </HeroBackdrop>
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-black/10 to-black/30" />
         <HeroFade className="container-vink grid min-h-[100svh] grid-rows-[1fr_auto] pb-8 pt-28 md:pb-12">
@@ -76,15 +76,26 @@ export default async function NumaPage() {
       {/* About us */}
       <section id="about" className="scroll-mt-20 bg-numa-soft py-24 md:py-32">
         <div className="container-vink grid gap-14 lg:grid-cols-12 lg:items-center">
-          {/* Foto propia de esta sección, con escuadras como el carrusel de abajo. */}
-          <FramedReveal brackets className="lg:col-span-5">
-            <div className="relative aspect-[4/3]">
-              <MediaSlot id="numa.about.2" fill quiet parallax sizes="(min-width: 1024px) 40vw, 100vw" />
-            </div>
-          </FramedReveal>
+          {/* La planta 3D muestra que también hacemos renders; escuadras como el carrusel. */}
+          <figure className="lg:col-span-5">
+            <FramedReveal brackets>
+              <div className="relative aspect-[4/3]">
+                <MediaSlot id={numa.renders.media} fill quiet sizes="(min-width: 1024px) 40vw, 100vw" />
+              </div>
+            </FramedReveal>
+            <figcaption className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-charcoal/55">
+              <span aria-hidden className="h-px w-2.5 bg-numa" />
+              {numa.renders.caption}
+            </figcaption>
+          </figure>
           <div className="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
             <p className="label text-numa">{numa.about.label}</p>
             <WordReveal as="p" text={numa.about.statement} className="display mt-6 text-headline" wordClassName="text-charcoal" />
+            <Reveal delay={0.2} className="mt-10 border-t border-charcoal/15 pt-6">
+              <p className="label text-numa">{numa.renders.label}</p>
+              <h2 className="display mt-3 text-title">{numa.renders.title}</h2>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-charcoal/65">{numa.renders.text}</p>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -136,10 +147,38 @@ export default async function NumaPage() {
         </div>
       </section>
 
+      {/* Flash tours: videos verticales con el tipo de producción de NUMA */}
+      <section id="films" className="scroll-mt-20 overflow-hidden bg-charcoal py-24 text-white md:py-32">
+        <div className="container-vink grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <SectionLabel index={3} dotClass="bg-numa text-white">{numa.films.label}</SectionLabel>
+            <RiseWords text={numa.films.title} className="display mt-10 text-headline" />
+            <Reveal delay={0.3}>
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-white/70">{numa.films.text}</p>
+            </Reveal>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:col-span-6 lg:col-start-7">
+            {numa.films.items.map((f, i) => (
+              <figure key={f.key} className={i % 2 ? "mt-16 md:mt-28" : undefined}>
+                <FramedReveal brackets>
+                  <div className="relative aspect-[9/16]">
+                    <MediaSlot id={f.media} fill sizes="(min-width: 1024px) 22vw, 45vw" />
+                  </div>
+                </FramedReveal>
+                <figcaption className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-white/60">
+                  <span aria-hidden className="h-px w-2.5 bg-[#9caf86]" />
+                  {f.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Mercados */}
       <section id="markets" className="scroll-mt-20 bg-numa-soft py-24 md:py-32">
         <div className="container-vink">
-          <SectionLabel index={3} tone="light" dotClass="bg-numa text-white">
+          <SectionLabel index={4} tone="light" dotClass="bg-numa text-white">
             {numa.markets.label}
           </SectionLabel>
           <RiseWords text={numa.markets.title} className="display mt-10 text-headline" />
@@ -196,7 +235,7 @@ export default async function NumaPage() {
       <section id="contact" className="scroll-mt-20 bg-charcoal py-24 text-white md:py-32">
         <div className="container-vink grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel index={4} dotClass="bg-numa text-white">{numa.contact.label}</SectionLabel>
+            <SectionLabel index={5} dotClass="bg-numa text-white">{numa.contact.label}</SectionLabel>
             <RiseWords text="Let's work together." className="display mt-10 text-giant" />
             <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">{numa.contact.text}</p>
             <ul className="mt-10 space-y-3 border-t border-white/15 pt-6 text-sm">
