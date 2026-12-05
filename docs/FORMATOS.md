@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **49 de 59** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **50 de 59** archivos.
 
 ## Cómo agregar un archivo
 
@@ -51,7 +51,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `creative.before` | Imagen | 4:5 · mín. 1600 px | `public/media/creative/creative-before-4x5.webp` | Foto sencilla del producto real (material inicial). MISMA resolución y encuadre que creative.after. |
 | ✅ | `creative.after` | Imagen | 4:5 · mín. 1600 px | `public/media/creative/creative-after-4x5.webp` | Campaña comercial con IA del mismo producto, sin alterar etiquetas, colores ni detalles. MISMO encuadre que creative.before. |
 | ⬜ | `creative.on-location` | Imagen | 3:2 · mín. 2000 px | `public/media/creative/on-location-3x2.jpg` | Foto o fotograma de una producción presencial real (negocio, exterior). No estudio. |
-| ⬜ | `creative.drone` | Video | 16:9 · mín. 1920 px | `public/media/creative/drone-16x9.mp4` | Toma aérea con dron de un proyecto real, 6–10 s. |
+| ✅ | `creative.drone` | Video | 16:9 · mín. 1280 px | `public/media/creative/drone-16x9.mp4` | Toma aérea con dron de un proyecto real, 6–10 s. |
 
 ## Branding
 
