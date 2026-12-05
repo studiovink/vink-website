@@ -110,9 +110,9 @@ const es = {
         media: "numa.market.cabos" as AssetId,
         /** Zonas que se muestran como tira de fotos debajo del mercado. */
         zones: [
+          { key: "san-jose", name: "San José del Cabo", kind: { es: "Marina y yates", en: "Marina & yachts" }, media: "numa.zone.san-jose" as AssetId },
           { key: "cabo-san-lucas", name: "Cabo San Lucas", kind: { es: "Villas frente al mar", en: "Beachfront villas" }, media: "numa.zone.cabo-san-lucas" as AssetId },
           { key: "corredor", name: "Corredor turístico", kind: { es: "Hoteles y resorts", en: "Hotels & resorts" }, media: "numa.zone.corredor" as AssetId },
-          { key: "san-jose", name: "San José del Cabo", kind: { es: "Marina y yates", en: "Marina & yachts" }, media: "numa.zone.san-jose" as AssetId },
         ],
       },
       {
