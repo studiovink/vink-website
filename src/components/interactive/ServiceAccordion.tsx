@@ -52,7 +52,7 @@ export function ServiceAccordion({ items, dark = false }: { items: AccordionItem
                 onClick={() => setOpen(isOpen ? null : item.key)}
                 className="group flex w-full items-center gap-5 py-6 text-left md:gap-10 md:py-7"
               >
-                <span className={cn("w-8 shrink-0 text-xs md:text-sm", c.num)}>(0{i + 1})</span>
+                <span className={cn("w-8 shrink-0 text-xs md:text-sm", c.num)}>({String(i + 1).padStart(2, "0")})</span>
                 <span className="flex flex-1 flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
                   <span
                     className={cn(

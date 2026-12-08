@@ -132,6 +132,18 @@ export default async function NumaPage() {
                 <Reveal delay={0.3}>
                   <p className="mt-5 max-w-sm text-base leading-relaxed text-charcoal/60">{numa.promise}</p>
                 </Reveal>
+                {/* Además del marketing: asesores que venden la propiedad */}
+                <Reveal delay={0.4} className="mt-10 max-w-sm rounded-2xl bg-numa-soft p-6">
+                  <p className="label text-numa">{numa.sales.label}</p>
+                  <p className="display mt-3 text-title">{numa.sales.title}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">{numa.sales.text}</p>
+                  <a
+                    href="#contact"
+                    className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em] text-charcoal transition-opacity hover:opacity-70"
+                  >
+                    {numa.sales.cta} <span aria-hidden>→</span>
+                  </a>
+                </Reveal>
               </div>
             </div>
             <div className="lg:col-span-8">

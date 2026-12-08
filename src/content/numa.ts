@@ -18,10 +18,10 @@ const es = {
   /** Promesa de marca (Manual de Identidad NUMA, 1.5). */
   promise: "Cada propiedad, presentada como una marca de lujo.",
   metaDescription:
-    "Fotografía, video, dron, renders 3D, contenido y páginas web para hoteles, rentas vacacionales, propiedades, terrenos y yates en Los Cabos y Guadalajara.",
+    "Fotografía, video, dron, renders 3D, contenido, publicidad y páginas web para hoteles, rentas vacacionales, propiedades, terrenos y yates en Los Cabos y Guadalajara. También te ayudamos a vender tu propiedad.",
 
   hero: {
-    eyebrow: "Real estate · Hospitality · Yachts",
+    eyebrow: "Bienes raíces · Hotelería · Yates",
     statement: "Propiedades que se ven tan extraordinarias como son.",
     sub: "Marketing visual para hoteles, rentas vacacionales, propiedades en venta y renta, terrenos y yates en Los Cabos y Guadalajara.",
     media: "numa.hero" as AssetId,
@@ -29,24 +29,24 @@ const es = {
 
 
   about: {
-    label: "About us",
+    label: "Nosotros",
     statement:
-      "NUMA es property marketing: comunicamos propiedades con la misma exigencia que una marca de lujo o una revista de arquitectura.",
+      "NUMA es marketing inmobiliario: comunicamos propiedades con la misma exigencia que una marca de lujo o una revista de arquitectura.",
     text: "Dirección de arte editorial, fotografía, video y estrategia comercial para desarrolladores, asesores, inversionistas, hoteles y empresas náuticas en Los Cabos y Guadalajara.",
   },
 
   /** Renders: va junto a "About us", con la planta 3D como foto. */
   renders: {
-    label: "3D Renders",
+    label: "Renders 3D",
     title: "También hacemos renders.",
-    text: "Trabajamos con AutoCAD y los planos de arquitectos e ingenieros para crear renders y plantas 3D con calidad de revista, a un precio más accesible.",
+    text: "Para proyectos en planos o en construcción: trabajamos con AutoCAD y los planos de arquitectos e ingenieros para crear renders y plantas 3D con calidad de revista, a un precio más accesible.",
     caption: "Render 3D · Planta amueblada",
     media: "numa.render" as AssetId,
   },
 
   /** Videos verticales que muestran el tipo de producción de NUMA. */
   films: {
-    label: "Flash tours y anuncios",
+    label: "Recorridos y anuncios",
     title: "La producción que nos gusta hacer.",
     text: "Recorridos cortos y anuncios con voceros en español o inglés: ritmo, luz natural y subtítulos, listos para reels y campañas.",
     items: [
@@ -86,7 +86,7 @@ const es = {
         key: "land",
         title: "Terrenos y desarrollos",
         text: "Ubicación y potencial desde el aire.",
-        produce: ["Tomas con dron", "Video de ubicación", "Landing del desarrollo"],
+        produce: ["Tomas con dron", "Video de ubicación", "Página web del desarrollo"],
         media: "numa.segment.land" as AssetId,
       },
       {
@@ -100,7 +100,7 @@ const es = {
   },
 
   markets: {
-    label: "Markets",
+    label: "Mercados",
     title: "Dos mercados. Un mismo estándar.",
     items: [
       {
@@ -134,65 +134,74 @@ const es = {
   },
 
   services: {
-    label: "What we do",
+    label: "Servicios",
     title: "Lo que hacemos por tu propiedad",
     items: [
       {
-        title: "Real Estate Photography",
-        subtitle: "Fotografía profesional",
-        text: "Interiores, exteriores y amenidades.",
+        title: "Fotografía inmobiliaria",
+        subtitle: "Interiores, exteriores y amenidades",
+        text: "Fotos con luz y encuadres que muestran cada espacio en su mejor momento, listas para portales, redes y anuncios.",
       },
       {
-        title: "Cinematic Tours",
-        subtitle: "Video y recorridos",
-        text: "Recorridos que transmiten espacio y luz.",
+        title: "Video y recorridos",
+        subtitle: "Recorridos cinematográficos",
+        text: "Recorridos que transmiten espacio, luz y ritmo: en horizontal para tu página web y en vertical para reels.",
       },
       {
-        title: "Drone & Aerial",
-        subtitle: "Tomas aéreas",
-        text: "Tomas aéreas, sujetas a clima y permisos.",
+        title: "Dron y tomas aéreas",
+        subtitle: "Ubicación y entorno",
+        text: "Muestran la ubicación, el entorno y el tamaño de la propiedad. Sujetas a clima y permisos.",
       },
       {
-        title: "Virtual Staging",
-        subtitle: "Ambientación digital",
-        text: "Amueblado digital sin alterar la arquitectura. Siempre identificado.",
+        title: "Amueblado virtual",
+        subtitle: "Para propiedades ya construidas y vacías",
+        text: "Amueblamos digitalmente las fotos de espacios reales vacíos para que el comprador imagine cómo se vive. No altera la arquitectura y siempre se indica que es ambientación digital.",
       },
       {
-        title: "3D Renders",
-        subtitle: "Renders y plantas 3D",
-        text: "Desde AutoCAD y planos de ingeniería. Calidad de revista, a un precio más accesible.",
+        title: "Renders 3D",
+        subtitle: "Para proyectos en planos o en construcción",
+        text: "Creamos imágenes y plantas 3D de espacios que todavía no existen, a partir de AutoCAD y los planos de arquitectos e ingenieros. Calidad de revista, a un precio más accesible.",
       },
       {
-        title: "Social Content & Reels",
-        subtitle: "Contenido para redes",
-        text: "Reels y carruseles para Instagram y TikTok.",
+        title: "Contenido para redes",
+        subtitle: "Reels, publicaciones y anuncios con vocero",
+        text: "Contenido para Instagram y TikTok: reels, carruseles y anuncios con vocero en español o inglés.",
       },
       {
-        title: "Meta Ads",
-        subtitle: "Campañas para generar prospectos",
-        text: "Campañas para atraer compradores. Pauta aparte.",
+        title: "Publicidad digital",
+        subtitle: "Meta Ads, TikTok Ads y Google Ads",
+        text: "Campañas en Facebook, Instagram, TikTok y Google para atraer compradores, inquilinos o huéspedes. La inversión en pauta se cotiza aparte.",
       },
       {
-        title: "Listing Pages & Catalogs",
-        subtitle: "Páginas de propiedad y catálogos",
-        text: "Una página por propiedad, con WhatsApp directo.",
+        title: "Páginas de propiedad y catálogos",
+        subtitle: "Con botón directo a WhatsApp",
+        text: "Una página web por propiedad o un catálogo con varias, con fotos, video, ubicación y botón directo a WhatsApp.",
       },
       {
-        title: "Brand Identity",
-        subtitle: "Identidad para desarrollos y hoteles",
-        text: "Logotipo e identidad para desarrollos y hoteles.",
+        title: "Identidad de marca",
+        subtitle: "Para desarrollos y hoteles",
+        text: "Logotipo e identidad visual para desarrollos inmobiliarios y hoteles.",
+      },
+      {
+        title: "Asesoría y venta",
+        subtitle: "Asesores inmobiliarios",
+        text: "No solo hacemos el marketing: nuestros asesores promueven tu propiedad y te acompañan hasta venderla.",
       },
     ],
   },
 
-
-
-
+  /** Asesoría inmobiliaria: además del marketing, asesores que venden la propiedad. */
+  sales: {
+    label: "Asesoría inmobiliaria",
+    title: "También vendemos tu propiedad.",
+    text: "No solo nos encargamos del marketing: contamos con asesores inmobiliarios que promueven tu propiedad y te acompañan en todo el proceso hasta venderla.",
+    cta: "Quiero vender mi propiedad",
+  },
 
   contact: {
-    label: "Let's list it",
+    label: "Hablemos",
     title: ["¿Tienes una propiedad", "que merece ser vista?"],
-    text: "Cuéntanos qué quieres promocionar.",
+    text: "Cuéntanos qué quieres promocionar o vender.",
   },
 };
 
@@ -203,9 +212,10 @@ const en: Numa = {
   endorsement: "A sub-brand of VINK Creative Studio",
   promise: "Every property, presented like a luxury brand.",
   metaDescription:
-    "Photography, video, drone, 3D renders, content and websites for hotels, vacation rentals, properties, land and yachts in Los Cabos and Guadalajara.",
+    "Photography, video, drone, 3D renders, content, advertising and websites for hotels, vacation rentals, properties, land and yachts in Los Cabos and Guadalajara. We can also help you sell your property.",
   hero: {
     ...es.hero,
+    eyebrow: "Real estate · Hospitality · Yachts",
     statement: "Properties that look as extraordinary as they are.",
     sub: "Visual marketing for hotels, vacation rentals, properties for sale and rent, land and yachts in Los Cabos and Guadalajara.",
   },
@@ -217,8 +227,9 @@ const en: Numa = {
   },
   renders: {
     ...es.renders,
+    label: "3D Renders",
     title: "We also create renders.",
-    text: "We work from AutoCAD files and your architects' and engineers' plans to create magazine-quality renders and 3D floor plans at a more accessible price.",
+    text: "For off-plan or under-construction projects: we work from AutoCAD files and your architects' and engineers' plans to create magazine-quality renders and 3D floor plans at a more accessible price.",
     caption: "3D render · Furnished floor plan",
   },
   films: {
@@ -259,7 +270,7 @@ const en: Numa = {
         ...es.segments.items[3],
         title: "Land & developments",
         text: "Location and potential from above.",
-        produce: ["Drone shots", "Location video", "Development landing page"],
+        produce: ["Drone shots", "Location video", "Development website"],
       },
       {
         ...es.segments.items[4],
@@ -289,21 +300,28 @@ const en: Numa = {
     label: "What we do",
     title: "What we do for your property",
     items: [
-      { title: "Real Estate Photography", subtitle: "Professional photography", text: "Interiors, exteriors and amenities." },
-      { title: "Cinematic Tours", subtitle: "Video & walkthroughs", text: "Walkthroughs that convey space and light." },
-      { title: "Drone & Aerial", subtitle: "Aerial shots", text: "Aerial shots, subject to weather and permits." },
-      { title: "Virtual Staging", subtitle: "Digital staging", text: "Digital furnishing without altering the architecture. Always labeled." },
-      { title: "3D Renders", subtitle: "Renders & 3D floor plans", text: "From AutoCAD and engineering plans. Magazine quality, at a more accessible price." },
-      { title: "Social Content & Reels", subtitle: "Social content", text: "Reels and carousels for Instagram and TikTok." },
-      { title: "Meta Ads", subtitle: "Lead-generation campaigns", text: "Campaigns that attract buyers. Ad spend separate." },
-      { title: "Listing Pages & Catalogs", subtitle: "Property pages & catalogs", text: "One page per property, with direct WhatsApp." },
-      { title: "Brand Identity", subtitle: "Identity for developments & hotels", text: "Logo and identity for developments and hotels." },
+      { title: "Real Estate Photography", subtitle: "Interiors, exteriors & amenities", text: "Light and framing that show every space at its best, ready for listings, social media and ads." },
+      { title: "Video & Walkthroughs", subtitle: "Cinematic tours", text: "Walkthroughs that convey space, light and rhythm: horizontal for your website, vertical for reels." },
+      { title: "Drone & Aerial", subtitle: "Location & surroundings", text: "Shows the location, surroundings and size of the property. Subject to weather and permits." },
+      { title: "Virtual Staging", subtitle: "For built, empty properties", text: "We digitally furnish photos of real empty rooms so buyers can picture living there. It doesn't alter the architecture and is always labeled as digital staging." },
+      { title: "3D Renders", subtitle: "For off-plan or under-construction projects", text: "We create images and 3D floor plans of spaces that don't exist yet, from AutoCAD files and your architects' and engineers' plans. Magazine quality, at a more accessible price." },
+      { title: "Social Content", subtitle: "Reels, posts & spokesperson ads", text: "Content for Instagram and TikTok: reels, carousels and spokesperson ads in Spanish or English." },
+      { title: "Digital Advertising", subtitle: "Meta Ads, TikTok Ads & Google Ads", text: "Campaigns on Facebook, Instagram, TikTok and Google to attract buyers, tenants or guests. Ad spend is quoted separately." },
+      { title: "Listing Pages & Catalogs", subtitle: "With a direct WhatsApp button", text: "A web page per property or a catalog of several, with photos, video, location and a direct WhatsApp button." },
+      { title: "Brand Identity", subtitle: "For developments & hotels", text: "Logo and visual identity for real estate developments and hotels." },
+      { title: "Sales Advisory", subtitle: "Real estate agents", text: "We don't just do the marketing: our agents promote your property and guide you until it sells." },
     ],
   },
+  sales: {
+    label: "Real estate advisory",
+    title: "We can also sell your property.",
+    text: "We don't just handle the marketing: our real estate agents promote your property and guide you through the whole process until it sells.",
+    cta: "I want to sell my property",
+  },
   contact: {
-    label: "Let's list it",
+    label: "Let's talk",
     title: ["Do you have a property", "that deserves to be seen?"],
-    text: "Tell us what you want to promote.",
+    text: "Tell us what you want to promote or sell.",
   },
 };
 

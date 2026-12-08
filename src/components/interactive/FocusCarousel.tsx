@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/components/i18n/LangProvider";
 
@@ -12,7 +12,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /**
  * Carrusel con foco central: la imagen activa crece, aparecen escuadras en
  * sus esquinas y su texto debajo; las demás se acomodan a los lados.
- * Avanza solo (salvo movimiento reducido), con flechas, teclado, clic y deslizamiento.
+ * Avanza solo (salvo movimiento reducido), con flechas, teclado, clic y
+ * arrastre: la fila sigue al dedo o al mouse y al soltar pasa a la siguiente.
  */
 export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; interval?: number }) {
   const { t } = useT();
@@ -27,7 +28,64 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
     return () => clearTimeout(t);
   }, [active, paused, reduce, n, interval]);
 
-  const go = (d: number) => setActive((a) => (a + d + n) % n);
+  const go = (d: number) => setActive((a) => (((a + d) % n) + n) % n);
+
+  // Arrastre: la fila se desplaza con el puntero y al soltar avanza 1 o 2 lugares.
+  const x = useMotionValue(0);
+  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; x0: number; y0: number; moved: boolean; lastX: number; lastT: number; v: number } | null>(null);
+  const suppressClick = useRef(false);
+
+  const slotUnit = () => {
+    const el = track.current;
+    const side = el?.querySelector<HTMLElement>("[data-side]");
+    const gap = el ? parseFloat(getComputedStyle(el).columnGap) || 0 : 0;
+    return (side?.offsetWidth ?? 200) + gap;
+  };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    suppressClick.current = false;
+    drag.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+  };
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x0;
+    if (!d.moved) {
+      if (Math.abs(dx) < 6) return;
+      // Gesto vertical: se deja el scroll de la página.
+      if (Math.abs(e.clientY - d.y0) > Math.abs(dx)) {
+        drag.current = null;
+        return;
+      }
+      d.moved = true;
+      setPaused(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const dt = e.timeStamp - d.lastT;
+    if (dt > 0) d.v = (e.clientX - d.lastX) / dt;
+    d.lastX = e.clientX;
+    d.lastT = e.timeStamp;
+    x.set(dx);
+  };
+
+  const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.id !== e.pointerId || !d.moved) return;
+    suppressClick.current = true;
+    const dx = x.get();
+    // Un gesto = una imagen; solo un arrastre muy largo salta dos.
+    const width = e.currentTarget.parentElement?.clientWidth ?? window.innerWidth;
+    const far = Math.abs(dx) > Math.max(2 * slotUnit(), 0.6 * width);
+    const moved = Math.abs(dx) > 40 || Math.abs(d.v) > 0.5;
+    const dir = (dx !== 0 ? dx : d.v) < 0 ? 1 : -1;
+    if (moved) go(dir * (far ? 2 : 1));
+    animate(x, 0, { duration: reduce ? 0 : 0.8, ease });
+    if (e.pointerType !== "mouse") setPaused(false);
+  };
   // Ventana circular de 5 posiciones alrededor de la activa
   const slots = [-2, -1, 0, 1, 2].map((offset) => ({ offset, item: items[(active + offset + n) % n], index: (active + offset + n) % n }));
   const current = items[active];
@@ -49,54 +107,67 @@ export function FocusCarousel({ items, interval = 4500 }: { items: FocusItem[]; 
       data-cursor={t({ es: "Arrastra", en: "Drag" })}
       className="outline-none"
     >
-      <motion.div
-        className="flex h-[min(70vw,34rem)] items-center justify-center gap-2 overflow-hidden md:gap-3"
-        onPanEnd={(_, info) => {
-          if (Math.abs(info.offset.x) > 50) go(info.offset.x < 0 ? 1 : -1);
-        }}
-      >
-        {slots.map(({ offset, item, index }) => {
-          const isActive = offset === 0;
-          return (
-            <motion.button
-              key={item.key}
-              type="button"
-              layout
-              transition={{ duration: reduce ? 0 : 0.8, ease }}
-              onClick={() => setActive(index)}
-              aria-label={isActive ? item.title : `${t({ es: "Ver", en: "View" })} ${item.title}`}
-              aria-current={isActive}
-              className={cn(
-                "relative shrink-0",
-                isActive ? "z-10 w-[min(70vw,30rem)]" : "w-[min(20vw,15rem)] opacity-70 hover:opacity-100",
-                Math.abs(offset) === 2 && "hidden sm:block",
-              )}
-            >
-              <motion.div layout className={cn("relative overflow-hidden", "aspect-square")}>
-                {item.media}
-              </motion.div>
-              {isActive && (
-                <>
-                  <motion.span
-                    aria-hidden
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                    className="absolute -right-2 -top-2 size-3 border-r border-t border-current"
-                  />
-                  <motion.span
-                    aria-hidden
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                    className="absolute -bottom-2 -left-2 size-3 border-b border-l border-current"
-                  />
-                </>
-              )}
-            </motion.button>
-          );
-        })}
-      </motion.div>
+      <div className="flex h-[min(70vw,34rem)] items-center justify-center overflow-hidden">
+        <motion.div
+          ref={track}
+          style={{ x, touchAction: "pan-y" }}
+          className="flex cursor-grab select-none items-center justify-center gap-2 active:cursor-grabbing md:gap-3"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onDragStart={(e) => e.preventDefault()}
+          onClickCapture={(e) => {
+            if (suppressClick.current) {
+              e.preventDefault();
+              e.stopPropagation();
+              suppressClick.current = false;
+            }
+          }}
+        >
+          {slots.map(({ offset, item, index }) => {
+            const isActive = offset === 0;
+            return (
+              <motion.button
+                key={item.key}
+                type="button"
+                layout
+                transition={{ duration: reduce ? 0 : 0.8, ease }}
+                onClick={() => setActive(index)}
+                data-side={isActive ? undefined : ""}
+                aria-label={isActive ? item.title : `${t({ es: "Ver", en: "View" })} ${item.title}`}
+                aria-current={isActive}
+                className={cn(
+                  "relative shrink-0",
+                  isActive ? "z-10 w-[min(70vw,30rem)]" : "w-[min(20vw,15rem)] opacity-70 hover:opacity-100",
+                )}
+              >
+                <motion.div layout className="pointer-events-none relative aspect-square overflow-hidden">
+                  {item.media}
+                </motion.div>
+                {isActive && (
+                  <>
+                    <motion.span
+                      aria-hidden
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                      className="absolute -right-2 -top-2 size-3 border-r border-t border-current"
+                    />
+                    <motion.span
+                      aria-hidden
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                      className="absolute -bottom-2 -left-2 size-3 border-b border-l border-current"
+                    />
+                  </>
+                )}
+              </motion.button>
+            );
+          })}
+        </motion.div>
+      </div>
 
       <div className="mx-auto mt-8 flex max-w-[30rem] items-start justify-between gap-6 px-5 md:max-w-[min(62vw,30rem)] md:px-0">
         <div aria-live="polite" className="min-h-24 flex-1">
