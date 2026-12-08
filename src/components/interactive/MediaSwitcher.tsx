@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type SwitcherItem = { key: string; label: string; media: ReactNode };
+export type SwitcherItem = { key: string; label: string; note?: string; media: ReactNode };
 
 /**
  * Pestañas que cambian la imagen principal (aplicaciones de marca:
@@ -48,7 +48,10 @@ export function MediaSwitcher({ items, tone = "light" }: { items: SwitcherItem[]
               )}
             >
               <span className="hidden text-xs opacity-60 lg:inline">(0{i + 1})</span>
-              <span className="display text-lg leading-none lg:text-2xl">{item.label}</span>
+              <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="display text-lg leading-none lg:text-2xl">{item.label}</span>
+                {item.note && <span className="text-xs leading-none opacity-70 lg:text-sm">({item.note})</span>}
+              </span>
             </button>
           );
         })}

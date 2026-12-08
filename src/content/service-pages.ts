@@ -50,7 +50,7 @@ export const servicePages: ServicePage[] = [
     slug: "creative-studio",
     name: "VINK Creative Studio",
     short: "Creative Studio",
-    eyebrow: "Creative Production · AI Visuals · Commercial Content",
+    eyebrow: "Producción creativa · Visuales con IA · Contenido comercial",
     headline: "Imagina algo extraordinario. Nosotros encontramos cómo crearlo.",
     intro: [
       "Transformamos ideas en producciones visuales que van más allá de lo convencional.",
@@ -69,8 +69,8 @@ export const servicePages: ServicePage[] = [
     offeringsTitle: "Lo que podemos crear",
     offerings: [
       {
-        title: "AI Product Photography",
-        subtitle: "Photoshoots virtuales",
+        title: "Fotografía de producto con IA",
+        subtitle: "Sesiones de fotos virtuales",
         text: "Fotografías comerciales de producto con inteligencia artificial, cuidando la iluminación, composición, ambientación y estética de cada marca. Podemos trabajar a partir de fotografías reales de tus productos para crear diferentes escenarios, fondos y conceptos visuales.",
         includes: [
           "Desarrollo del concepto creativo y referencias visuales",
@@ -83,8 +83,8 @@ export const servicePages: ServicePage[] = [
         note: "Cuidamos que las características, etiquetas, colores y detalles de tus productos no se alteren: la fidelidad del producto es parte de nuestros criterios de calidad.",
       },
       {
-        title: "AI Commercial Films",
-        subtitle: "Comerciales cinematográficos",
+        title: "Comerciales con IA",
+        subtitle: "Con dirección cinematográfica",
         text: "Videos publicitarios con dirección cinematográfica y herramientas de IA. No nos limitamos a videos donde una imagen simplemente se mueve: construimos secuencias con intención, ritmo y coherencia entre escenas.",
         includes: [
           "Concepto creativo y objetivo del comercial",
@@ -98,8 +98,8 @@ export const servicePages: ServicePage[] = [
         note: "La duración, complejidad, número de escenas y nivel de postproducción se definen según cada proyecto.",
       },
       {
-        title: "Hybrid Production",
-        subtitle: "Producción híbrida",
+        title: "Producción híbrida",
+        subtitle: "Grabación real + inteligencia artificial",
         text: "Contenido que combina grabaciones reales con inteligencia artificial y efectos digitales: la autenticidad del contenido real y las posibilidades visuales de la tecnología.",
         includes: [
           "Videos reales con efectos y escenarios generados digitalmente",
@@ -111,8 +111,8 @@ export const servicePages: ServicePage[] = [
         note: "El alcance depende de la calidad del material original y de la viabilidad técnica de cada efecto. Cuando se utiliza la imagen de una persona, se requieren las autorizaciones correspondientes.",
       },
       {
-        title: "Creative Campaigns",
-        subtitle: "Campañas visuales",
+        title: "Campañas creativas",
+        subtitle: "Un concepto para todos tus canales",
         text: "Conceptos visuales para lanzamientos, publicidad y comunicación de marca. Construimos un concepto que se aplica a distintos materiales y canales, con una identidad visual consistente.",
         includes: [
           "Concepto y dirección creativa",
@@ -125,8 +125,8 @@ export const servicePages: ServicePage[] = [
         note: "La cantidad de piezas y los medios de uso se establecen en la propuesta.",
       },
       {
-        title: "On-Location Photo & Video",
-        subtitle: "Producción audiovisual presencial",
+        title: "Foto y video en locación",
+        subtitle: "En tu negocio o en exteriores",
         text: "Fotografía, video y tomas aéreas con dron en tus instalaciones o en locaciones acordadas, para mostrar tus espacios, productos, procesos y experiencias de manera auténtica.",
         includes: [
           "Fotografía de negocios, instalaciones, productos y espacios",
@@ -241,7 +241,7 @@ export const servicePages: ServicePage[] = [
     slug: "web-studio",
     name: "VINK Web Studio",
     short: "Web Studio",
-    eyebrow: "Landing Pages · Websites · Digital Catalogs",
+    eyebrow: "Landing pages · Páginas web · Catálogos digitales",
     headline: "Tu marca merece un espacio digital a su altura.",
     intro: [
       "Diseñamos y desarrollamos páginas web que combinan creatividad, diseño y funcionalidad para que tu negocio tenga una presencia digital profesional.",
@@ -259,9 +259,9 @@ export const servicePages: ServicePage[] = [
     offeringsTitle: "Lo que podemos crear",
     offerings: [
       {
-        title: "Landing Pages",
-        subtitle: "Páginas de aterrizaje",
-        text: "Una página diseñada para comunicar un objetivo específico: presentar un producto, servicio, promoción o campaña y facilitar que los visitantes realicen una acción concreta. Por ejemplo, una clínica que presenta un tratamiento y recibe solicitudes por WhatsApp.",
+        title: "Landing page",
+        subtitle: "Una sola página con un solo objetivo",
+        text: "Es una página enfocada en una sola cosa: presentar un producto, servicio, promoción o campaña y lograr que el visitante haga una acción concreta, como escribirte por WhatsApp o llenar un formulario. Ideal para lanzamientos y anuncios en redes. Por ejemplo, una clínica que presenta un tratamiento y recibe citas por WhatsApp.",
         includes: [
           "Diseño personalizado",
           "Presentación del producto o servicio",
@@ -272,9 +272,9 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        title: "Business Websites",
-        subtitle: "Páginas web empresariales",
-        text: "Un espacio digital completo para presentar tu negocio, con diferentes secciones donde los visitantes conocen la marca, exploran sus servicios y encuentran cómo contactarte. Ideales para empresas, clínicas, restaurantes y estudios creativos.",
+        title: "Página web empresarial",
+        subtitle: "El sitio completo de tu negocio",
+        text: "Es el sitio oficial de tu marca, con varias secciones: inicio, quiénes son, servicios, galería, preguntas frecuentes y contacto. Sirve para que te encuentren, te conozcan y confíen en ti. Ideal para empresas, clínicas, restaurantes y estudios creativos.",
         includes: [
           "Página de inicio",
           "Quiénes somos",
@@ -287,9 +287,9 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        title: "Digital Catalogs",
-        subtitle: "Catálogos digitales",
-        text: "Tus productos organizados en un catálogo digital atractivo y fácil de explorar, sin requerir una tienda en línea con pagos. Por ejemplo, una joyería que presenta sus colecciones y recibe consultas por WhatsApp.",
+        title: "Catálogo digital",
+        subtitle: "Tus productos, sin tienda en línea",
+        text: "Es una página donde muestras tus productos por categorías, con fotos, descripciones y, si quieres, precios. El cliente elige y te escribe por WhatsApp para pedir o preguntar, sin carrito ni pagos en línea. Por ejemplo, una joyería que presenta sus colecciones.",
         includes: [
           "Categorías de productos",
           "Fotografías y descripciones",
@@ -305,20 +305,20 @@ export const servicePages: ServicePage[] = [
     needs: {
       title: "¿Qué necesita tu negocio?",
       rows: [
-        { need: "Quiero promocionar un servicio o producto específico.", solution: "Landing Page" },
-        { need: "Mi negocio necesita una página web profesional.", solution: "Business Website" },
-        { need: "Quiero mostrar mis productos sin montar una tienda en línea.", solution: "Digital Catalog" },
+        { need: "Quiero promocionar un servicio o producto específico.", solution: "Landing page" },
+        { need: "Mi negocio necesita una página web profesional.", solution: "Página web empresarial" },
+        { need: "Quiero mostrar mis productos sin montar una tienda en línea.", solution: "Catálogo digital" },
         { need: "Mi página actual necesita una renovación.", solution: "Rediseño dentro del servicio web correspondiente" },
       ],
     },
     process: {
       title: "Nuestro proceso de desarrollo web",
       steps: [
-        { title: "Discover", text: "Entendemos tu negocio, objetivos y las necesidades de tu página." },
-        { title: "Structure", text: "Definimos las secciones, la navegación y la información que presentaremos." },
-        { title: "Design", text: "Creamos una propuesta visual alineada con la identidad de tu marca." },
-        { title: "Develop", text: "Desarrollamos una página funcional y adaptable a diferentes dispositivos." },
-        { title: "Launch", text: "Revisamos el funcionamiento y preparamos el sitio para su lanzamiento." },
+        { title: "Descubrir", text: "Entendemos tu negocio, objetivos y las necesidades de tu página." },
+        { title: "Estructurar", text: "Definimos las secciones, la navegación y la información que presentaremos." },
+        { title: "Diseñar", text: "Creamos una propuesta visual alineada con la identidad de tu marca." },
+        { title: "Desarrollar", text: "Desarrollamos una página funcional y adaptable a diferentes dispositivos." },
+        { title: "Lanzar", text: "Revisamos el funcionamiento y preparamos el sitio para su lanzamiento." },
       ],
       note: "Los costos de dominio, hosting, mantenimiento y servicios externos se aclaran en cada propuesta.",
     },
@@ -339,7 +339,7 @@ export const servicePages: ServicePage[] = [
     slug: "social-content",
     name: "VINK Social & Content",
     short: "Social & Content",
-    eyebrow: "Social Media Management · Content Creation · Digital Presence",
+    eyebrow: "Gestión de redes · Creación de contenido · Presencia digital",
     headline: "No se trata de publicar más. Se trata de comunicar mejor.",
     intro: [
       "Creamos y gestionamos contenido para redes sociales que combina creatividad, estrategia y una identidad visual coherente.",
@@ -357,35 +357,35 @@ export const servicePages: ServicePage[] = [
     offeringsTitle: "Lo que hacemos por tu marca",
     offerings: [
       {
-        title: "Content Strategy",
-        subtitle: "Estrategia de contenido",
+        title: "Estrategia de contenido",
+        subtitle: "Qué comunicar y cómo",
         text: "Analizamos tu marca, público y objetivos para definir qué comunicar, cómo hacerlo y qué formatos utilizar, con una planificación mensual que dé dirección a cada publicación.",
       },
       {
-        title: "Content Creation",
-        subtitle: "Creación de contenido",
+        title: "Creación de contenido",
+        subtitle: "Publicaciones, reels y más",
         text: "Diseñamos publicaciones, carruseles, reels y otros formatos que reflejen la personalidad de tu marca, cuidando tanto la estética como el mensaje.",
       },
       {
-        title: "Photo & Video Content",
-        subtitle: "Producción audiovisual",
+        title: "Foto y video",
+        subtitle: "En tu negocio o en locación",
         text: "Fotografías y grabaciones en tu negocio o en locaciones acordadas. También incorporamos recursos visuales creados con IA cuando aportan valor al contenido.",
       },
       {
-        title: "Copywriting & Publishing",
-        subtitle: "Redacción y publicación",
+        title: "Redacción y publicación",
+        subtitle: "Textos, calendario y publicación",
         text: "Creamos los textos que acompañan cada contenido y nos encargamos de organizar, programar y publicar las piezas aprobadas en las redes acordadas.",
       },
       {
-        title: "Performance & Optimization",
-        subtitle: "Análisis y mejora",
+        title: "Análisis y mejora",
+        subtitle: "Qué funciona y qué ajustar",
         text: "Revisamos el desempeño del contenido para entender qué conecta mejor con tu audiencia y orientar la estrategia de los siguientes meses.",
       },
     ],
     demo: "social",
     approach: {
-      eyebrow: "Our approach",
-      title: "Your brand. Your story. Your strategy.",
+      eyebrow: "Nuestro enfoque",
+      title: "Tu marca. Tu historia. Tu estrategia.",
       text: [
         "No creemos en fórmulas iguales para todos. Algunas marcas necesitan contar historias, otras educar a su audiencia y otras mostrar sus productos de una manera más creativa.",
         "Por eso diseñamos una estrategia mensual a partir de lo que realmente necesita cada negocio, priorizando la calidad, la creatividad y la intención detrás de cada contenido.",
@@ -412,22 +412,22 @@ export const servicePages: ServicePage[] = [
     process: {
       title: "¿Cómo trabajamos cada mes?",
       steps: [
-        { title: "Discover", text: "Entendemos tu negocio, objetivos, audiencia y necesidades de comunicación." },
-        { title: "Strategize", text: "Definimos los temas, formatos y enfoque creativo del mes." },
-        { title: "Create", text: "Diseñamos, grabamos y editamos las piezas acordadas, cada una con un propósito." },
-        { title: "Review", text: "Presentamos el contenido para aprobación y realizamos los ajustes contemplados." },
-        { title: "Publish", text: "Organizamos y publicamos el contenido según el calendario aprobado." },
-        { title: "Analyze", text: "Revisamos los resultados para orientar las decisiones del siguiente mes." },
+        { title: "Descubrir", text: "Entendemos tu negocio, objetivos, audiencia y necesidades de comunicación." },
+        { title: "Planear", text: "Definimos los temas, formatos y enfoque creativo del mes." },
+        { title: "Crear", text: "Diseñamos, grabamos y editamos las piezas acordadas, cada una con un propósito." },
+        { title: "Revisar", text: "Presentamos el contenido para aprobación y realizamos los ajustes contemplados." },
+        { title: "Publicar", text: "Organizamos y publicamos el contenido según el calendario aprobado." },
+        { title: "Analizar", text: "Revisamos los resultados para orientar las decisiones del siguiente mes." },
       ],
     },
     addOn: {
       eyebrow: "Servicio adicional",
-      title: "Meta Ads Management",
+      title: "Publicidad digital",
       text: [
-        "¿Quieres impulsar tu marca con publicidad? Complementa tu estrategia de contenido con campañas publicitarias en Facebook e Instagram.",
+        "¿Quieres impulsar tu marca con publicidad? Complementa tu estrategia de contenido con campañas en Meta Ads (Facebook e Instagram), TikTok Ads y Google Ads.",
         "Nos encargamos de planear, configurar y administrar las campañas según tus objetivos y presupuesto: objetivos, segmentación de audiencias, configuración, preparación de anuncios, seguimiento y optimización.",
       ],
-      tags: ["Servicio adicional", "Cotización personalizada", "Presupuesto publicitario independiente"],
+      tags: ["Meta Ads", "TikTok Ads", "Google Ads", "Cotización personalizada", "Presupuesto publicitario independiente"],
     },
     closing: {
       title: "Menos contenido por compromiso. Más contenido con propósito.",
@@ -436,7 +436,7 @@ export const servicePages: ServicePage[] = [
     },
     primaryCta: "Hablemos de tu marca",
     metaDescription:
-      "Estrategia, creación de contenido y gestión mensual de redes sociales con propuestas personalizadas. Meta Ads como servicio adicional.",
+      "Estrategia, creación de contenido y gestión mensual de redes sociales con propuestas personalizadas. Publicidad en Meta, TikTok y Google como servicio adicional.",
   },
 ];
 

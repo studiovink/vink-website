@@ -201,8 +201,8 @@ export const servicePagesEn: ServicePage[] = [
     offerings: [
       {
         title: "Landing Pages",
-        subtitle: "Single-goal pages",
-        text: "A page designed around one goal: presenting a product, service, promotion or campaign and making it easy for visitors to take a specific action. For example, a clinic presenting a treatment and receiving requests via WhatsApp.",
+        subtitle: "One page, one goal",
+        text: "A page focused on a single thing: presenting a product, service, promotion or campaign and getting visitors to take one specific action, like messaging you on WhatsApp or filling out a form. Ideal for launches and social ads. For example, a clinic presenting a treatment and booking appointments via WhatsApp.",
         includes: [
           "Custom design",
           "Product or service presentation",
@@ -214,8 +214,8 @@ export const servicePagesEn: ServicePage[] = [
       },
       {
         title: "Business Websites",
-        subtitle: "Company websites",
-        text: "A complete digital space for your business, with sections where visitors get to know the brand, explore its services and find how to reach you. Ideal for companies, clinics, restaurants and creative studios.",
+        subtitle: "Your business's complete site",
+        text: "Your brand's official site, with several sections: home, about, services, gallery, FAQ and contact. It helps people find you, get to know you and trust you. Ideal for companies, clinics, restaurants and creative studios.",
         includes: [
           "Home page",
           "About us",
@@ -229,8 +229,8 @@ export const servicePagesEn: ServicePage[] = [
       },
       {
         title: "Digital Catalogs",
-        subtitle: "Digital catalogs",
-        text: "Your products organized in an attractive, easy-to-browse digital catalog, without needing an online store with payments. For example, a jewelry brand presenting its collections and receiving inquiries via WhatsApp.",
+        subtitle: "Your products, no online store needed",
+        text: "A page that shows your products by category, with photos, descriptions and, if you want, prices. Customers choose and message you on WhatsApp to order or ask, with no cart or online payments. For example, a jewelry brand presenting its collections.",
         includes: [
           "Product categories",
           "Photos and descriptions",
@@ -363,12 +363,12 @@ export const servicePagesEn: ServicePage[] = [
     },
     addOn: {
       eyebrow: "Add-on service",
-      title: "Meta Ads Management",
+      title: "Digital advertising",
       text: [
-        "Want to boost your brand with advertising? Complement your content strategy with ad campaigns on Facebook and Instagram.",
+        "Want to boost your brand with advertising? Complement your content strategy with campaigns on Meta Ads (Facebook and Instagram), TikTok Ads and Google Ads.",
         "We plan, set up and manage the campaigns according to your goals and budget: objectives, audience targeting, setup, ad preparation, tracking and optimization.",
       ],
-      tags: ["Add-on service", "Custom quote", "Separate ad budget"],
+      tags: ["Meta Ads", "TikTok Ads", "Google Ads", "Custom quote", "Separate ad budget"],
     },
     closing: {
       title: "Less content out of obligation. More content with purpose.",
@@ -377,6 +377,6 @@ export const servicePagesEn: ServicePage[] = [
     },
     primaryCta: "Let's talk about your brand",
     metaDescription:
-      "Strategy, content creation and monthly social media management with custom proposals. Meta Ads as an add-on service.",
+      "Strategy, content creation and monthly social media management with custom proposals. Meta, TikTok and Google Ads as an add-on service.",
   },
 ];

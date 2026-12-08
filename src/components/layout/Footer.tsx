@@ -32,15 +32,15 @@ export async function Footer() {
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/70">{site.description[lang]}</p>
           </div>
 
-          <FooterColumn title="Explore" className="md:col-span-2 md:col-start-6">
+          <FooterColumn title={lang === "en" ? "Explore" : "Explorar"} className="md:col-span-2 md:col-start-6">
             {mainNav.map((item) => (
-              <FooterLink key={item.label} href={h(item.href)}>
-                {item.label}
+              <FooterLink key={item.href} href={h(item.href)}>
+                {item.label[lang]}
               </FooterLink>
             ))}
           </FooterColumn>
 
-          <FooterColumn title="Services" className="md:col-span-2">
+          <FooterColumn title={lang === "en" ? "Services" : "Servicios"} className="md:col-span-2">
             {specialties.map((s) => (
               <FooterLink key={s.slug} href={h(serviceHref(s.slug))}>
                 {s.short}
@@ -54,7 +54,7 @@ export async function Footer() {
           </FooterColumn>
 
           <div className="grid gap-14 sm:grid-cols-2 md:col-span-3 md:grid-cols-1 md:gap-10">
-            <FooterColumn title="Connect">
+            <FooterColumn title={lang === "en" ? "Connect" : "Síguenos"}>
               {connect.map((l) => (
                 <FooterLink key={l.label} href={l.href} external={!l.href.startsWith("mailto:")}>
                   {l.label}

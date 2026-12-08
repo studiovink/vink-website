@@ -88,11 +88,11 @@ export const subBrands = [
 ] as const;
 
 export const mainNav = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
-  { label: "Services", href: "/#services", children: specialties },
-  { label: "Our Work", href: "/work" },
-  { label: "Contact", href: "/#contact" },
+  { label: { es: "Inicio", en: "Home" }, href: "/" },
+  { label: { es: "Nosotros", en: "About Us" }, href: "/#about" },
+  { label: { es: "Servicios", en: "Services" }, href: "/#services", children: specialties },
+  { label: { es: "Proyectos", en: "Our Work" }, href: "/work" },
+  { label: { es: "Contacto", en: "Contact" }, href: "/#contact" },
 ] as const;
 
 export const legalNav = [

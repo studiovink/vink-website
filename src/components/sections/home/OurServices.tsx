@@ -16,10 +16,10 @@ export async function OurServices() {
   return (
     <section id="services" className="bg-ink-2 py-24 md:py-32">
       <div className="container-vink">
-        <SectionLabel index={4}>What we do</SectionLabel>
+        <SectionLabel index={4}>{lang === "en" ? "What we do" : "Lo que hacemos"}</SectionLabel>
         <Reveal>
           <ScrollDrift from="0%" to="10%">
-            <h2 className="display mt-10 text-giant uppercase">Services/</h2>
+            <h2 className="display mt-10 text-giant uppercase">{lang === "en" ? "Services/" : "Servicios/"}</h2>
           </ScrollDrift>
           <p className="mt-5 max-w-md text-base text-cream/65">{services.aside.replace(/^— /, "")}</p>
         </Reveal>

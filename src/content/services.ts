@@ -31,11 +31,11 @@ export const specialtiesDetail: Specialty[] = [
     description:
       "Fotografía comercial, videos publicitarios, contenido híbrido y campañas visuales que combinan dirección creativa con herramientas de producción avanzadas.",
     offerings: [
-      "AI Product Photography",
-      "AI Commercial Films",
-      "Hybrid Production",
-      "Creative Campaigns",
-      "On-Location Photo & Video",
+      "Fotografía de producto con IA",
+      "Comerciales con IA",
+      "Producción híbrida",
+      "Campañas creativas",
+      "Foto y video en locación",
     ],
     engagement: "Por proyecto",
     cta: "Cotizar una producción",
@@ -60,7 +60,7 @@ export const specialtiesDetail: Specialty[] = [
     tagline: "Experiencias digitales que combinan diseño y funcionalidad.",
     description:
       "Diseñamos experiencias digitales atractivas y funcionales, desde landing pages hasta sitios web completos.",
-    offerings: ["Landing Pages", "Business Websites", "Digital Catalogs"],
+    offerings: ["Landing pages", "Páginas web empresariales", "Catálogos digitales"],
     engagement: "Por proyecto",
     cta: "Crear mi página web",
     image: "services.web-studio",
@@ -73,17 +73,17 @@ export const specialtiesDetail: Specialty[] = [
     description:
       "Tu marca tiene algo que contar. Nosotros te ayudamos a comunicarlo mes a mes, con una propuesta mensual personalizada.",
     offerings: [
-      "Content Strategy",
-      "Content Creation",
-      "Photo & Video Content",
-      "Copywriting & Publishing",
-      "Performance & Optimization",
+      "Estrategia de contenido",
+      "Creación de contenido",
+      "Foto y video",
+      "Redacción y publicación",
+      "Análisis y mejora",
     ],
     engagement: "Mensual personalizado",
     cta: "Hablemos de tu marca",
     image: "services.social-content",
     addOn: {
-      name: "Meta Ads Management",
+      name: "Publicidad en Meta, TikTok y Google",
       note: "Servicio adicional opcional. Cotización y presupuesto publicitario independientes.",
     },
   },
@@ -92,6 +92,7 @@ export const specialtiesDetail: Specialty[] = [
 const specialtiesDetailEn: Specialty[] = [
   {
     ...specialtiesDetail[0],
+    offerings: ["AI Product Photography", "AI Commercial Films", "Hybrid Production", "Creative Campaigns", "On-Location Photo & Video"],
     tagline: "Visual production that takes ideas further.",
     description:
       "Commercial photography, ad videos, hybrid content and visual campaigns that combine creative direction with advanced production tools.",
@@ -108,6 +109,7 @@ const specialtiesDetailEn: Specialty[] = [
   },
   {
     ...specialtiesDetail[2],
+    offerings: ["Landing Pages", "Business Websites", "Digital Catalogs"],
     tagline: "Digital experiences that combine design and functionality.",
     description: "We design attractive, functional digital experiences, from landing pages to complete websites.",
     engagement: "Per project",
@@ -115,13 +117,14 @@ const specialtiesDetailEn: Specialty[] = [
   },
   {
     ...specialtiesDetail[3],
+    offerings: ["Content Strategy", "Content Creation", "Photo & Video Content", "Copywriting & Publishing", "Performance & Optimization"],
     tagline: "It's not about posting more. It's about communicating better.",
     description:
       "Your brand has something to say. We help you say it month after month, with a custom monthly proposal.",
     engagement: "Custom monthly plan",
     cta: "Let's talk about your brand",
     addOn: {
-      name: "Meta Ads Management",
+      name: "Meta, TikTok & Google Ads",
       note: "Optional add-on service. Quote and ad budget are separate.",
     },
   },

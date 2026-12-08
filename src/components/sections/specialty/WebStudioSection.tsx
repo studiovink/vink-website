@@ -33,7 +33,9 @@ export async function WebStudioSection() {
               >
                 <span className="display text-6xl opacity-40">0{i + 1}</span>
                 <h4 className="display mt-6 text-4xl leading-none">{o.title}</h4>
-                <p className={cn("mt-1 text-sm", i === 1 ? "text-cream/70" : "text-cream/60")}>{o.subtitle}</p>
+                <p className={cn("mt-2 text-sm font-semibold uppercase tracking-[0.08em]", i === 1 ? "text-cream/80" : "text-cream/60")}>{o.subtitle}</p>
+                {/* Qué es, para qué sirve y un ejemplo */}
+                <p className={cn("mt-5 flex-1 text-[15px] leading-relaxed", i === 1 ? "text-cream/85" : "text-cream/70")}>{o.text}</p>
                 <ul className="mt-6 space-y-2 border-t border-current/15 pt-5">
                   {o.includes?.slice(0, 3).map((inc) => (
                     <li key={inc} className="flex items-start gap-3 text-sm">

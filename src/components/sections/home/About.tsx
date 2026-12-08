@@ -63,7 +63,7 @@ export async function About() {
 
             <div className="mt-10">
               <PillLink href={toHref(lang, "/#contact")} variant="light">
-                Start a project
+                {lang === "en" ? "Start a project" : "Empezar un proyecto"}
               </PillLink>
             </div>
           </div>

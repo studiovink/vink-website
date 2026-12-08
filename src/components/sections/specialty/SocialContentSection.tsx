@@ -11,13 +11,12 @@ import { Closing, Offerings, SpecialtyIntro } from "./parts";
 import { themes } from "./theme";
 
 const reel = { es: "Reel", en: "Reel" };
-const carousel = { es: "Carrusel", en: "Carousel" };
 const gallery: { id: AssetId; label: L }[] = [
   { id: "social.item.1", label: reel },
-  { id: "social.item.2", label: carousel },
+  { id: "social.item.2", label: { es: "Branding", en: "Branding" } },
   { id: "social.item.3", label: { es: "Post", en: "Post" } },
   { id: "social.item.4", label: reel },
-  { id: "social.item.5", label: carousel },
+  { id: "social.item.5", label: { es: "Foto de producto", en: "Product photo" } },
   { id: "social.item.6", label: { es: "UGC", en: "UGC" } },
 ];
 

@@ -98,7 +98,7 @@ export function Header() {
               href={h("/#contact")}
               className="hidden min-h-10 items-center rounded-full bg-burgundy px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-cream transition-opacity hover:opacity-90 sm:inline-flex"
             >
-              Contact us
+              {t({ es: "Contáctanos", en: "Contact us" })}
             </Link>
             <button
               type="button"
@@ -156,7 +156,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
       <div className="container-vink grid min-h-full gap-12 pb-12 pt-28 md:pt-36 lg:grid-cols-12">
         <ul className="lg:col-span-7">
           {mainNav.map((item, i) => (
-            <li key={item.label} className="border-b border-cream/10">
+            <li key={item.href} className="border-b border-cream/10">
               <Link
                 href={h(item.href)}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
@@ -164,7 +164,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
               >
                 <span className="text-xs text-cream/45">(0{i + 1})</span>
                 <span className="display text-5xl uppercase transition-colors group-hover:text-cream/60 md:text-7xl">
-                  {item.label}
+                  {t(item.label)}
                 </span>
               </Link>
             </li>
@@ -172,7 +172,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
         </ul>
         <div className="flex flex-col justify-between gap-10 lg:col-span-4 lg:col-start-9">
           <div>
-            <p className="label text-cream/55">Services</p>
+            <p className="label text-cream/55">{t({ es: "Servicios", en: "Services" })}</p>
             <ul className="mt-5 space-y-1">
               {specialties.map((s) => (
                 <li key={s.slug}>

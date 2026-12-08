@@ -10,17 +10,37 @@ import { cn } from "@/lib/cn";
 import { Closing, SpecialtyIntro } from "./parts";
 import { themes } from "./theme";
 
-const allApplications: { key: string; label: L; caption: L; asset: AssetId }[] = [
-  { key: "packaging", label: { es: "Empaques", en: "Packaging" }, caption: { es: "ZUNVO · Animación del empaque", en: "ZUNVO · Packaging animation" }, asset: "branding.app.packaging" },
-  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, caption: { es: "PEPI · Etiqueta de pepinillos", en: "PEPI · Pickle jar label" }, asset: "branding.app.labels" },
-  { key: "social", label: { es: "Redes sociales", en: "Social media" }, caption: { es: "RUIDO · Video UGC para redes", en: "RUIDO · UGC video for social" }, asset: "branding.app.social" },
-  { key: "cards", label: { es: "Tarjetas", en: "Business cards" }, caption: { es: "RUIDO · Tarjetas de presentación", en: "RUIDO · Business cards" }, asset: "branding.app.cards" },
-  { key: "menus", label: { es: "Menús", en: "Menus" }, caption: { es: "FUSO · Menú", en: "FUSO · Menu" }, asset: "branding.app.menus" },
-  { key: "stationery", label: { es: "Papelería", en: "Stationery" }, caption: { es: "The Sunday Club · Papelería", en: "The Sunday Club · Stationery" }, asset: "branding.app.stationery" },
+type Application = {
+  key: string;
+  label: L;
+  /** Aclaración entre paréntesis junto al nombre de la pestaña. */
+  note?: L;
+  caption: L;
+  /** Una pieza, o varias lado a lado (con su nombre debajo en `parts`). */
+  assets: AssetId[];
+  parts?: L[];
+};
+
+const allApplications: Application[] = [
+  { key: "packaging", label: { es: "Empaques", en: "Packaging" }, caption: { es: "ZUNVO · Animación del empaque", en: "ZUNVO · Packaging animation" }, assets: ["branding.app.packaging"] },
+  { key: "labels", label: { es: "Etiquetas", en: "Labels" }, caption: { es: "PEPI · Etiqueta de pepinillos", en: "PEPI · Pickle jar label" }, assets: ["branding.app.labels"] },
+  { key: "social", label: { es: "Redes sociales", en: "Social media" }, caption: { es: "RUIDO · Video UGC para redes", en: "RUIDO · UGC video for social" }, assets: ["branding.app.social"] },
+  {
+    key: "mockups",
+    label: { es: "Mockups", en: "Mockups" },
+    note: { es: "tarjetas, menús y papelería", en: "business cards, menus & stationery" },
+    caption: { es: "RUIDO · FUSO · The Sunday Club", en: "RUIDO · FUSO · The Sunday Club" },
+    assets: ["branding.app.cards", "branding.app.menus", "branding.app.stationery"],
+    parts: [
+      { es: "Tarjetas · RUIDO", en: "Business cards · RUIDO" },
+      { es: "Menú · FUSO", en: "Menu · FUSO" },
+      { es: "Papelería · The Sunday Club", en: "Stationery · The Sunday Club" },
+    ],
+  },
 ];
 
 /* Solo se muestran las aplicaciones que ya tienen imagen (si ninguna, todas como espacio reservado). */
-const withMedia = allApplications.filter((a) => getAsset(a.asset as Id).src);
+const withMedia = allApplications.filter((a) => a.assets.some((id) => getAsset(id as Id).src));
 const applications = withMedia.length ? withMedia : allApplications;
 
 /** 07 — Branding: Brand Identity y Brand Applications. */
@@ -70,18 +90,35 @@ export async function BrandingSection() {
             items={applications.map((a) => ({
               key: a.key,
               label: a.label[lang],
+              note: a.note?.[lang],
               // Cada pieza en su formato real (3:4), centrada y con una línea de descripción.
               media: (
                 <figure>
-                  <div className="flex h-[min(72vh,640px)] items-center justify-center rounded-2xl bg-ink-3 p-3 md:p-6">
-                    <div
-                      className="relative h-full max-w-full overflow-hidden rounded-xl"
-                      style={{ aspectRatio: getAsset(a.asset as Id).ratio.replace(":", " / ") }}
-                    >
-                      <MediaSlot id={a.asset} fill sizes="(min-width: 1024px) 30vw, 80vw" />
+                  {a.assets.length === 1 ? (
+                    <div className="flex h-[min(72vh,640px)] items-center justify-center rounded-2xl bg-ink-3 p-3 md:p-6">
+                      <div
+                        className="relative h-full max-w-full overflow-hidden rounded-xl"
+                        style={{ aspectRatio: getAsset(a.assets[0] as Id).ratio.replace(":", " / ") }}
+                      >
+                        <MediaSlot id={a.assets[0]} fill sizes="(min-width: 1024px) 30vw, 80vw" />
+                      </div>
                     </div>
-                  </div>
-                  <figcaption className="mt-3 text-center text-sm text-cream/60">{a.caption[lang]}</figcaption>
+                  ) : (
+                    <div className="flex min-h-[min(72vh,640px)] items-center justify-center gap-2 rounded-2xl bg-ink-3 p-3 md:gap-4 md:p-6">
+                      {a.assets.map((id, k) => (
+                        <div key={id} className="min-w-0 flex-1">
+                          <div
+                            className="relative w-full overflow-hidden rounded-xl"
+                            style={{ aspectRatio: getAsset(id as Id).ratio.replace(":", " / ") }}
+                          >
+                            <MediaSlot id={id} fill sizes="(min-width: 1024px) 18vw, 30vw" />
+                          </div>
+                          {a.parts?.[k] && <p className="mt-2 text-center text-[11px] leading-snug text-cream/60 md:text-xs">{a.parts[k][lang]}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {a.assets.length === 1 && <figcaption className="mt-3 text-center text-sm text-cream/60">{a.caption[lang]}</figcaption>}
                 </figure>
               ),
             }))}
