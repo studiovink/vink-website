@@ -46,11 +46,13 @@ const es = {
 
   /** Videos verticales que muestran el tipo de producción de NUMA. */
   films: {
-    label: "Flash tours",
+    label: "Flash tours y anuncios",
     title: "La producción que nos gusta hacer.",
-    text: "Recorridos cortos, con ritmo y luz natural, pensados para reels y anuncios.",
+    text: "Recorridos cortos y anuncios con voceros en español o inglés: ritmo, luz natural y subtítulos, listos para reels y campañas.",
     items: [
+      { key: "ad-gdl", title: "Anuncio en español · Guadalajara", media: "numa.ad.gdl" as AssetId },
       { key: "bosque", title: "Casa en el bosque", media: "numa.film.bosque" as AssetId },
+      { key: "ad-cabos", title: "Anuncio en inglés · Los Cabos", media: "numa.ad.cabos" as AssetId },
       { key: "cabo", title: "Casa en Los Cabos", media: "numa.film.cabo" as AssetId },
     ],
   },
@@ -221,11 +223,14 @@ const en: Numa = {
   },
   films: {
     ...es.films,
+    label: "Flash tours & ads",
     title: "The kind of production we love to make.",
-    text: "Short walkthroughs with rhythm and natural light, made for reels and ads.",
+    text: "Short walkthroughs and spokesperson ads in Spanish or English: rhythm, natural light and captions, ready for reels and campaigns.",
     items: [
-      { ...es.films.items[0], title: "House in the forest" },
-      { ...es.films.items[1], title: "House in Los Cabos" },
+      { ...es.films.items[0], title: "Ad in Spanish · Guadalajara" },
+      { ...es.films.items[1], title: "House in the forest" },
+      { ...es.films.items[2], title: "Ad in English · Los Cabos" },
+      { ...es.films.items[3], title: "House in Los Cabos" },
     ],
   },
   segments: {

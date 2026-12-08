@@ -72,6 +72,7 @@ export function MediaSlot({ id, className, fill, sizes, priority, quiet, videoMo
         posterMobile={asset.posterMobile ?? undefined}
         label={asset.alt}
         mode={videoMode}
+        sound={asset.sound}
       />
     ) : (
       <Image

@@ -38,6 +38,8 @@ export type Asset = {
   status: "pending" | "draft" | "final";
   /** Campaña conceptual: se muestra una etiqueta visible. */
   isConcept?: boolean;
+  /** Video con audio: arranca en silencio y muestra un botón para activar el sonido. */
+  sound?: boolean;
   /** Indicaciones de producción. */
   brief: string;
   /** Color del espacio reservado mientras no haya archivo. */
@@ -722,6 +724,32 @@ export const assets = {
     tone: "light",
     brief: "Ejemplo de render para la sección Nosotros de NUMA (se presenta como render, sin etiqueta Concept).",
     file: "/media/numa/numa-render-4x3",
+  },
+  "numa.ad.gdl": {
+    kind: "video",
+    ratio: "9:16",
+    minWidth: 720,
+    alt: "Anuncio de NUMA para Guadalajara con una vocera, en español y con subtítulos",
+    source: "client",
+    status: "final",
+    isConcept: true,
+    sound: true,
+    tone: "charcoal",
+    brief: "Anuncio vertical (9:16) con vocera y audio en español; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster.",
+    file: "/media/numa/numa-anuncio-gdl-9x16",
+  },
+  "numa.ad.cabos": {
+    kind: "video",
+    ratio: "9:16",
+    minWidth: 720,
+    alt: "Anuncio de NUMA para Los Cabos con un vocero, en inglés y con subtítulos",
+    source: "client",
+    status: "final",
+    isConcept: true,
+    sound: true,
+    tone: "charcoal",
+    brief: "Anuncio vertical (9:16) con vocero y audio en inglés; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster.",
+    file: "/media/numa/numa-anuncio-cabos-9x16",
   },
   "numa.film.bosque": {
     kind: "video",

@@ -15,20 +15,26 @@ type LoopVideoProps = {
    *          elemento padre `.group`, en pantallas táctiles cuando está visible.
    */
   mode?: "loop" | "preview";
+  /** El video tiene audio: arranca en silencio y muestra un botón de sonido. */
+  sound?: boolean;
 };
 
 /**
- * Video sin sonido y en bucle, optimizado:
+ * Video en bucle (sin sonido, salvo que `sound` active el botón de audio), optimizado:
  * - No descarga nada hasta acercarse a la pantalla.
  * - Usa la versión vertical en celulares en orientación vertical.
  * - Con movimiento reducido o ahorro de datos se queda en el póster.
  */
-export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = "loop" }: LoopVideoProps) {
+export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = "loop", sound = false }: LoopVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
   const [near, setNear] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [muted, setMuted] = useState(true);
+  // Con movimiento reducido no hay reproducción automática, pero el usuario
+  // puede iniciar a mano un video con sonido.
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px) and (orientation: portrait)");
@@ -54,7 +60,7 @@ export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = 
     return () => io.disconnect();
   }, [near]);
 
-  const still = reduce;
+  const still = reduce && !started;
 
   // Reproducción
   useEffect(() => {
@@ -103,8 +109,28 @@ export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = 
     }
   };
 
+  const toggleSound = () => {
+    const video = ref.current;
+    if (!video) return;
+    const next = !muted;
+    video.muted = next;
+    if (!next) {
+      // Al activar el sonido, desde el principio para escuchar el mensaje completo.
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      setPaused(false);
+      setStarted(true);
+    }
+    setMuted(next);
+  };
+
   const useMobile = mobile && srcMobile;
   const currentSrc = useMobile ? srcMobile : src;
+
+  // El elemento se vuelve a crear al cambiar de versión: conserva el estado del sonido.
+  useEffect(() => {
+    if (ref.current) ref.current.muted = muted;
+  }, [muted, useMobile]);
 
   return (
     <>
@@ -112,7 +138,7 @@ export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = 
         ref={ref}
         key={useMobile ? "m" : "d"}
         className="absolute inset-0 size-full object-cover"
-        src={near && !still ? currentSrc : undefined}
+        src={near && (!still || sound) ? currentSrc : undefined}
         poster={useMobile ? (posterMobile ?? poster) : poster}
         muted
         loop
@@ -121,6 +147,28 @@ export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = 
         aria-label={label || undefined}
         aria-hidden={label ? undefined : true}
       />
+      {sound && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={muted ? "Activar sonido" : "Silenciar"}
+          className="absolute bottom-4 left-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur transition hover:bg-black/50"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden
+            className="size-[18px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3.5 9.5v5h3.8l4.7 4V5.5l-4.7 4H3.5z" fill="currentColor" stroke="none" />
+            {muted ? <path d="M16 9.5l5 5m0-5l-5 5" /> : <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11" />}
+          </svg>
+        </button>
+      )}
       {mode === "loop" && !still && (
         <button
           type="button"

@@ -11,6 +11,7 @@ import { FramedReveal, HeroBackdrop, HeroFade, Nudge, RiseWords } from "@/compon
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { getAsset } from "@/content/assets";
 import { numaContent } from "@/content/numa";
+import { cn } from "@/lib/cn";
 import { getLang } from "@/lib/lang";
 import { site, whatsappUrl } from "@/content/site";
 
@@ -147,22 +148,25 @@ export default async function NumaPage() {
         </div>
       </section>
 
-      {/* Flash tours: videos verticales con el tipo de producción de NUMA */}
+      {/* Flash tours y anuncios: videos verticales con el tipo de producción de NUMA */}
       <section id="films" className="scroll-mt-20 overflow-hidden bg-charcoal py-24 text-white md:py-32">
-        <div className="container-vink grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <SectionLabel index={3} dotClass="bg-numa text-white">{numa.films.label}</SectionLabel>
-            <RiseWords text={numa.films.title} className="display mt-10 text-headline" />
-            <Reveal delay={0.3}>
-              <p className="mt-6 max-w-sm text-base leading-relaxed text-white/70">{numa.films.text}</p>
+        <div className="container-vink">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionLabel index={3} dotClass="bg-numa text-white">{numa.films.label}</SectionLabel>
+              <RiseWords text={numa.films.title} className="display mt-10 text-headline" />
+            </div>
+            <Reveal delay={0.3} className="lg:col-span-4 lg:col-start-9">
+              <p className="max-w-sm text-base leading-relaxed text-white/70">{numa.films.text}</p>
             </Reveal>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:col-span-6 lg:col-start-7">
+          {/* En celular: fila deslizable; desde sm: cuadrícula con columnas alternas desfasadas. */}
+          <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-4 [scrollbar-width:none] sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-4">
             {numa.films.items.map((f, i) => (
-              <figure key={f.key} className={i % 2 ? "mt-16 md:mt-28" : undefined}>
+              <figure key={f.key} className={cn("w-[64%] shrink-0 snap-start sm:w-auto", i % 2 === 1 && "sm:mt-16 md:mt-28")}>
                 <FramedReveal brackets>
                   <div className="relative aspect-[9/16]">
-                    <MediaSlot id={f.media} fill sizes="(min-width: 1024px) 22vw, 45vw" />
+                    <MediaSlot id={f.media} fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 64vw" />
                   </div>
                 </FramedReveal>
                 <figcaption className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-white/60">

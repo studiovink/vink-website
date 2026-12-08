@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **53 de 59** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **55 de 61** archivos.
 
 ## Cómo agregar un archivo
 
@@ -115,5 +115,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `numa.about.1` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-about-1.webp` | Foto de la sección Nosotros de NUMA (no repetir fotos del carrusel). |
 | ✅ | `numa.about.2` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-about-2.webp` | Foto de la sección Nosotros de NUMA (no repetir fotos del carrusel). |
 | ✅ | `numa.render` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-render-4x3.webp` | Ejemplo de render para la sección Nosotros de NUMA (se presenta como render, sin etiqueta Concept). |
+| ✅ | `numa.ad.gdl` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-anuncio-gdl-9x16.mp4` | Anuncio vertical (9:16) con vocera y audio en español; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster. |
+| ✅ | `numa.ad.cabos` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-anuncio-cabos-9x16.mp4` | Anuncio vertical (9:16) con vocero y audio en inglés; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster. |
 | ✅ | `numa.film.bosque` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-flash-tour-bosque-9x16.mp4` | Flash tour vertical (9:16), sin audio, en bucle. Póster: mismo nombre + -poster. |
 | ✅ | `numa.film.cabo` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-flash-tour-cabo-9x16.mp4` | Flash tour vertical (9:16), sin audio, en bucle. Póster: mismo nombre + -poster. |
