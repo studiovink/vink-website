@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **50 de 59** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **52 de 59** archivos.
 
 ## Cómo agregar un archivo
 
@@ -23,8 +23,8 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | | ID | Tipo | Proporción | Archivo | Indicaciones |
 |---|---|---|---|---|---|
 | ⬜ | `founders.together` | Imagen | 4:5 · mín. 1600 px | `public/media/founders/founders-together-4x5.jpg` | Fotografía REAL de Pau y Dany juntos. Vestuario negro, fondo neutro, iluminación marcada; cámara, laptop o celular. Edición en Higgsfield conservando rasgos reales. |
-| ⬜ | `founders.pau` | Imagen | 4:5 · mín. 1200 px | `public/media/founders/founder-pau-4x5.jpg` | Retrato individual REAL de Pau, misma dirección editorial que la foto juntas. |
-| ⬜ | `founders.dany` | Imagen | 4:5 · mín. 1200 px | `public/media/founders/founder-dany-4x5.jpg` | Retrato individual REAL de Dany, misma dirección editorial que la foto juntas. |
+| ✅ | `founders.pau` | Imagen | 4:5 · mín. 960 px | `public/media/founders/founder-pau-4x5.webp` | Retrato individual REAL de Pau, misma dirección editorial que la foto juntas. |
+| ✅ | `founders.dany` | Imagen | 4:5 · mín. 960 px | `public/media/founders/founder-dany-4x5.webp` | Retrato individual REAL de Dany, misma dirección editorial que la foto juntas. |
 
 ## Our Services (tarjetas)
 
