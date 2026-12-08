@@ -80,10 +80,10 @@ export const assets = {
   "founders.together": {
     kind: "image",
     ratio: "4:5",
-    minWidth: 1600,
-    alt: "Pau y Dany, founders de VINK Creative Studio",
+    minWidth: 1100,
+    alt: "Pau y Dany, founders de VINK Creative Studio, sentados juntos en un sillón",
     source: "real-photo",
-    status: "pending",
+    status: "final",
     tone: "burgundy",
     brief:
       "Fotografía REAL de Pau y Dany juntos. Vestuario negro, fondo neutro, iluminación marcada; cámara, laptop o celular. Edición en Higgsfield conservando rasgos reales.",

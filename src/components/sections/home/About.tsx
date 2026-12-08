@@ -34,10 +34,10 @@ export async function About() {
         </div>
 
         <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+          <Reveal className="w-full max-w-lg lg:col-span-5 lg:max-w-none">
             <div className="overflow-hidden rounded-2xl lg:sticky lg:top-28">
               <div className="relative aspect-[4/5]">
-                <MediaSlot id={meetFounders.together} fill parallax sizes="(min-width: 1024px) 40vw, 100vw" />
+                <MediaSlot id={meetFounders.together} fill parallax sizes="(min-width: 1024px) 40vw, 512px" />
               </div>
             </div>
           </Reveal>
@@ -80,20 +80,27 @@ export async function About() {
             </div>
           </div>
 
-          <ul className="mt-16 grid gap-6 md:mt-24 md:grid-cols-2 md:gap-8">
+          {/* Retratos a tamaño contenido para no estirar las fotos más allá de su resolución. */}
+          <ul className="mx-auto mt-16 grid max-w-md gap-12 md:mt-24 md:max-w-none md:grid-cols-2 md:gap-8 lg:grid-cols-12">
             {meetFounders.people.map((f, i) => (
-              <li key={f.name} className={cn(i === 1 && "md:mt-24")}>
+              <li
+                key={f.name}
+                className={cn(i === 0 ? "lg:col-span-4 lg:col-start-2" : "md:mt-24 lg:col-span-4 lg:col-start-8")}
+              >
                 <Reveal delay={i * 0.1}>
                   <article className="group">
                     <div className="relative overflow-hidden rounded-2xl">
                       <div className="transition-transform duration-[1000ms] ease-vink group-hover:scale-[1.04] motion-reduce:transition-none">
-                        <MediaSlot id={f.image} sizes="(min-width: 768px) 45vw, 100vw" />
+                        <MediaSlot
+                          id={f.image}
+                          sizes="(min-width: 1536px) 470px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 448px"
+                        />
                       </div>
                       <span className="absolute left-5 top-5 rounded-full bg-burgundy px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-cream">
                         0{i + 1} — {f.role}
                       </span>
                     </div>
-                    <h3 className="display mt-6 text-mega uppercase leading-[0.8] transition-colors duration-500 group-hover:text-cream/60">
+                    <h3 className="display mt-6 text-[clamp(4rem,0.5rem+9vw,9.5rem)] uppercase leading-[0.8] transition-colors duration-500 group-hover:text-cream/60">
                       {f.name}
                     </h3>
                     <p className="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-cream/50">{f.role}</p>
