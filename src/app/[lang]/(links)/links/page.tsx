@@ -43,8 +43,8 @@ export default async function VinkLinksPage() {
 
   const items: LinkItem[] = [
     ...site.contact.whatsapp.map((w) => ({
-      href: whatsappUrl(w.number, contact.whatsappMessage(w.name)),
-      label: `WhatsApp · ${w.name}`,
+      href: whatsappUrl(w.number, contact.whatsappMessage),
+      label: "WhatsApp",
       sub: `${en ? "Get a quote" : "Cotiza tu proyecto"} · ${w.display.replaceAll(" ", "\u00A0")}`,
       icon: <WhatsAppIcon />,
       primary: true,

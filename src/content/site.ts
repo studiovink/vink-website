@@ -30,11 +30,16 @@ export const site = {
   locale: "es_MX",
   contact: {
     email: "studiovink27@gmail.com",
-    /** Números en formato internacional sin signos ni espacios. */
+    /**
+     * WhatsApp de VINK. Números en formato internacional sin signos ni espacios.
+     * Se muestran sin nombre: en la web no se dice de quién es cada número.
+     */
     whatsapp: [
-      { name: "Pau", fullName: "Paulina Winkler", number: "526241598365", display: "+52 624 159 8365" },
-      { name: "Dany", fullName: "Daniel Vazquez", number: "523328361311", display: "+52 33 2836 1311" },
+      { number: "526241598365", display: "+52 624 159 8365" },
+      { number: "523328361311", display: "+52 33 2836 1311" },
     ],
+    /** WhatsApp propio de NUMA Real Estate (solo en sus páginas). */
+    numaWhatsapp: { number: "523313602536", display: "+52 33 1360 2536" },
     instagram: "https://www.instagram.com/vinkcreativestudio/",
     instagramHandle: "@vinkcreativestudio",
   },

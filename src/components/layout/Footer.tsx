@@ -17,7 +17,7 @@ export async function Footer() {
   const h = (p: string) => toHref(lang, p);
   const connect = [
     { label: `Instagram ${site.contact.instagramHandle}`, href: site.contact.instagram },
-    ...site.contact.whatsapp.map((w) => ({ label: `WhatsApp · ${w.name}`, href: whatsappUrl(w.number) })),
+    ...site.contact.whatsapp.map((w) => ({ label: `WhatsApp ${w.display}`, href: whatsappUrl(w.number) })),
     { label: "Email", href: `mailto:${site.contact.email}` },
   ];
 

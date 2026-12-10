@@ -265,19 +265,17 @@ export default async function NumaPage() {
             <RiseWords text="Let's work together." className="display mt-10 text-giant" />
             <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">{numa.contact.text}</p>
             <ul className="mt-10 space-y-3 border-t border-white/15 pt-6 text-sm">
-              {site.contact.whatsapp.map((w) => (
-                <li key={w.number} className="flex justify-between gap-4">
-                  <span className="uppercase tracking-[0.04em] text-white/55">WhatsApp · {w.name}</span>
-                  <a
-                    href={whatsappUrl(w.number, en ? `Hi ${w.name}, I want to promote a property with NUMA Real Estate.` : `Hola ${w.name}, quiero promocionar una propiedad con NUMA Real Estate.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-numa-light"
-                  >
-                    {w.display} ↗
-                  </a>
-                </li>
-              ))}
+              <li className="flex justify-between gap-4">
+                <span className="uppercase tracking-[0.04em] text-white/55">WhatsApp</span>
+                <a
+                  href={whatsappUrl(site.contact.numaWhatsapp.number, en ? "Hi, I want to promote a property with NUMA Real Estate." : "Hola, quiero promocionar una propiedad con NUMA Real Estate.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-numa-light"
+                >
+                  {site.contact.numaWhatsapp.display} ↗
+                </a>
+              </li>
               <li className="flex justify-between gap-4">
                 <span className="uppercase tracking-[0.04em] text-white/55">Email</span>
                 <a href={`mailto:${site.contact.email}`} className="hover:text-numa-light">

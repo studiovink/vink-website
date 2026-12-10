@@ -9,6 +9,7 @@ import { getLang } from "@/lib/lang";
 export async function NumaFooter() {
   const lang = await getLang();
   const numa = numaContent(lang);
+  const numaWa = site.contact.numaWhatsapp;
   const h = (p: string) => toHref(lang, p);
   return (
     <footer className="border-t border-charcoal/10 bg-white text-charcoal">
@@ -23,18 +24,16 @@ export async function NumaFooter() {
         <div className="md:col-span-3 md:col-start-7">
           <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/50">{lang === "en" ? "Contact" : "Contacto"}</h2>
           <ul className="mt-4 space-y-2 text-sm">
-            {site.contact.whatsapp.map((w) => (
-              <li key={w.number}>
-                <a
-                  href={whatsappUrl(w.number, lang === "en" ? `Hi ${w.name}, I'd like information about NUMA Real Estate.` : `Hola ${w.name}, quiero información de NUMA Real Estate.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-numa"
-                >
-                  WhatsApp · {w.name}
-                </a>
-              </li>
-            ))}
+            <li>
+              <a
+                href={whatsappUrl(numaWa.number, lang === "en" ? "Hi, I'd like information about NUMA Real Estate." : "Hola, quiero información de NUMA Real Estate.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-numa"
+              >
+                WhatsApp {numaWa.display}
+              </a>
+            </li>
             <li>
               <a href={`mailto:${site.contact.email}`} className="hover:text-numa">
                 {site.contact.email}

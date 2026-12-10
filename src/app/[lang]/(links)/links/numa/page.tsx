@@ -35,20 +35,21 @@ export default async function NumaLinksPage() {
   const numa = numaContent(lang);
   const h = (p: string) => href(lang, p);
   const page = (anchor = "") => h(`${numa.href}${anchor}`);
+  const wa = site.contact.numaWhatsapp;
 
   const items: LinkItem[] = [
-    ...site.contact.whatsapp.map((w) => ({
+    {
       href: whatsappUrl(
-        w.number,
+        wa.number,
         en
-          ? `Hi ${w.name}, I want to promote a property with NUMA Real Estate.`
-          : `Hola ${w.name}, quiero promocionar una propiedad con NUMA Real Estate.`,
+          ? "Hi, I want to promote a property with NUMA Real Estate."
+          : "Hola, quiero promocionar una propiedad con NUMA Real Estate.",
       ),
-      label: `WhatsApp · ${w.name}`,
-      sub: `${en ? "Promote your property" : "Promociona tu propiedad"} · ${w.display.replaceAll(" ", "\u00A0")}`,
+      label: "WhatsApp",
+      sub: `${en ? "Promote your property" : "Promociona tu propiedad"} · ${wa.display.replaceAll(" ", "\u00A0")}`,
       icon: <WhatsAppIcon />,
       primary: true,
-    })),
+    },
     {
       href: page(),
       label: en ? "Discover NUMA Real Estate" : "Conoce NUMA Real Estate",

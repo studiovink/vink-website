@@ -107,7 +107,7 @@ const es = {
     intro: "Cuéntanos tu idea y te respondemos pronto.",
     formTitle: "Cuéntanos sobre tu proyecto.",
     direct: "¿Prefieres WhatsApp o correo?",
-    whatsappMessage: (name: string) => `Hola ${name}, tengo una idea para mi marca.`,
+    whatsappMessage: "Hola, tengo una idea para mi marca.",
     next: "¿Qué sucede después?",
     closing: "Tu próxima gran idea empieza aquí.",
     steps: [
@@ -223,7 +223,7 @@ const en: Home = {
     intro: "Tell us your idea and we'll get back to you soon.",
     formTitle: "Tell us about your project.",
     direct: "Prefer WhatsApp or email?",
-    whatsappMessage: (name: string) => `Hi ${name}, I have an idea for my brand.`,
+    whatsappMessage: "Hi, I have an idea for my brand.",
     next: "What happens next?",
     closing: "Your next big idea starts here.",
     steps: [

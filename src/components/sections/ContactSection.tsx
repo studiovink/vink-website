@@ -36,13 +36,13 @@ export async function ContactSection({ headingLevel = "h2" }: { headingLevel?: "
                 {site.contact.whatsapp.map((w) => (
                   <li key={w.number}>
                     <a
-                      href={whatsappUrl(w.number, contact.whatsappMessage(w.name))}
+                      href={whatsappUrl(w.number, contact.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex items-center justify-between gap-3 rounded-2xl border border-cream/20 px-4 py-3 transition-colors hover:border-cream/60 hover:bg-white/5"
                     >
                       <span>
-                        <span className="block text-xs uppercase tracking-[0.16em] text-cream/70">WhatsApp · {w.name}</span>
+                        <span className="block text-xs uppercase tracking-[0.16em] text-cream/70">WhatsApp</span>
                         <span className="mt-0.5 block text-sm text-cream/85">{w.display}</span>
                       </span>
                       <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
