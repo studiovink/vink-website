@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "motion/react";
 import { notFound } from "next/navigation";
 import { LangProvider } from "@/components/i18n/LangProvider";
+import { MediaGuard } from "@/components/media/MediaGuard";
 import { site } from "@/content/site";
 import { isLang, locales } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <MotionConfig reducedMotion="user">
           <LangProvider lang={lang}>{children}</LangProvider>
         </MotionConfig>
+        <MediaGuard />
       </body>
     </html>
   );

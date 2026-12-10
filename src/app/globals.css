@@ -62,6 +62,14 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Fotos y videos: sin arrastrar ni menú de «Guardar» al mantener presionado (iOS). Ver MediaGuard. */
+  img,
+  video {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
   ::selection {
     background-color: var(--color-burgundy);
     color: var(--color-cream);

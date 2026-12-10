@@ -143,6 +143,8 @@ export function LoopVideo({ src, srcMobile, poster, posterMobile, label, mode = 
         muted
         loop
         playsInline
+        disablePictureInPicture
+        controlsList="nodownload noremoteplayback"
         preload="none"
         aria-label={label || undefined}
         aria-hidden={label ? undefined : true}
