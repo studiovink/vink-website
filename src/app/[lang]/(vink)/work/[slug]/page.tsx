@@ -51,7 +51,7 @@ function ProjectContent({ slug, lang }: { slug: string; lang: Lang }) {
       <header className="bg-ink-2 pb-16 pt-36 text-cream md:pt-44">
         <div className="container-vink">
           <Link href={h("/work")} className="text-sm text-cream/75 hover:text-cream">
-            ← Our Work
+            ← {en ? "Our Work" : "Proyectos"}
           </Link>
           <div className="mt-6 flex flex-wrap gap-2">
             {project.isConcept && (

@@ -19,7 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const numa = numaContent(lang);
   return {
-    title: { absolute: `${numa.name} — Property marketing ${lang === "en" ? "in" : "en"} Los Cabos ${lang === "en" ? "and" : "y"} Guadalajara` },
+    title: {
+      absolute: `${numa.name} — ${lang === "en" ? "Property marketing in Los Cabos and Guadalajara" : "Marketing inmobiliario en Los Cabos y Guadalajara"}`,
+    },
     description: numa.metaDescription,
   };
 }

@@ -11,7 +11,7 @@ import { getLang } from "@/lib/lang";
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   return {
-    title: "Our Work",
+    title: lang === "en" ? "Our Work" : "Proyectos",
     description:
       lang === "en"
         ? "VINK Creative Studio portfolio: visual production and AI, branding, websites and social content."
@@ -28,9 +28,11 @@ export default async function WorkPage() {
     <>
       <section className="bg-ink pb-24 pt-36 md:pb-36 md:pt-44">
         <div className="container-vink">
-          <p className="label text-cream/55">Selected work · Creative projects · Made by VINK</p>
+          <p className="label text-cream/55">
+            {en ? "Selected work · Creative projects · Made by VINK" : "Trabajo seleccionado · Proyectos creativos · Hecho por VINK"}
+          </p>
           <h1 className="display mt-4 text-mega text-cream">
-            <MaskLines lines={["Our Work"]} />
+            <MaskLines lines={[en ? "Our Work" : "Proyectos"]} />
           </h1>
           <Reveal className="mt-8 grid gap-6 md:grid-cols-2">
             <p className="display text-title text-cream/50">{work.title}</p>
