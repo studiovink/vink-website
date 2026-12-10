@@ -14,8 +14,9 @@ import { cn } from "@/lib/cn";
  */
 type Site = {
   slug: string;
-  name: string;
-  kind: { es: string; en: string };
+  /** Nombre en la pestaña: el de la marca o, si no se nombra, el giro (traducido). */
+  name: string | { es: string; en: string };
+  kind?: { es: string; en: string };
   /** Botón extra debajo del sitio (p. ej. ir a la landing de NUMA). */
   cta?: { href: string; label: { es: string; en: string } };
 };
@@ -26,8 +27,7 @@ const sites: Site[] = [
   { slug: "mozvar", name: "MOZVAR", kind: { es: "Despacho legal", en: "Law firm" } },
   {
     slug: "numa",
-    name: "NUMA",
-    kind: { es: "Inmobiliaria", en: "Real estate" },
+    name: { es: "Inmobiliarias", en: "Real estate" },
     cta: { href: "/numa-real-estate", label: { es: "Conoce NUMA Real Estate", en: "Discover NUMA Real Estate" } },
   },
 ];
@@ -47,6 +47,8 @@ export function LiveSites({ only }: { only?: string }) {
   const [device, setDevice] = useState<Device>("desktop");
   const site = list.find((s) => s.slug === active) ?? list[0];
   if (!site) return null;
+  const nameOf = (s: Site) => (typeof s.name === "string" ? s.name : t(s.name));
+  const frameTitle = site.kind ? `${nameOf(site)} — ${t(site.kind)}` : nameOf(site);
   const src = `/examples/${site.slug}/index.html`;
 
   return (
@@ -76,8 +78,10 @@ export function LiveSites({ only }: { only?: string }) {
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
                     />
                   )}
-                  <span className="relative">{s.name}</span>
-                  <span className="relative text-[11px] normal-case tracking-normal text-cream/55">{t(s.kind)}</span>
+                  <span className="relative">{nameOf(s)}</span>
+                  {s.kind && (
+                    <span className="relative text-[11px] normal-case tracking-normal text-cream/55">{t(s.kind)}</span>
+                  )}
                 </button>
               );
             })}
@@ -118,9 +122,9 @@ export function LiveSites({ only }: { only?: string }) {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             {device === "desktop" ? (
-              <DesktopFrame src={src} title={`${site.name} — ${t(site.kind)}`} />
+              <DesktopFrame src={src} title={frameTitle} />
             ) : (
-              <MobileFrame src={src} title={`${site.name} — ${t(site.kind)}`} />
+              <MobileFrame src={src} title={frameTitle} />
             )}
           </motion.div>
         </AnimatePresence>

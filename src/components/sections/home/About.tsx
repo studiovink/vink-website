@@ -34,10 +34,11 @@ export async function About() {
         </div>
 
         <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12">
-          <Reveal className="w-full max-w-lg lg:col-span-5 lg:max-w-none">
+          {/* Foto a tamaño contenido (máx. 384 px) para que no se estire más allá de su resolución. */}
+          <Reveal className="w-full max-w-xs md:max-w-sm lg:col-span-5">
             <div className="overflow-hidden rounded-2xl lg:sticky lg:top-28">
               <div className="relative aspect-[4/5]">
-                <MediaSlot id={meetFounders.together} fill parallax sizes="(min-width: 1024px) 40vw, 512px" />
+                <MediaSlot id={meetFounders.together} fill parallax sizes="(min-width: 768px) 384px, 320px" />
               </div>
             </div>
           </Reveal>
@@ -89,12 +90,9 @@ export async function About() {
               >
                 <Reveal delay={i * 0.1}>
                   <article className="group">
-                    <div className="relative overflow-hidden rounded-2xl">
+                    <div className="relative max-w-xs overflow-hidden rounded-2xl">
                       <div className="transition-transform duration-[1000ms] ease-vink group-hover:scale-[1.04] motion-reduce:transition-none">
-                        <MediaSlot
-                          id={f.image}
-                          sizes="(min-width: 1536px) 470px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 448px"
-                        />
+                        <MediaSlot id={f.image} sizes="320px" />
                       </div>
                       <span className="absolute left-5 top-5 rounded-full bg-burgundy px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-cream">
                         0{i + 1} — {f.role}
