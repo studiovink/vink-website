@@ -39,7 +39,7 @@ export const site = {
       { number: "523328361311", display: "+52 33 2836 1311" },
     ],
     /** WhatsApp propio de NUMA Real Estate (solo en sus páginas). */
-    numaWhatsapp: { number: "523313602536", display: "+52 33 1360 2536" },
+    numaWhatsapp: { number: "523313602533", display: "+52 33 1360 2533" },
     instagram: "https://www.instagram.com/vinkcreativestudio/",
     instagramHandle: "@vinkcreativestudio",
     tiktok: "https://www.tiktok.com/@vinkcreativestudio",
