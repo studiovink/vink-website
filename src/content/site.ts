@@ -42,6 +42,8 @@ export const site = {
     numaWhatsapp: { number: "523313602536", display: "+52 33 1360 2536" },
     instagram: "https://www.instagram.com/vinkcreativestudio/",
     instagramHandle: "@vinkcreativestudio",
+    tiktok: "https://www.tiktok.com/@vinkcreativestudio",
+    tiktokHandle: "@vinkcreativestudio",
   },
 } as const;
 

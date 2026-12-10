@@ -26,6 +26,13 @@ export const InstagramIcon = () => (
   </svg>
 );
 
+export const TikTokIcon = () => (
+  <svg {...base}>
+    <path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8" />
+    <path d="M14 3.5c.4 2.6 2.1 4.3 4.8 4.6" />
+  </svg>
+);
+
 export const MailIcon = () => (
   <svg {...base}>
     <rect x="3" y="5" width="18" height="14" rx="2.5" />

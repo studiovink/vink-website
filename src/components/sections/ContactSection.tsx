@@ -50,15 +50,21 @@ export async function ContactSection({ headingLevel = "h2" }: { headingLevel?: "
                   </li>
                 ))}
               </ul>
-              <div className="mt-4">
-                <a
-                  href={site.contact.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-cream/80 underline decoration-cream/40 underline-offset-4 hover:text-cream"
-                >
-                  Instagram {site.contact.instagramHandle}
-                </a>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                {[
+                  { label: "Instagram", href: site.contact.instagram, handle: site.contact.instagramHandle },
+                  { label: "TikTok", href: site.contact.tiktok, handle: site.contact.tiktokHandle },
+                ].map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-cream/80 underline decoration-cream/40 underline-offset-4 hover:text-cream"
+                  >
+                    {s.label} {s.handle}
+                  </a>
+                ))}
               </div>
             </Reveal>
 

@@ -10,6 +10,7 @@ import {
   InstagramIcon,
   MailIcon,
   SparkIcon,
+  TikTokIcon,
   WhatsAppIcon,
 } from "@/components/links/icons";
 import { LinkList, type LinkItem } from "@/components/links/LinkList";
@@ -72,6 +73,12 @@ export default async function VinkLinksPage() {
       label: "Instagram",
       sub: site.contact.instagramHandle,
       icon: <InstagramIcon />,
+    },
+    {
+      href: site.contact.tiktok,
+      label: "TikTok",
+      sub: site.contact.tiktokHandle,
+      icon: <TikTokIcon />,
     },
     {
       href: `mailto:${site.contact.email}`,
