@@ -39,14 +39,15 @@ export async function CreativeStudioSection() {
         </Reveal>
       </div>
 
-      {/* Producción en locación: toma con dron en bucle */}
-      <div className="container-vink">
-        <Reveal>
+      {/* Producción en locación: toma con dron en bucle. El video es 720p: se muestra a
+          un tamaño moderado (máx. ~760 px) para que no pierda nitidez. */}
+      <div className="container-vink grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <Reveal className="lg:col-span-5">
           <h3 className="display text-headline">{en ? "Real production, on location." : "Producción real, en locación."}</h3>
         </Reveal>
-        <Reveal className="relative mt-10 overflow-hidden rounded-2xl" delay={0.08}>
+        <Reveal className="relative w-full max-w-3xl overflow-hidden rounded-2xl lg:col-span-7" delay={0.08}>
           <div className="relative aspect-video">
-            <MediaSlot id="creative.drone" fill sizes="(min-width: 1440px) 1328px, 100vw" />
+            <MediaSlot id="creative.drone" fill sizes="(min-width: 1024px) 760px, (min-width: 768px) 768px, 100vw" />
           </div>
           <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal">
             {en ? "Drone shots" : "Tomas con dron"}

@@ -11,6 +11,9 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/en" || pathname.startsWith("/en/")) return;
 
+  // Imágenes para compartir el link (Open Graph): se sirven tal cual, sin redirigir.
+  if (pathname.includes("/opengraph-image")) return;
+
   if (pathname === "/es" || pathname.startsWith("/es/")) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(3) || "/";

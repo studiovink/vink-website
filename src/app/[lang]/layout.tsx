@@ -27,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: lang === "en" ? "en_US" : "es_MX",
       siteName: site.name,
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 

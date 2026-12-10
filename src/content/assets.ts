@@ -426,17 +426,17 @@ export const assets = {
     brief: "Reel real y autorizado (9:16).",
     file: "/media/social/item-4",
   },
-  "social.item.5": {
+  "social.item.7": {
     kind: "image",
     ratio: "4:5",
     minWidth: 1080,
-    alt: "Publicación creada por VINK Social & Content",
+    alt: "Lata de VELA sabor fresa entre fresas y hielo",
     source: "client",
     status: "final",
     isConcept: true,
     tone: "burgundy",
-    brief: "Carrusel o post real y autorizado (4:5).",
-    file: "/media/social/item-5",
+    brief: "Foto de producto (4:5).",
+    file: "/media/social/item-7",
   },
   "social.item.6": {
     kind: "video",

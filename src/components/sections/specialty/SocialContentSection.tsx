@@ -16,7 +16,7 @@ const gallery: { id: AssetId; label: L }[] = [
   { id: "social.item.2", label: { es: "Branding", en: "Branding" } },
   { id: "social.item.3", label: { es: "Post", en: "Post" } },
   { id: "social.item.4", label: reel },
-  { id: "social.item.5", label: { es: "Foto de producto", en: "Product photo" } },
+  { id: "social.item.7", label: { es: "Foto de producto", en: "Product photo" } },
   { id: "social.item.6", label: { es: "UGC", en: "UGC" } },
 ];
 

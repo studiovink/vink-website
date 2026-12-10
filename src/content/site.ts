@@ -17,8 +17,16 @@ export const site = {
     es: "Estudio creativo y digital. Creatividad, estrategia, diseño y tecnología para marcas que quieren ir más allá.",
     en: "Creative and digital studio. Creativity, strategy, design and technology for brands that want to go further.",
   } as L,
-  /** Dominio definitivo — pendiente. Se usa para SEO y Open Graph. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Dirección pública, para SEO y Open Graph (imagen al compartir el link).
+   * Orden: NEXT_PUBLIC_SITE_URL si se define; si no, el dominio de producción
+   * que Vercel expone solo (pasa a ser el dominio propio en cuanto se conecta).
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   locale: "es_MX",
   contact: {
     email: "studiovink27@gmail.com",

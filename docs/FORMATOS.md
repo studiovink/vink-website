@@ -80,7 +80,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `social.item.2` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-2.webp` | Carrusel o post real y autorizado (4:5). |
 | ✅ | `social.item.3` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-3.webp` | Carrusel o post real y autorizado (4:5). |
 | ✅ | `social.item.4` | Video | 9:16 · mín. 1080 px | `public/media/social/item-4.mp4` | Reel real y autorizado (9:16). |
-| ✅ | `social.item.5` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-5.webp` | Carrusel o post real y autorizado (4:5). |
+| ✅ | `social.item.7` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-7.webp` | Foto de producto (4:5). |
 | ✅ | `social.item.6` | Video | 3:4 · mín. 1080 px | `public/media/social/item-6.mp4` | Reel real y autorizado (9:16). |
 | ✅ | `social.interview.gris` | Video | 9:16 · mín. 720 px | `public/media/social/gris-entrevista-9x16.mp4` | Reel real de clienta (9:16, 1:38 min) con audio; arranca en silencio con botón de sonido. Los rostros de pacientes ya vienen difuminados. Póster: mismo nombre + -poster. |
 
