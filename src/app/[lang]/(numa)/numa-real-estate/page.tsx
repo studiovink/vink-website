@@ -172,13 +172,21 @@ export default async function NumaPage() {
               <p className="max-w-sm text-base leading-relaxed text-white/70">{numa.films.text}</p>
             </Reveal>
           </div>
-          {/* En celular: fila deslizable; desde sm: cuadrícula con columnas alternas desfasadas. */}
-          <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-4 [scrollbar-width:none] sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-4">
+          {/* En celular: fila deslizable. Desde sm: cuadrícula con una columna desfasada hacia abajo
+              (translate, para que las filas no se separen); el padding inferior deja espacio al desfase. */}
+          <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-4 [scrollbar-width:none] sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 sm:pb-16 md:pb-28 lg:mx-auto lg:max-w-5xl lg:grid-cols-3 lg:gap-8">
             {numa.films.items.map((f, i) => (
-              <figure key={f.key} className={cn("w-[64%] shrink-0 snap-start sm:w-auto", i % 2 === 1 && "sm:mt-16 md:mt-28")}>
+              <figure
+                key={f.key}
+                className={cn(
+                  "w-[64%] shrink-0 snap-start sm:w-auto",
+                  i % 2 === 1 && "sm:translate-y-16 md:translate-y-28",
+                  i % 3 === 1 ? "lg:translate-y-28" : "lg:translate-y-0",
+                )}
+              >
                 <FramedReveal brackets>
                   <div className="relative aspect-[9/16]">
-                    <MediaSlot id={f.media} fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 64vw" />
+                    <MediaSlot id={f.media} fill sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 64vw" />
                   </div>
                 </FramedReveal>
                 <figcaption className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-white/60">

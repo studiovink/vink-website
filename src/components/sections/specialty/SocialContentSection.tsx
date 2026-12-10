@@ -81,6 +81,45 @@ export async function SocialContentSection() {
         </Reveal>
       </div>
 
+      {/* Caso real: reel de entrevista con sonido (arranca en silencio) */}
+      <div className="container-vink">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-8">
+          <Reveal className="mx-auto w-full max-w-[22rem] md:col-span-5 md:max-w-[24rem] lg:col-span-4 lg:col-start-2">
+            <div className="relative aspect-[9/16] overflow-hidden rounded-2xl">
+              <MediaSlot id="social.interview.gris" fill sizes="(min-width: 768px) 24rem, 22rem" />
+            </div>
+          </Reveal>
+          <div className="md:col-span-7 lg:col-span-5 lg:col-start-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/50">
+              {en ? "Interview reel" : "Reel de entrevista"}
+            </p>
+            <WordReveal
+              text={en ? "6 questions for Dr. Gris." : "6 preguntas a la Dra. Gris."}
+              className="display mt-4 text-headline"
+            />
+            <Reveal delay={0.1}>
+              <p className={cn("mt-6 max-w-md text-base leading-relaxed", t.muted)}>
+                {en
+                  ? "An interview format for Dr. Griselda R. Zarazúa, a maxillofacial prosthodontist: on-screen questions, animated captions and footage from the lab. Patients’ faces are always blurred."
+                  : "Formato de entrevista para la Dra. Griselda R. Zarazúa, especialista en prótesis maxilofacial: preguntas en pantalla, subtítulos animados y tomas de su trabajo en el laboratorio. Los rostros de sus pacientes siempre van difuminados."}
+              </p>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {(en
+                  ? ["Interview", "Animated captions", "B-roll"]
+                  : ["Entrevista", "Subtítulos animados", "Tomas de apoyo"]
+                ).map((tag) => (
+                  <li key={tag} className={cn("rounded-full border px-3.5 py-1.5 text-xs", t.chip)}>
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <p className={cn("mt-6 text-sm", t.accent)}>
+                {en ? "Tap the speaker icon to hear it." : "Toca el ícono de bocina para escucharlo."}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </div>
 
       {/* Meta Ads: servicio adicional, separado del mensual */}
       <div className="container-vink">

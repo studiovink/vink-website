@@ -50,8 +50,10 @@ const es = {
     title: "La producción que nos gusta hacer.",
     text: "Recorridos cortos y anuncios con voceros en español o inglés: ritmo, luz natural y subtítulos, listos para reels y campañas.",
     items: [
+      { key: "magnolia-navidad", title: "Puerta Magnolia · Anuncio de Navidad", media: "numa.magnolia.navidad" as AssetId },
       { key: "ad-gdl", title: "Anuncio en español · Guadalajara", media: "numa.ad.gdl" as AssetId },
       { key: "bosque", title: "Casa en el bosque", media: "numa.film.bosque" as AssetId },
+      { key: "magnolia-tres", title: "Puerta Magnolia · 3 cosas al ver una casa", media: "numa.magnolia.tres" as AssetId },
       { key: "ad-cabos", title: "Anuncio en inglés · Los Cabos", media: "numa.ad.cabos" as AssetId },
       { key: "cabo", title: "Casa en Los Cabos", media: "numa.film.cabo" as AssetId },
     ],
@@ -238,10 +240,12 @@ const en: Numa = {
     title: "The kind of production we love to make.",
     text: "Short walkthroughs and spokesperson ads in Spanish or English: rhythm, natural light and captions, ready for reels and campaigns.",
     items: [
-      { ...es.films.items[0], title: "Ad in Spanish · Guadalajara" },
-      { ...es.films.items[1], title: "House in the forest" },
-      { ...es.films.items[2], title: "Ad in English · Los Cabos" },
-      { ...es.films.items[3], title: "House in Los Cabos" },
+      { ...es.films.items[0], title: "Puerta Magnolia · Christmas ad" },
+      { ...es.films.items[1], title: "Ad in Spanish · Guadalajara" },
+      { ...es.films.items[2], title: "House in the forest" },
+      { ...es.films.items[3], title: "Puerta Magnolia · 3 things to check in a house" },
+      { ...es.films.items[4], title: "Ad in English · Los Cabos" },
+      { ...es.films.items[5], title: "House in Los Cabos" },
     ],
   },
   segments: {

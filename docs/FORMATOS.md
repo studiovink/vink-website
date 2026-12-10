@@ -1,6 +1,6 @@
 # Formatos de imágenes y videos
 
-> Generado automáticamente por `npm run media:scan`. Progreso: **55 de 61** archivos.
+> Generado automáticamente por `npm run media:scan`. Progreso: **58 de 64** archivos.
 
 ## Cómo agregar un archivo
 
@@ -82,6 +82,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `social.item.4` | Video | 9:16 · mín. 1080 px | `public/media/social/item-4.mp4` | Reel real y autorizado (9:16). |
 | ✅ | `social.item.5` | Imagen | 4:5 · mín. 1080 px | `public/media/social/item-5.webp` | Carrusel o post real y autorizado (4:5). |
 | ✅ | `social.item.6` | Video | 3:4 · mín. 1080 px | `public/media/social/item-6.mp4` | Reel real y autorizado (9:16). |
+| ✅ | `social.interview.gris` | Video | 9:16 · mín. 720 px | `public/media/social/gris-entrevista-9x16.mp4` | Reel real de clienta (9:16, 1:38 min) con audio; arranca en silencio con botón de sonido. Los rostros de pacientes ya vienen difuminados. Póster: mismo nombre + -poster. |
 
 ## Our Work
 
@@ -117,5 +118,7 @@ Reglas: las fotos de Pau y Dany son reales; el material de clientes debe estar a
 | ✅ | `numa.render` | Imagen | 4:3 · mín. 1600 px | `public/media/numa/numa-render-4x3.webp` | Ejemplo de render para la sección Nosotros de NUMA (se presenta como render, sin etiqueta Concept). |
 | ✅ | `numa.ad.gdl` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-anuncio-gdl-9x16.mp4` | Anuncio vertical (9:16) con vocera y audio en español; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster. |
 | ✅ | `numa.ad.cabos` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-anuncio-cabos-9x16.mp4` | Anuncio vertical (9:16) con vocero y audio en inglés; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster. |
+| ✅ | `numa.magnolia.navidad` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-magnolia-navidad-9x16.mp4` | Anuncio vertical (9:16) con vocera y audio en español; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster. |
+| ✅ | `numa.magnolia.tres` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-magnolia-tres-cosas-9x16.mp4` | Anuncio vertical (9:16) con vocero y audio en español; arranca en silencio con botón de sonido. Póster: mismo nombre + -poster. |
 | ✅ | `numa.film.bosque` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-flash-tour-bosque-9x16.mp4` | Flash tour vertical (9:16), sin audio, en bucle. Póster: mismo nombre + -poster. |
 | ✅ | `numa.film.cabo` | Video | 9:16 · mín. 720 px | `public/media/numa/numa-flash-tour-cabo-9x16.mp4` | Flash tour vertical (9:16), sin audio, en bucle. Póster: mismo nombre + -poster. |
