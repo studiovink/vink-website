@@ -51,11 +51,11 @@ export async function SignatureWorkSection() {
         </div>
 
         {hasProjects ? (
-          <ul className="mt-16 grid gap-5 md:grid-cols-2">
+          <ul className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {highlights.map((p, i) => (
               <li key={p.slug}>
-                <Reveal delay={(i % 2) * 0.08}>
-                  <WorkCard project={p} lang={lang} />
+                <Reveal delay={(i % 4) * 0.08}>
+                  <WorkCard project={p} lang={lang} compact />
                 </Reveal>
               </li>
             ))}
