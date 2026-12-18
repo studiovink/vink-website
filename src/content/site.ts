@@ -30,6 +30,8 @@ export const site = {
   locale: "es_MX",
   contact: {
     email: "studiovink27@gmail.com",
+    /** Correo propio de NUMA Real Estate (solo en sus páginas). */
+    numaEmail: "numarealstatemkt@gmail.com",
     /**
      * WhatsApp de VINK. Números en formato internacional sin signos ni espacios.
      * Se muestran sin nombre: en la web no se dice de quién es cada número.

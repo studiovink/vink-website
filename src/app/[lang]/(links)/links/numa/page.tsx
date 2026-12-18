@@ -75,9 +75,9 @@ export default async function NumaLinksPage() {
       icon: <PinIcon />,
     },
     {
-      href: `mailto:${site.contact.email}`,
+      href: `mailto:${site.contact.numaEmail}`,
       label: en ? "Email" : "Correo",
-      sub: site.contact.email,
+      sub: site.contact.numaEmail,
       icon: <MailIcon />,
     },
     {

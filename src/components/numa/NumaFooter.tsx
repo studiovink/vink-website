@@ -35,8 +35,8 @@ export async function NumaFooter() {
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.contact.email}`} className="hover:text-numa">
-                {site.contact.email}
+              <a href={`mailto:${site.contact.numaEmail}`} className="hover:text-numa">
+                {site.contact.numaEmail}
               </a>
             </li>
           </ul>

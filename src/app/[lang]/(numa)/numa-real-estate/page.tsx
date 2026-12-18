@@ -278,8 +278,8 @@ export default async function NumaPage() {
               </li>
               <li className="flex justify-between gap-4">
                 <span className="uppercase tracking-[0.04em] text-white/55">Email</span>
-                <a href={`mailto:${site.contact.email}`} className="hover:text-numa-light">
-                  {site.contact.email}
+                <a href={`mailto:${site.contact.numaEmail}`} className="hover:text-numa-light">
+                  {site.contact.numaEmail}
                 </a>
               </li>
             </ul>
